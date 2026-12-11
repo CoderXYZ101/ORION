@@ -47,8 +47,7 @@ GitHub (**Settings > Pages > Custom domain**) and follow the DNS steps they show
   function URL in `orders.endpoint` / `contact.endpoint` (see `server/README.md`).
 - `contact.email`: your support email.
 - `chat.apiUrl` + `chat.mockMode: false`: after the chat server is set up (`server/README.md`).
-- `version.json`: the desktop app's update check. When you release, set `latest`, `released`
-  (YYYY-MM-DD), `notes` and the download links. The app compares `latest` with its own version.
+- `version.json`: the desktop app's update check (see "Publish an app update" below).
 - Fill in the `[brackets]` on privacy.html, terms.html and refunds.html, and have them checked.
 
 ## Payments: quick setup notes
@@ -57,3 +56,24 @@ GitHub (**Settings > Pages > Custom domain**) and follow the DNS steps they show
   `checkout[custom][editions]`, so you'll see them on the order.
 - **Stripe**: create a **Payment Link** per product. The bundle picks are sent as `client_reference_id`.
 - Licence keys: Lemon Squeezy can generate them for you (turn on "License keys" on the product).
+
+## Publish an app update
+The ORION app checks `https://YOUR-SITE/version.json`. The sample in this folder says 1.0.0, so nobody is offered an update yet.
+1. Build the new installer, e.g. `ORION-Setup.exe` for version 1.0.1.
+2. GitHub repo > **Releases > Draft a new release**, tag `v1.0.1`, attach the .exe, **Publish**.
+   Right-click the attached file > copy link. That is `installer_url` (must start with https).
+3. Get its fingerprint and size in PowerShell:
+   `Get-FileHash .\ORION-Setup.exe -Algorithm SHA256` (copy the Hash, lower case is fine) and
+   `(Get-Item .\ORION-Setup.exe).Length`.
+4. Edit `version.json`:
+   ```json
+   {"version":"1.0.1","date":"2026-12-20",
+    "installer_url":"https://github.com/CoderXYZ101/ORION/releases/download/v1.0.1/ORION-Setup.exe",
+    "sha256":"<64 hex characters from step 3>","size":52290854,
+    "notes":["What changed, line 1","Line 2"]}
+   ```
+   Rules: `version` looks like 1.0.1, `sha256` is required, keep the file under 64 KB.
+5. Deploy the site again. Apps see the update on their next check. If the hash is wrong, the app refuses
+   the download, so double-check step 3.
+Full details for the app side: `orion_v1/docs/UPDATES.md`.
+

@@ -34,7 +34,7 @@ specs, model packs, release/installer links, checkout links, chat API URL, mock 
 - Hosted chat model (set `chat.apiUrl`, expects POST {messages} and returns {reply})
 
 ## Extra files
-- `version.json`: update info the ORION desktop app can check (`latest`, `downloads`, `notes`).
+- `version.json`: update feed for the ORION desktop app. How to publish an update: end of `DEPLOY.md`.
 - `sitemap.xml`, `robots.txt`, `assets/og.png`: SEO and share preview. Run `tools/set-domain.mjs` after deploy.
 - `netlify/`, `netlify.toml`, `package.json`, `server/`: optional chat and form servers. See `server/README.md`.
 

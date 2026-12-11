@@ -1,13 +1,8 @@
 {
-  "app": "ORION",
-  "latest": "1.0.0",
-  "released": "",
-  "minimumSupported": "1.0.0",
-  "notes": "First release.",
-  "notesUrl": "",
-  "downloads": {
-    "free": "",
-    "core": ""
-  },
-  "sha256": {}
+  "version": "1.0.0",
+  "date": "2026-12-11",
+  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0/ORION-Setup.exe",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "size": 0,
+  "notes": ["First release."]
 }
