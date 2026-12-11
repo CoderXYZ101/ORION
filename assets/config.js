@@ -56,9 +56,11 @@ window.ORION_CONFIG = {
   // All empty = demo mode (saved in this browser only).
   forms: { formspreeId: "" },
 
-  // "Claim your key" page (claim.html). Works on Netlify with the licence functions in netlify/functions.
-  // demo: true shows a clearly-marked sample key so the page can be previewed without a shop.
-  licence: { claimUrl: "/.netlify/functions/claim-licence", demo: true },
+  // "Claim your key" page (claim.html).
+  // claimUrl empty = no key server (e.g. Firebase Hosting only): the page asks buyers to email their order number.
+  // On Netlify with the licence functions: claimUrl: "/.netlify/functions/claim-licence".
+  // demo: true shows a clearly-marked SAMPLE key instead (for previews only, never on the live site).
+  licence: { claimUrl: "", demo: false },
 
   // Personalize (custom order) form. Leave endpoint empty = demo mode (saved in this browser only).
   orders: { endpoint: "", depositNote: "A small deposit is taken only after the owner accepts your request." },

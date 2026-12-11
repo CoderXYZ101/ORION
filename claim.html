@@ -61,16 +61,19 @@
     if(Date.now()-last<5000){ st.textContent='Please wait a few seconds and try again.'; return; } last=Date.now();
     const order=f.order.value.replace(/[^0-9]/g,''), email=f.email.value.trim();
     if(!order){ st.textContent='The order number is the digits from your receipt.'; return; }
+    const noServer=()=>{ if(L.demo){ st.textContent='Preview mode.'; show('ORION-SAMPLE-NOTREA-LKEY00-000000',null,true); return; }
+      const em=(ORION_CONFIG.contact||{}).email;
+      st.innerHTML=''; st.append("Instant keys aren't switched on for this site yet. ");
+      const a=document.createElement('a'); a.href=em?'mailto:'+em+'?subject='+encodeURIComponent('ORION key, order '+order):'faq.html#contact'; a.textContent=em?'Email us your order number':'Send us your order number'; st.append(a, " and we'll send your key."); };
+    if(!L.claimUrl){ noServer(); return; }
     st.textContent='Checking your order…'; btn.disabled=true;
     let r=null, j=null;
-    try{ r=await fetch(L.claimUrl||'/.netlify/functions/claim-licence',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order,email})});
+    try{ r=await fetch(L.claimUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order,email})});
       j=await r.json(); }catch(e){ j=null; }
     btn.disabled=false;
     if(j&&r.ok&&j.key){ st.textContent='Found it.'; show(j.key,j.serial,false); return; }
     if(j&&j.error){ st.textContent=j.error; return; }
-    // no server answered (preview, file, or functions not set up)
-    if(L.demo){ st.textContent='Preview mode.'; show('ORION-SAMPLE-NOTREA-LKEY00-000000',null,true); }
-    else st.textContent="Couldn't reach the key service. Try again in a minute.";
+    noServer();
   };
 })();
 </script>

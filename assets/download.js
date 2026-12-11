@@ -107,7 +107,7 @@
     function showReady(){
       const sha=R.sha256[ed.id];
       ready.innerHTML = `<div class="tag">// ${live?'Your download is ready':'Preview: installers not published yet'}</div>
-        <div class="file" style="margin:6px 0">${file} · ${fmtSize(ed.sizeMB)}</div>
+        <div class="file" style="margin:6px 0">${file} · <span class="sz">${fmtSize(ed.sizeMB)}</span></div>
         ${sha?`<div class="sha">SHA-256 ${sha}</div>`:''}
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
           ${live?`<a class="btn primary" href="${R.baseUrl+file}" download>${icon('download')} Download installer</a>`:`<button class="btn primary" disabled>${icon('download')} Download installer</button>`}

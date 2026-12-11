@@ -229,7 +229,7 @@
     m+=`<g class="node" data-k="${k}"><circle class="ring" cx="${x}" cy="${y}" r="${main?17:12}" style="stroke:${k==='net'?'var(--warn)':'var(--accent)'};fill:var(--bg)" stroke-width="1.4"/>
         <circle cx="${x}" cy="${y}" r="${main?6:3}" style="fill:${k==='net'?'var(--warn)':'var(--accent)'}"/>
         <text x="${x}" y="${y+(y<75?-18:main?32:26)}" text-anchor="middle" font-size="9" style="fill:var(--muted);font-family:var(--mono);letter-spacing:1px">${l}</text></g>`; });
-  const sm=$('#sysmap'); sm.innerHTML=m;
+  const sm=$('#sysmap'); sm.innerHTML=m; if(matchMedia('(hover:none)').matches) $('#mapInfo').textContent='Tap a node';
   function updateMap(r){ if(dev.cores) nodes.cpu[3]=dev.cores+' threads on this device. The app runs the model here.'; if(r&&r.gpu&&r.gpu.ok) nodes.gpu[3]=r.gpu.v+'. Speeds up the model if it has 2 GB+.'; if(r&&r.link) nodes.net[3]=(nav.onLine?'Online now.':'Offline now.')+' The app stays offline unless you turn on web search.'; }
   sm.addEventListener('pointerover',e=>{ const n=e.target.closest('.node'); if(n){ const d=nodes[n.dataset.k]; $('#mapInfo').innerHTML=`<b style="color:var(--accent)">${d[2]}</b> · ${d[3]}`; } });
 
@@ -278,4 +278,15 @@
   document.querySelector('.gallery').addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ show(i+1); e.preventDefault(); } if(e.key==='ArrowLeft'){ show(i-1); e.preventDefault(); } });
   // warm the cache for the next image only
   img.addEventListener('load',()=>{ const nx=T[(i+1)%n]; if(nx){ const p=new Image(); p.src=nx.dataset.src; } });
+})();
+
+// ---- small screens: the live panels move into their own section under the hero ----
+(function(){
+  const colR=document.querySelector('.col-r'), grid=document.querySelector('.hud-grid'), cine=document.getElementById('cine'); if(!colR||!grid||!cine) return;
+  const sec=document.createElement('section'); sec.className='live-m'; sec.setAttribute('aria-label','Your device, live');
+  sec.innerHTML='<div class="sec-title"><h2>Your device, live</h2><span class="tag">// Read by your browser</span></div><div class="live-slot"></div>';
+  const slot=sec.querySelector('.live-slot'), mq=matchMedia('(max-width:1000px)');
+  function place(){ if(mq.matches){ if(!sec.isConnected) cine.after(sec); slot.append(colR); colR.querySelectorAll('.widget').forEach(w=>w.style.transform=''); }
+    else if(colR.parentNode!==grid){ grid.append(colR); sec.remove(); } }
+  place(); mq.addEventListener('change',place);
 })();

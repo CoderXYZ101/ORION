@@ -27,6 +27,8 @@ The site is plain HTML/CSS/JS. There is nothing to build. Upload the **contents*
 ## Option D: Firebase Hosting (what the repo is set up for)
 1. `npm i -g firebase-tools`, `firebase login`, then in the repo folder `firebase use --add`.
 2. `firebase deploy --only hosting` puts the site online at `https://YOUR-PROJECT.web.app`.
+   Everything works as a static site: chat uses demo replies, forms use demo mode (or Formspree),
+   and the Claim key page asks buyers to email their order number until a key server exists.
 3. For the live chat and form inbox, follow the Firebase part of `server/README.md` and run `firebase deploy`.
 
 ## After you have the address (all options)
@@ -65,7 +67,8 @@ The key functions are already in `netlify/functions/` (`lemonsqueezy-webhook.mjs
   or its text in this repo, in `config.js`, or anywhere in the site. If it leaks, anyone can make Pro keys.
 - Buyers get their key on `claim.html` (order number + email). In Lemon Squeezy, set the product's
   thank-you / confirmation link to `https://YOUR-SITE/claim.html`.
-- When the shop is live, set `licence.demo: false` in `assets/config.js` so the page never shows the sample key.
+- In `assets/config.js` set `licence.claimUrl: "/.netlify/functions/claim-licence"` once the functions run.
+  Keep `licence.demo: false` on the live site (true only shows a sample key for previews).
 
 ## Publish an app update
 The ORION app checks `https://YOUR-SITE/version.json`. The sample in this folder says 1.0.0, so nobody is offered an update yet.

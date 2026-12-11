@@ -19,7 +19,18 @@ File: `netlify/functions/chat.mjs`. It runs at `/api/chat` and stores counts in 
 3. In `assets/config.js` set `chat.apiUrl: "/api/chat"` and `chat.mockMode: false`. Push. Done.
 
 ## Firebase (you already host the site on Firebase Hosting)
-Folder: `server/firebase/functions`. `firebase.json` already sends `/api/chat` and `/api/form` to these functions.
+Folder: `server/firebase/functions`. The site's `firebase.json` is static-only by default, so `firebase deploy`
+works before any functions exist. To turn the functions on, add these to `firebase.json`:
+```json
+"functions": { "source": "server/firebase/functions" },
+```
+at the top level, and inside `"hosting"`:
+```json
+"rewrites": [
+  { "source": "/api/chat", "function": { "functionId": "chat" } },
+  { "source": "/api/form", "function": { "functionId": "form" } }
+]
+```
 Functions need the **Blaze** plan (card on file; small sites usually stay inside the free amount).
 1. Install the tools once: `npm i -g firebase-tools`, then `firebase login`.
 2. In the repo folder: `firebase use --add` and pick your project.

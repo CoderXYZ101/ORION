@@ -578,3 +578,15 @@ button.radar:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 .key-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
 .key-row code{flex:1;min-width:0;word-break:break-all;font-family:var(--mono);font-size:1.02rem;letter-spacing:.06em;color:var(--accent);padding:12px 14px;border:1px solid var(--card-b);background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .key-box.demo code{color:var(--warn);border-style:dashed}
+
+/* live panels on tablets and phones */
+.live-m{width:min(1180px,92vw);margin:0 auto;padding:36px 0 10px}
+.live-m .col-r{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.live-m .widget{display:block!important;position:relative;width:auto;inset:auto;transform:none!important;padding:12px 14px;background:var(--card)}
+.live-m .widget .grip{display:none}
+.live-m .w-head{cursor:default}
+
+/* walkthrough fixes */
+.cmd-out:not(:empty){background:var(--bg)!important;z-index:5}
+.ready-box .file{word-break:normal;overflow-wrap:anywhere}
+.ready-box .file .sz{white-space:nowrap}
