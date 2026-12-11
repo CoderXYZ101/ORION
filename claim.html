@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION · Claim your licence key</title>
+<meta name="description" content="Bought ORION Pro? Enter your order number and email to get your licence key.">
+<meta name="theme-color" content="#05080f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORION">
+<meta property="og:title" content="ORION · Claim your licence key">
+<meta property="og:description" content="Bought ORION Pro? Enter your order number and email to get your licence key.">
+<meta property="og:image" content="https://YOUR-DOMAIN/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://YOUR-DOMAIN/claim.html">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+</head>
+<body data-page="claim">
+<main class="wrap" style="max-width:760px">
+  <header class="page-head">
+    <div class="tag">// Licence</div>
+    <h1>Claim your key</h1>
+    <p>Thanks for buying ORION Pro. Type the order number from your receipt email and the email you paid with. Your key appears here.</p>
+    <div class="strip"><span>CHECKED <b>OFFLINE IN THE APP</b></span><span>STORED ON OUR SERVER <b>NEVER</b></span><span>LOST IT? <b>CLAIM AGAIN</b></span></div>
+  </header>
+  <section style="padding-top:0">
+    <form class="card form-grid" id="claimForm" autocomplete="on">
+      <label>Order number<input name="order" inputmode="numeric" required maxlength="20" placeholder="e.g. 1234" autocomplete="off"></label>
+      <label>Email used to pay<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit" id="claimBtn"><svg class="i"><use href="#i-key"/></svg> Get my key</button><span class="readout" id="claimStatus" role="status"></span></div>
+    </form>
+    <div class="card key-box" id="keyBox" hidden>
+      <div class="tag" id="keyTag">// Your ORION Pro key</div>
+      <div class="key-row"><code id="keyText"></code><button type="button" class="btn ghost" id="copyKey">Copy</button></div>
+      <p class="muted" id="keySerial"></p>
+      <div class="guide-step"><div class="n">1</div><div>Open ORION on your PC and go to <b>Settings</b>.</div></div>
+      <div class="guide-step"><div class="n">2</div><div>Paste the key where it asks for a licence key. ORION checks it on your PC, no internet needed.</div></div>
+      <div class="guide-step"><div class="n">3</div><div>Keep the key somewhere safe. You can also claim it again here at any time.</div></div>
+    </div>
+    <p class="muted" style="margin-top:18px">Problem? Check the order number in your receipt email, or <a href="faq.html#contact">contact us</a>.</p>
+  </section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){
+  const L=(ORION_CONFIG.licence||{}), f=document.getElementById('claimForm'), st=document.getElementById('claimStatus'), btn=document.getElementById('claimBtn');
+  let last=0;
+  function show(key,serial,demo){ const box=document.getElementById('keyBox'); box.hidden=false;
+    document.getElementById('keyText').textContent=key;
+    document.getElementById('keyTag').textContent=demo?'// Sample only: not a real key':'// Your ORION Pro key';
+    document.getElementById('keySerial').textContent=demo?'Preview mode: the shop is not connected yet, so this is a made-up example.':(serial?'Licence #'+serial:'');
+    box.classList.toggle('demo',!!demo); box.scrollIntoView({behavior:orionLowMotion()?'auto':'smooth',block:'nearest'}); }
+  document.getElementById('copyKey').onclick=async()=>{ const t=document.getElementById('keyText').textContent;
+    try{ await navigator.clipboard.writeText(t); orionToast('Key copied'); }catch(e){ const r=document.createRange(); r.selectNodeContents(document.getElementById('keyText')); const s=getSelection(); s.removeAllRanges(); s.addRange(r); orionToast('Press Ctrl+C to copy'); } };
+  f.onsubmit=async ev=>{ ev.preventDefault();
+    if(Date.now()-last<5000){ st.textContent='Please wait a few seconds and try again.'; return; } last=Date.now();
+    const order=f.order.value.replace(/[^0-9]/g,''), email=f.email.value.trim();
+    if(!order){ st.textContent='The order number is the digits from your receipt.'; return; }
+    const noServer=()=>{ if(L.demo){ st.textContent='Preview mode.'; show('ORION-SAMPLE-NOTREA-LKEY00-000000',null,true); return; }
+      const em=(ORION_CONFIG.contact||{}).email;
+      st.innerHTML=''; st.append("Instant keys aren't switched on for this site yet. ");
+      const a=document.createElement('a'); a.href=em?'mailto:'+em+'?subject='+encodeURIComponent('ORION key, order '+order):'faq.html#contact'; a.textContent=em?'Email us your order number':'Send us your order number'; st.append(a, " and we'll send your key."); };
+    if(!L.claimUrl){ noServer(); return; }
+    st.textContent='Checking your order…'; btn.disabled=true;
+    let r=null, j=null;
+    try{ r=await fetch(L.claimUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({order,email})});
+      j=await r.json(); }catch(e){ j=null; }
+    btn.disabled=false;
+    if(j&&r.ok&&j.key){ st.textContent='Found it.'; show(j.key,j.serial,false); return; }
+    if(j&&j.error){ st.textContent=j.error; return; }
+    noServer();
+  };
+})();
+</script>
+</body>
+</html>

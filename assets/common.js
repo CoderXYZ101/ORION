@@ -33,7 +33,7 @@
       <button class="chip menu-btn" aria-expanded="false" aria-controls="mnav" aria-label="Open menu"><span class="burger"><i></i><i></i><i></i></span></button>
     </div></div>
     <div class="mnav" id="mnav" hidden><nav aria-label="Mobile">${groupA}${groupB}</nav>
-      <div class="mnav-foot"><a href="faq.html#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div></div>`;
+      <div class="mnav-foot"><a href="faq.html#contact">Contact</a><a href="claim.html">Claim key</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div></div>`;
   document.body.prepend(h);
 
   const db=h.querySelector('.disp-btn'), dm=h.querySelector('.disp-menu'), mbtn=h.querySelector('.menu-btn'), mnav=h.querySelector('.mnav');
@@ -65,7 +65,7 @@
   // Footer
   const f = document.createElement('footer');
   f.innerHTML = `<div class="wrap"><div><b>ORION</b> · a private assistant that runs on your own PC.<br><span style="font-size:.8rem">Asks before it acts · Undo for file changes · No account needed offline</span></div>
-    <div class="links"><a href="download.html">Download</a><a href="faq.html">FAQ</a><a href="faq.html#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
+    <div class="links"><a href="download.html">Download</a><a href="faq.html">FAQ</a><a href="faq.html#contact">Contact</a><a href="claim.html">Claim key</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
     <div>© ${new Date().getFullYear()} ORION</div></div>`;
   // HUD ring decoration for page headers
   document.querySelectorAll('.page-head').forEach(ph=>{ ph.insertAdjacentHTML('afterbegin',`<svg class="ph-ring" viewBox="0 0 200 200" fill="none" aria-hidden="true">
@@ -132,3 +132,16 @@ window.mountOrb = function(canvas, opts={}){
   restart();
   return { pulse(){energy=1;} };
 };
+
+/* Send a form: Formspree (forms.formspreeId) > own endpoint > demo (kept in this browser).
+   Returns "sent" or "demo"; throws if a real send fails. */
+window.orionSend=async function(kind,data,endpoint){
+  const C=window.ORION_CONFIG||{}, id=(C.forms&&C.forms.formspreeId||'').trim();
+  const body=Object.assign({form:kind,_subject:'ORION '+kind+' form'},data);
+  let url=id? 'https://formspree.io/f/'+encodeURIComponent(id) : (endpoint||'');
+  if(!url){ const k='orion-'+kind, l=JSON.parse(orionStore.get(k,'[]')); l.push(data); orionStore.set(k,JSON.stringify(l.slice(-50))); return 'demo'; }
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('Server said '+r.status);
+  return 'sent';
+};
+

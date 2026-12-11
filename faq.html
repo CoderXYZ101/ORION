@@ -3,6 +3,16 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ORION · FAQ and contact</title>
+<meta name="description" content="Answers about ORION: offline use, PC requirements, Ollama, safety, refunds and updates. Contact the ORION team.">
+<meta name="theme-color" content="#05080f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORION">
+<meta property="og:title" content="ORION · FAQ and contact">
+<meta property="og:description" content="Answers about ORION: offline use, PC requirements, Ollama, safety, refunds and updates. Contact the ORION team.">
+<meta property="og:image" content="https://YOUR-DOMAIN/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://YOUR-DOMAIN/faq.html">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/prefs.js"></script>
@@ -56,8 +66,8 @@
   f.onsubmit=async ev=>{ ev.preventDefault(); const d=Object.fromEntries(new FormData(f));
     if(d.website) return; if(Date.now()-last<30000){ st.textContent='Please wait a moment before sending again.'; return; } last=Date.now();
     delete d.website; d.sentAt=new Date().toISOString();
-    if(C.endpoint){ try{ const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); if(!r.ok) throw 0; st.textContent='Sent. Thanks!'; f.reset(); }catch(e){ st.textContent='Could not send. Try again later.'; } }
-    else { const l=JSON.parse(orionStore.get('orion-contact','[]')); l.push(d); orionStore.set('orion-contact',JSON.stringify(l)); st.textContent='Saved (demo mode, no server yet).'; f.reset(); } };
+    try{ const how=await orionSend('contact',d,C.endpoint); st.textContent= how==='sent'?'Sent. Thanks!':'Saved (demo mode, no form service yet).'; f.reset(); }
+    catch(e){ st.textContent='Could not send. Try again later.'; } };
 })();
 </script>
 </body>

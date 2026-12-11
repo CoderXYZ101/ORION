@@ -114,7 +114,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .app-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
 .app-card .glow{position:absolute;width:180px;height:180px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.35;filter:blur(10px)}
 .app-card .mini-orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 45%,color-mix(in srgb,var(--c) 30%,#000) 80%);box-shadow:0 0 22px var(--c);animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 34px var(--c)}}
+@keyframes breathe{50%{transform:scale(1.08)}}
 .app-card h3{margin:0}
 .price{font-size:1.5rem;font-weight:800}
 .price s{font-size:1rem;color:var(--muted);font-weight:500;margin-right:6px}
@@ -236,8 +236,8 @@ select.chip option{background:var(--bg2);color:var(--text)}
 .float.f1{top:6%;left:-4%}.float.f2{top:10%;right:-6%}.float.f3{bottom:8%;left:-2%}.float.f4{bottom:4%;right:-4%}
 @media (max-width:980px){.hero2{grid-template-columns:1fr;text-align:center}.hero2 .lead{margin:0 auto}.hero2 .cta,.status-line{justify-content:center}.float{display:none}}
 .voice-line{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;gap:3px;align-items:center;height:26px}
-.voice-line i{width:3px;background:var(--accent);border-radius:2px;height:20%;animation:eq 1.2s ease-in-out infinite;opacity:.8}
-@keyframes eq{50%{height:100%}}
+.voice-line i{width:3px;background:var(--accent);border-radius:2px;height:100%;transform:scaleY(.2);animation:eq 1.2s ease-in-out infinite;opacity:.8}
+@keyframes eq{50%{transform:scaleY(1)}}
 .sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
 .sys-grid .panel-hud h3{font-size:1.08rem;margin:10px 0 6px;display:flex;align-items:center;gap:10px}
 .sys-grid .panel-hud p{margin:0;color:var(--muted);font-size:.95rem}
@@ -544,3 +544,64 @@ body[data-page="home"] header.top.scrolled,header.top.m-open{background:color-mi
 .stages span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;padding:4px 8px;border:1px solid var(--card-b);color:var(--muted)}
 .stages span.on{border-color:var(--accent);color:var(--accent)}
 .stages span.done{color:var(--text);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+
+/* live device readouts */
+button.radar{padding:0;cursor:pointer;color:inherit;font:inherit}
+button.radar:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.radar.scanning .sweep{animation-duration:1.1s}
+.blip.na{background:var(--muted);box-shadow:none;opacity:.6}
+.blip.new{animation:blipin .6s ease-out, blipf 3.2s linear .6s infinite}
+@keyframes blipin{from{transform:scale(3);opacity:0}to{transform:scale(1);opacity:1}}
+.scan-line{margin-top:8px;min-height:1.3em;font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-line b{color:var(--accent);font-weight:500}
+.radar-info .kv b{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-om="low"] .radar.scanning .sweep{animation:none}
+
+/* screenshot gallery */
+.gallery{display:grid;gap:14px}
+.gmain{margin:0;padding:10px}
+.gmain img{display:block;width:100%;height:auto;aspect-ratio:1200/740;object-fit:cover;background:#05080f}
+.gmain figcaption{display:flex;align-items:center;gap:12px;padding:10px 4px 2px;font-size:.92rem;color:var(--muted)}
+.gmain .gnav{margin-left:auto;display:flex;gap:6px}
+.gmain .gnav .chip{min-width:34px;justify-content:center}
+.gthumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.gthumb{padding:0;border:1px solid var(--card-b);background:var(--card);cursor:pointer;text-align:left;color:var(--muted);font:inherit;position:relative;opacity:.72;transition:opacity .2s,border-color .2s}
+.gthumb img{display:block;width:100%;height:auto;aspect-ratio:600/370}
+.gthumb span{display:block;padding:6px 8px;font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gthumb:hover,.gthumb.on{opacity:1;border-color:var(--accent)}
+.gthumb.on span{color:var(--accent)}
+.gthumb:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+@media (max-width:760px){.gthumbs{grid-template-columns:repeat(5,minmax(110px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}.gthumb{scroll-snap-align:start}.gmain figcaption{font-size:.8rem}}
+
+/* claim key */
+.key-box{margin-top:18px}
+.key-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+.key-row code{flex:1;min-width:0;word-break:break-all;font-family:var(--mono);font-size:1.02rem;letter-spacing:.06em;color:var(--accent);padding:12px 14px;border:1px solid var(--card-b);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.key-box.demo code{color:var(--warn);border-style:dashed}
+
+/* live panels on tablets and phones */
+.live-m{width:min(1180px,92vw);margin:0 auto;padding:36px 0 10px}
+.live-m .col-r{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.live-m .widget{display:block!important;position:relative;width:auto;inset:auto;transform:none!important;padding:12px 14px;background:var(--card)}
+.live-m .widget .grip{display:none}
+.live-m .w-head{cursor:default}
+
+/* walkthrough fixes */
+.cmd-out:not(:empty){background:var(--bg)!important;z-index:5}
+.ready-box .file{word-break:normal;overflow-wrap:anywhere}
+.ready-box .file .sz{white-space:nowrap}
+
+/* ---------- performance: no live blurs over moving things ---------- */
+.aurora{filter:none;opacity:.6}
+.aurora span{mix-blend-mode:normal!important;will-change:transform}
+header.top{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.card{backdrop-filter:none}
+.modal{backdrop-filter:none;background:rgba(3,4,12,.86)}
+.app-card .glow{filter:none;opacity:.25}
+/* hero sleeps when it is off screen or the tab is hidden */
+.cine.idle *, .cine.idle{animation-play-state:paused!important}
+.cine.idle .reactor{transition:none}
+.save-steps{display:grid;gap:10px;margin-top:12px}
+.save-step{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:.9rem}
+.save-step .n{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.75rem}
+.save-step .muted{font-size:.82rem;margin-top:2px}

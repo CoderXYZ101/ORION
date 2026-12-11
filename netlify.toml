@@ -1,0 +1,5 @@
+# Netlify settings for the ORION website (used when the site is deployed from GitHub).
+# Netlify Drop (drag and drop) ignores this file and gives a static site with demo chat.
+[build]
+  publish = "."
+  functions = "netlify/functions"

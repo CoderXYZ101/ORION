@@ -36,9 +36,11 @@
 
   async function ask(q){
     if(mock){ await new Promise(r=>setTimeout(r,600+Math.random()*700)); return mockReply(q); }
-    const r = await fetch(C.apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
-    if(!r.ok) throw new Error('Server said '+r.status);
-    const j = await r.json(); return j.reply ?? j.message ?? JSON.stringify(j);
+    const r = await fetch(C.apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history.slice(-12)})});
+    let j={}; try{ j=await r.json(); }catch(e){}
+    if(r.status===429){ used=Math.max(used,C.freeDailyLimit); save(); paint(); return j.reply||'Daily free limit reached. Come back tomorrow, or get the ORION app for unlimited offline chat.'; }
+    if(!r.ok) throw new Error(j.error||('server said '+r.status));
+    return j.reply ?? j.message ?? 'No reply.';
   }
 
   $('#form').onsubmit = async e=>{

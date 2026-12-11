@@ -110,31 +110,109 @@
     h.addEventListener('dblclick',()=>{ dx=dy=0; w.style.transform=''; });
   });
 
-  // ---- clock ----
+  // ---- clock (visitor's own local time + zone) ----
   let t0=+orionSession.get('orion-session-start',0); if(!t0){ t0=Date.now(); orionSession.set('orion-session-start',t0); }
   const pad=v=>String(Math.floor(v)).padStart(2,'0');
+  const tzName=(()=>{ try{ return Intl.DateTimeFormat().resolvedOptions().timeZone||''; }catch(e){ return ''; } })();
+  function tzLabel(d){ const o=-d.getTimezoneOffset(), sg=o<0?'-':'+', a=Math.abs(o); const off='UTC'+sg+pad(a/60)+(a%60?':'+pad(a%60):'');
+    const city=tzName? tzName.split('/').pop().replace(/_/g,' ').toUpperCase() : 'LOCAL'; return city+' · '+off; }
   function clock(){ const d=new Date(); $('#clock').textContent=pad(d.getHours())+':'+pad(d.getMinutes()); $('#sec').textContent=pad(d.getSeconds());
-    $('#date').textContent=d.toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+    $('#date').textContent=d.toLocaleDateString(undefined,{weekday:'short',day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+    $('#tz').textContent=tzLabel(d); $('#tz').title=tzName||'Local time';
     const s=Math.floor((Date.now()-t0)/1000); $('#uptime').textContent=[s/3600,s/60%60,s%60].map(pad).join(':'); }
   clock(); setInterval(clock,1000);
 
-  // ---- gauges, bars, sparkline (demo values) ----
-  const G=[['CPU','cpu',22],['GPU','gpu',38],['RAM','ram',52]];
+  // ---- resources: real values the browser can give (no fake numbers) ----
+  const NA='N/A', nav=navigator;
+  const G=[['FPS','fps'],['HEAP %','heap'],['BATT %','bat']];
   const garc=(r,a1,a2)=>{ const p=a=>[50+Math.cos((a-90)*Math.PI/180)*r,50+Math.sin((a-90)*Math.PI/180)*r]; const [x1,y1]=p(a1),[x2,y2]=p(a2); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
   $('#gauges').innerHTML=G.map(([l,id])=>{ let t=''; for(let i=0;i<=20;i++){ const a=-135+i*13.5, r1=i%5?44:41, q=x=>(x-90)*Math.PI/180;
       t+=`<line x1="${(50+Math.cos(q(a))*r1).toFixed(1)}" y1="${(50+Math.sin(q(a))*r1).toFixed(1)}" x2="${(50+Math.cos(q(a))*47).toFixed(1)}" y2="${(50+Math.sin(q(a))*47).toFixed(1)}" style="stroke:var(--accent)" stroke-opacity="${i%5?.3:.7}" stroke-width=".8"/>`; }
     return `<div class="gauge"><svg viewBox="0 0 100 100">${t}<path d="${garc(36,-135,135)}" style="stroke:var(--accent)" stroke-opacity=".15" stroke-width="5" fill="none"/>
-      <path id="g-${id}" d="" style="stroke:var(--accent)" stroke-width="5" fill="none"/><path id="gw-${id}" d="${garc(36,81,135)}" style="stroke:var(--warn)" stroke-opacity=".5" stroke-width="5" fill="none"/>
-      <text x="50" y="54" text-anchor="middle" class="gv" id="gv-${id}">--</text><text x="50" y="68" text-anchor="middle" class="gl">${l} %</text></svg></div>`; }).join('');
-  const vals={cpu:22,gpu:38,ram:52}, tok=[]; let vram=1.1, disk=61;
+      <path id="g-${id}" d="" style="stroke:var(--accent)" stroke-width="5" fill="none"/>
+      <text x="50" y="54" text-anchor="middle" class="gv" id="gv-${id}">--</text><text x="50" y="68" text-anchor="middle" class="gl">${l}</text></svg></div>`; }).join('');
+  function gauge(id,val,pct,warn){ const p=$('#g-'+id), v=$('#gv-'+id); if(!p) return;
+    if(val==null){ p.setAttribute('d',''); v.textContent=NA; v.style.fontSize='12px'; return; }
+    v.style.fontSize=''; v.textContent=val; p.setAttribute('d',garc(36,-135,-135+Math.max(1,Math.min(100,pct))*2.7)); p.style.stroke=warn?'var(--warn)':'var(--accent)'; }
+  const bar=(id,pct)=>{ const e=$('#'+id); if(e) e.style.width=(pct==null?0:Math.max(2,Math.min(100,pct)))+'%'; };
+
+  // frame rate: counted from real animation frames, only while full graphics is on
+  let frames=0, fps=null, last=performance.now(), lastF=last, ftimes=[];
+  function tick(now){ frames++; ftimes.push(now-lastF); lastF=now; if(ftimes.length>40) ftimes.shift(); if(!low()) requestAnimationFrame(tick); }
+  requestAnimationFrame(tick); window.addEventListener('orion:motion',()=>{ if(!low()){ lastF=performance.now(); requestAnimationFrame(tick); } });
+
+  const dev={ cores: nav.hardwareConcurrency||null, mem: nav.deviceMemory||null, bat:null, batOk:false };
+  try{ if(nav.getBattery) nav.getBattery().then(b=>{ dev.batOk=true; const up=()=>{ dev.bat={level:b.level, charging:b.charging}; }; up();
+      b.addEventListener('levelchange',up); b.addEventListener('chargingchange',up); }).catch(()=>{}); }catch(e){}
+  const conn=()=>nav.connection||nav.mozConnection||nav.webkitConnection||null;
+
   function stats(){
-    for(const k in vals){ vals[k]=Math.max(4,Math.min(96,vals[k]+(Math.random()-.5)*14)); const a=-135+vals[k]*2.7;
-      $('#g-'+k).setAttribute('d',garc(36,-135,a)); $('#gv-'+k).textContent=Math.round(vals[k]); }
-    vram=Math.max(.6,Math.min(1.9,vram+(Math.random()-.5)*.15)); $('#sbV').style.width=(vram/2*100)+'%'; $('#vV').textContent=vram.toFixed(1)+'/2.0G';
-    disk=Math.min(99,disk+(Math.random()-.45)*.2); $('#sbD').style.width=disk+'%'; $('#vD').textContent=Math.round(disk)+'%';
-    tok.push(12+Math.random()*9); if(tok.length>24) tok.shift(); $('#spark polyline').setAttribute('points',tok.map((v,i)=>`${(i/23*100).toFixed(1)},${(20-(v-10)/12*18).toFixed(1)}`).join(' ')); $('#vT').textContent=tok[tok.length-1].toFixed(1)+'/s';
+    const now=performance.now(), dt=now-last;
+    if(low()) fps=null; else if(dt>0){ fps=Math.round(frames*1000/dt); }
+    frames=0; last=now;
+    gauge('fps', fps==null? null : fps, fps/60*100, fps!=null&&fps<30);
+    const pm=performance.memory;
+    if(pm&&pm.jsHeapSizeLimit){ const h=pm.usedJSHeapSize/pm.jsHeapSizeLimit*100; gauge('heap', h<1? h.toFixed(1) : Math.round(h), h, h>70); $('#gv-heap').parentNode.parentNode.title='This page uses '+(pm.usedJSHeapSize/1048576).toFixed(0)+' MB of browser memory'; }
+    else gauge('heap',null);
+    if(dev.bat){ const l=Math.round(dev.bat.level*100); gauge('bat', l, l, l<20&&!dev.bat.charging); $('#gv-bat').parentNode.parentNode.title=dev.bat.charging?'Charging':'On battery'; }
+    else gauge('bat',null);
+    // cores and memory: what the browser reports (memory is rounded and capped at 8 GB by browsers)
+    $('#vC').textContent=dev.cores? dev.cores+' THREADS' : NA; bar('sbC', dev.cores? dev.cores/16*100 : null);
+    $('#vM').textContent=dev.mem? (dev.mem>=8?'8+ GB':dev.mem+' GB') : NA; bar('sbM', dev.mem? dev.mem/8*100 : null);
+    const c=conn(); if(!nav.onLine){ $('#vN').textContent='OFFLINE'; bar('sbN',0); }
+    else if(c&&c.downlink!=null){ $('#vN').textContent=(c.effectiveType||'').toUpperCase()+' · '+(c.downlink>=10?Math.round(c.downlink):c.downlink)+' MB/S'; bar('sbN', Math.min(100,c.downlink/10*100)); }
+    else { $('#vN').textContent='ONLINE'; bar('sbN',null); }
+    $('#vN').title='Speed is the browser\'s own estimate in megabits per second';
+    // frame-time sparkline (real milliseconds per frame)
+    const pts=ftimes.slice(-24);
+    if(!low()&&pts.length>2){ const mx=Math.max(34,...pts); $('#spark polyline').setAttribute('points',pts.map((v,i)=>`${(i/(pts.length-1)*100).toFixed(1)},${(19-Math.min(v,mx)/mx*18).toFixed(1)}`).join(' '));
+      const avg=pts.reduce((a,b)=>a+b,0)/pts.length; $('#vT').textContent=avg.toFixed(1)+' MS'; }
+    else { $('#spark polyline').setAttribute('points',''); $('#vT').textContent=low()?'PAUSED':'--'; }
   }
-  stats(); setInterval(()=>{ if(!low()) stats(); },1400);
+  stats(); setInterval(stats,1400); window.addEventListener('online',stats); window.addEventListener('offline',()=>{ stats(); runScan(true); });
+
+  // ---- perimeter scan: real checks, one blip per check ----
+  function sysInfo(){ const ua=nav.userAgent||''; const d=nav.userAgentData; let os='', br='';
+    if(d&&d.platform) os=d.platform; else os=/Windows/.test(ua)?'Windows':/Android/.test(ua)?'Android':/iPhone|iPad/.test(ua)?'iOS':/Mac OS X/.test(ua)?'macOS':/CrOS/.test(ua)?'ChromeOS':/Linux/.test(ua)?'Linux':'';
+    if(d&&d.brands){ const b=d.brands.find(x=>!/Not|Chromium/i.test(x.brand))||d.brands.find(x=>/Chromium/i.test(x.brand)); if(b) br=b.brand.replace('Google ','').replace('Microsoft ','')+' '+b.version; }
+    if(!br){ const m=ua.match(/(Edg|OPR|Firefox|Chrome|Version)\/(\d+)/); if(m) br=({Edg:'Edge',OPR:'Opera',Version:/Safari/.test(ua)?'Safari':'Browser'}[m[1]]||m[1])+' '+m[2]; }
+    return [br,os].filter(Boolean).join(' · ')||NA; }
+  async function perm(name){ try{ if(!nav.permissions) return null; const r=await nav.permissions.query({name}); return r.state; }catch(e){ return null; } }
+  const checks=[
+    ['link','Network link', async()=>{ const c=conn(); const on=nav.onLine; return {ok:on, v:on?(c&&c.effectiveType?'ONLINE · '+c.effectiveType.toUpperCase():'ONLINE'):'OFFLINE', warn:!on}; }],
+    ['screen','Screen', async()=>{ const w=screen.width, h=screen.height, r=window.devicePixelRatio||1; return {ok:!!w, v:w? `${w}×${h} @${+r.toFixed(2)}x`:NA}; }],
+    ['sys','Browser and OS', async()=>{ const v=sysInfo(); return {ok:v!==NA, v}; }],
+    ['cores','CPU threads', async()=>({ok:!!dev.cores, v:dev.cores? dev.cores+' threads':NA})],
+    ['mem','Device memory', async()=>({ok:!!dev.mem, v:dev.mem? (dev.mem>=8?'8 GB or more':dev.mem+' GB'):NA, warn:dev.mem&&dev.mem<8})],
+    ['gpu','Graphics', async()=>{ try{ const g=document.createElement('canvas').getContext('webgl'); if(!g) return {ok:false,v:NA}; const x=g.getExtension('WEBGL_debug_renderer_info');
+        let v=x? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'WebGL ready'; v=String(v).replace(/^ANGLE \(|\)$/g,'').split(',').slice(0,2).join(',').replace(/Direct3D.*|vs_.*|\(0x[0-9A-F]+\)/gi,'').trim(); return {ok:true, v:v||'WebGL ready'}; }catch(e){ return {ok:false,v:NA}; } }],
+    ['cam','Camera and mic', async()=>{ const c=await perm('camera'), m=await perm('microphone'); if(!c&&!m) return {ok:false,v:NA};
+        const used=[c,m].includes('granted'); return {ok:true, v:used?'ALLOWED':'NOT IN USE', warn:used}; }],
+    ['bat','Battery', async()=>{ if(!dev.bat) return {ok:false,v:NA}; const l=Math.round(dev.bat.level*100); return {ok:true, v:l+'%'+(dev.bat.charging?' · charging':''), warn:l<20&&!dev.bat.charging}; }],
+    ['store','Local storage', async()=>{ let ok=false; try{ const k='orion:t'; localStorage.setItem(k,'1'); localStorage.removeItem(k); ok=true; }catch(e){} return {ok:true, v:ok?'AVAILABLE':'BLOCKED (fine)', warn:!ok}; }]
+  ];
+  const radar=$('#radar'), sLine=$('#scanLine'), sState=$('#scanState'); let scanning=false, lastScan=null;
+  function placeBlip(i,n,res){ const a=(i/n)*Math.PI*2-Math.PI/2+.35, r=res.ok?(res.warn?.36:.24+((i*7)%3)*.05):.42;
+    const b=document.createElement('span'); b.className='blip new'+(res.warn?' amber':'')+(res.ok?'':' na');
+    b.style.left=(50+Math.cos(a)*r*100)+'%'; b.style.top=(50+Math.sin(a)*r*100)+'%';
+    b.style.animationDelay=low()?'0s':`0s, ${(-(i/n)*3.2).toFixed(2)}s`; b.title=checks[i][1]+': '+res.v; radar.append(b); }
+  function logScan(m,t,w){ const d=new Date(), row=document.createElement('div');
+    row.innerHTML=`<span class="ts">${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}</span><span class="src${w?' w':''}">${m}</span><span></span>`; row.lastChild.textContent=t;
+    const L=$('#log'); if(L){ L.append(row); while(L.children.length>7) L.firstChild.remove(); } }
+  async function runScan(quiet){
+    if(scanning) return lastScan; scanning=true; radar.querySelectorAll('.blip').forEach(b=>b.remove()); radar.classList.add('scanning');
+    const res={}; const gap=low()?0:quiet?140:260;
+    for(let i=0;i<checks.length;i++){ const [k,label,fn]=checks[i]; sState.textContent=`SCANNING ${i+1}/${checks.length}`; sLine.innerHTML=`Checking <b></b>…`; sLine.querySelector('b').textContent=label.toLowerCase();
+      let r; try{ r=await fn(); }catch(e){ r={ok:false,v:NA}; } res[k]=r; placeBlip(i,checks.length,r); if(!quiet) beep(620+i*40,.03);
+      if(!quiet) logScan('scan',label+': '+r.v, r.warn);
+      if(gap) await new Promise(z=>setTimeout(z,gap)); }
+    $('#sLink').textContent=res.link.v; $('#sScr').textContent=res.screen.v; $('#sSys').textContent=res.sys.v; $('#sSys').title=res.sys.v; $('#sCam').textContent=res.cam.v;
+    $('#sLink').className=res.link.warn?'warn-t':''; $('#sCam').className=res.cam.warn?'warn-t':'';
+    const ok=Object.values(res).filter(r=>r.ok).length, warn=Object.values(res).filter(r=>r.warn).length;
+    sState.textContent=`DONE ${ok}/${checks.length}`; sLine.innerHTML=`<b>${ok}</b> checks read · <b>${checks.length-ok}</b> not available here${warn?` · <b>${warn}</b> to note`:''}`;
+    radar.classList.remove('scanning'); scanning=false; lastScan={res,ok,warn}; updateMap(res); return lastScan; }
+  radar.addEventListener('click',()=>runScan(false));
+  setTimeout(()=>runScan(true), boot.isConnected? 2600 : 400);
 
   // ---- event stream ----
   const LG=[['watcher','idle · 0 file changes'],['model','warm · qwen 3B q4 · ctx 4096'],['guard','policy check passed'],['memory','2 notes indexed'],['voice','wake-word listener idle'],['undo','journal ok · 14 entries'],['net','outbound blocked · offline mode'],['plugins','4 loaded · 0 errors'],['scheduler','next cleanup 18:00'],['guard','approval required: run_command']];
@@ -151,17 +229,21 @@
     m+=`<g class="node" data-k="${k}"><circle class="ring" cx="${x}" cy="${y}" r="${main?17:12}" style="stroke:${k==='net'?'var(--warn)':'var(--accent)'};fill:var(--bg)" stroke-width="1.4"/>
         <circle cx="${x}" cy="${y}" r="${main?6:3}" style="fill:${k==='net'?'var(--warn)':'var(--accent)'}"/>
         <text x="${x}" y="${y+(y<75?-18:main?32:26)}" text-anchor="middle" font-size="9" style="fill:var(--muted);font-family:var(--mono);letter-spacing:1px">${l}</text></g>`; });
-  const sm=$('#sysmap'); sm.innerHTML=m;
+  const sm=$('#sysmap'); sm.innerHTML=m; if(matchMedia('(hover:none)').matches) $('#mapInfo').textContent='Tap a node';
+  function updateMap(r){ if(dev.cores) nodes.cpu[3]=dev.cores+' threads on this device. The app runs the model here.'; if(r&&r.gpu&&r.gpu.ok) nodes.gpu[3]=r.gpu.v+'. Speeds up the model if it has 2 GB+.'; if(r&&r.link) nodes.net[3]=(nav.onLine?'Online now.':'Offline now.')+' The app stays offline unless you turn on web search.'; }
   sm.addEventListener('pointerover',e=>{ const n=e.target.closest('.node'); if(n){ const d=nodes[n.dataset.k]; $('#mapInfo').innerHTML=`<b style="color:var(--accent)">${d[2]}</b> · ${d[3]}`; } });
 
   // ---- waveform in command bar ----
   const cv=$('#wave'), cx=cv.getContext('2d'); let energy=.25, ph=0;
-  function wave(){ const w=cv.width,h=cv.height, col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#3fd8ff';
+  let col='#3fd8ff'; const readCol=()=>{ col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#3fd8ff'; }; readCol();
+  new MutationObserver(readCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-ot']});
+  function wave(){ const w=cv.width,h=cv.height;
     cx.clearRect(0,0,w,h); energy+= (.25-energy)*.04; ph+=.12;
     for(let k=0;k<3;k++){ cx.strokeStyle=col; cx.globalAlpha=[.9,.45,.25][k]; cx.lineWidth=k?1:1.4; cx.beginPath();
       for(let x=0;x<=w;x+=2){ const env=Math.sin(Math.PI*x/w); const y=h/2+Math.sin(x*.18+ph*(1+k*.3)+k)*env*h*.42*energy*(1-k*.25); x?cx.lineTo(x,y):cx.moveTo(x,y);} cx.stroke(); }
-    cx.globalAlpha=1; if(!low()) requestAnimationFrame(wave); }
-  wave(); window.addEventListener('orion:motion',()=>{ if(!low()) wave(); });
+    cx.globalAlpha=1; if(!low() && window.orionHeroAwake!==false) requestAnimationFrame(wave); else waving=false; }
+  let waving=false; const startWave=()=>{ if(!waving && !low() && window.orionHeroAwake!==false){ waving=true; requestAnimationFrame(wave); } };
+  waving=true; wave(); window.addEventListener('orion:motion',startWave); window.addEventListener('orion:wake',startWave);
 
   // ---- command bar ----
   const out=$('#cmdOut'), inp=$('#cmdIn'); let hideT;
@@ -170,11 +252,11 @@
   document.addEventListener('keydown',e=>{ if(e.key==='/'&&document.activeElement!==inp&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){ e.preventDefault(); inp.focus(); } });
   const cmds={
     help:()=>'Commands: <b>scan</b> · <b>theme hud|aurora|ember|light</b> · <b>low on|off</b> · <b>sound on|off</b> · <b>time</b> · <b>download</b> · <b>chat</b> · <b>keys</b> · <b>clear</b>\n(This is a website demo. The real app does real actions, after you approve them.)',
-    scan:()=>{ R.click(); return 'Scanning (demo)…\n<b>2.4 GB</b> temp files · <b>311</b> duplicate photos · <b>14</b> startup apps\nIn the app, ORION would show the list and ask before moving anything to the undo bin.'; },
+    scan:()=>{ R.click(); runScan(false).then(s=>{ if(!s) return; const r=s.res, e=x=>String(x).replace(/[<>&"]/g,''); say(`Scan done: <b>${s.ok}</b>/${checks.length} checks read.\n${e(r.sys.v)} · ${e(r.cores.v)} · memory ${e(r.mem.v)} · ${e(r.screen.v)}\nThis is what your browser can see. The desktop app reads real CPU, RAM, disk and temp files, then asks before changing anything.`); }); return 'Scanning this device…'; },
     theme:a=>{ if(['hud','aurora','ember','light'].includes(a)){ orionSetTheme(a); return 'Theme set to <b>'+a+'</b>.'; } return 'Try: theme hud, theme ember, theme aurora, theme light'; },
     low:a=>{ const want=a!=='off'; if(low()!==want) orionSetMotion(want); return 'Low graphics <b>'+(want?'on':'off')+'</b>.'; },
     sound:a=>{ orionSetSound(a!=='off'); return 'Sound <b>'+(snd?'on':'off')+'</b>.'; },
-    time:()=>'It is <b>'+new Date().toLocaleTimeString()+'</b>.',
+    time:()=>'It is <b>'+new Date().toLocaleTimeString()+'</b> ('+tzLabel(new Date()).toLowerCase()+').',
     download:()=>{ setTimeout(()=>location.href=orionCarry('download.html'),500); return 'Opening downloads…'; },
     chat:()=>{ setTimeout(()=>location.href=orionCarry('chat.html'),500); return 'Opening ORION Web…'; },
     keys:()=>{ setTimeout(()=>location.href=orionCarry('byok.html'),500); return 'Opening the key guide…'; },
@@ -186,3 +268,45 @@
     say(cmds[c]? cmds[c](rest.join(' ')) : `Unknown command "<b>${c.replace(/[<>&"]/g,'')}</b>". Type <b>help</b>.`); });
   window.say=say;
 })();
+
+// ---- screenshot gallery ----
+(function(){
+  const T=[...document.querySelectorAll('.gthumb')], img=document.getElementById('gImg'); if(!T.length||!img) return;
+  let i=0; const n=T.length;
+  function show(k){ i=(k+n)%n; const b=T[i]; T.forEach(x=>x.classList.toggle('on',x===b)); T.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    img.src=b.dataset.src; img.alt='ORION app: '+b.dataset.cap; document.getElementById('gCap').textContent=b.dataset.cap;
+    document.getElementById('gNum').textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0'); }
+  T.forEach((b,k)=>b.addEventListener('click',()=>show(k)));
+  document.getElementById('gPrev').onclick=()=>show(i-1); document.getElementById('gNext').onclick=()=>show(i+1);
+  document.querySelector('.gallery').addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ show(i+1); e.preventDefault(); } if(e.key==='ArrowLeft'){ show(i-1); e.preventDefault(); } });
+  // warm the cache for the next image only
+  img.addEventListener('load',()=>{ const nx=T[(i+1)%n]; if(nx){ const p=new Image(); p.src=nx.dataset.src; } });
+})();
+
+// ---- small screens: the live panels move into their own section under the hero ----
+(function(){
+  const colR=document.querySelector('.col-r'), grid=document.querySelector('.hud-grid'), cine=document.getElementById('cine'); if(!colR||!grid||!cine) return;
+  const sec=document.createElement('section'); sec.className='live-m'; sec.setAttribute('aria-label','Your device, live');
+  sec.innerHTML='<div class="sec-title"><h2>Your device, live</h2><span class="tag">// Read by your browser</span></div><div class="live-slot"></div>';
+  const slot=sec.querySelector('.live-slot'), mq=matchMedia('(max-width:1000px)');
+  function place(){ if(mq.matches){ if(!sec.isConnected) cine.after(sec); slot.append(colR); colR.querySelectorAll('.widget').forEach(w=>w.style.transform=''); }
+    else if(colR.parentNode!==grid){ grid.append(colR); sec.remove(); } }
+  place(); mq.addEventListener('change',place);
+})();
+
+// ---- keep it light: sleep the hero when unseen, and switch to low graphics on slow PCs ----
+(function(){
+  const cine=document.getElementById('cine'); if(!cine) return;
+  window.orionHeroAwake=true;
+  const set=v=>{ if(window.orionHeroAwake===v) return; window.orionHeroAwake=v; cine.classList.toggle('idle',!v); if(v) window.dispatchEvent(new Event('orion:wake')); };
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>set(e.isIntersecting && !document.hidden)),{threshold:0.05}).observe(cine);
+  document.addEventListener('visibilitychange',()=>set(!document.hidden && cine.getBoundingClientRect().bottom>0));
+  // auto low graphics: only when the visitor never chose, and the page really runs slowly
+  const chose = orionStore.get('orion-motion',null)!==null || /[?&]om=/.test(location.search);
+  if(chose || orionLowMotion() || navigator.webdriver) return;
+  setTimeout(()=>{ if(document.hidden) return; let n=0, t0=performance.now();
+    const f=now=>{ n++; if(now-t0<2500) requestAnimationFrame(f); else { const fps=n*1000/(now-t0);
+      if(fps<38 && !document.hidden){ orionSetMotion(true); orionToast('Switched to low graphics so the site runs smoothly. You can change this in Display.'); } } };
+    requestAnimationFrame(f); }, 4500);
+})();
+

@@ -1,6 +1,7 @@
 /* ORION icon set: one stroke style, 24x24 grid. Use: <svg class="i"><use href="#i-name"/></svg> */
 (function(){
   const P = {
+    folder:'<path d="M3 6h6l2 2h10v11H3z"/><path d="M3 10h18"/>',
     home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
     download:'<path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/>',
     chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/>',
