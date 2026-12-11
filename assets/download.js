@@ -105,17 +105,46 @@
       $('#wrStatus').textContent = p<1 ? `${msgs[k]}… ${Math.round(p*100)}%` : 'Ready.';
       if(p>=1){ clearInterval(timer); showReady(); } };
     function showReady(){
-      const sha=R.sha256[ed.id];
+      const sha=R.sha256[ed.id], url=R.baseUrl+file, canPick=typeof window.showSaveFilePicker==='function';
       ready.innerHTML = `<div class="tag">// ${live?'Your download is ready':'Preview: installers not published yet'}</div>
         <div class="file" style="margin:6px 0">${file} · <span class="sz">${fmtSize(ed.sizeMB)}</span></div>
         ${sha?`<div class="sha">SHA-256 ${sha}</div>`:''}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-          ${live?`<a class="btn primary" href="${R.baseUrl+file}" download>${icon('download')} Download installer</a>`:`<button class="btn primary" disabled>${icon('download')} Download installer</button>`}
-          <a class="btn ghost" href="https://ollama.com/download/windows" target="_blank" rel="noopener">Get Ollama (free)</a>
+        <div class="save-steps">
+          <div class="save-step"><span class="n">1</span><div><b>Choose where to save it</b>
+            ${canPick?`<div class="muted">Pick any folder, for example on your <b>G:</b> drive if <b>C:</b> is full.</div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px"><button type="button" class="btn ghost" id="pickLoc">${icon('folder')} Choose location…</button><span class="readout" id="pickInfo">Not chosen yet</span></div>`
+            :`<div class="muted">Your browser saves to its Downloads folder unless you turn on asking:
+              <b>Chrome</b> Settings › Downloads › "Ask where to save each file" · <b>Edge</b> Settings › Downloads › "Ask me what to do with each download" · <b>Firefox</b> Settings › General › "Always ask you where to save files".</div>`}</div></div>
+          <div class="save-step"><span class="n">2</span><div><b>Download</b>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+              ${live?`<button type="button" class="btn primary" id="dlGo">${icon('download')} Download installer</button>`:`<button class="btn primary" disabled>${icon('download')} Download installer</button>`}
+              <a class="btn ghost" href="https://ollama.com/download/windows" target="_blank" rel="noopener">Get Ollama (free)</a></div>
+            <div class="progress" id="dlProg" hidden style="margin-top:8px"><i></i></div><div class="readout" id="dlInfo"></div></div></div>
         </div>
-        <ol><li>Install Ollama if you don't have it.</li><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes.</li><li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li></ol>
-        ${live?'':'<p class="readout" style="margin:8px 0 0">The button turns on once the owner adds the file link in config.js.</p>'}`;
+        <ol><li>Install Ollama if you don't have it.</li><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes. If it asks where to install, you can pick another drive.</li><li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li>
+          <li>Short on space on C:? AI models are stored by Ollama: open Ollama's settings and change the model location to a folder on another drive (or set the <code>OLLAMA_MODELS</code> environment variable).</li></ol>
+        ${live?'':'<p class="readout" style="margin:8px 0 0">The download button turns on once the owner adds the file link in config.js.</p>'}`;
       ready.hidden=false;
+      let handle=null; const info=$('#dlInfo');
+      const pick=$('#pickLoc');
+      if(pick) pick.onclick=async()=>{ try{ handle=await window.showSaveFilePicker({suggestedName:file, startIn:'downloads', types:[{description:'Windows installer',accept:{'application/vnd.microsoft.portable-executable':['.exe']}}]});
+          $('#pickInfo').textContent='Saving as '+handle.name+' in the folder you chose'; }
+        catch(e){ if(e&&e.name!=='AbortError') $('#pickInfo').textContent='Could not open the picker. The browser will ask instead.'; } };
+      const plain=()=>{ const a=document.createElement('a'); a.href=url; a.download=file; a.rel='noopener'; document.body.append(a); a.click(); a.remove(); };
+      const go=$('#dlGo');
+      if(go) go.onclick=async()=>{
+        if(!handle){ if(pick && !go.dataset.warned){ go.dataset.warned='1'; info.textContent='No folder chosen yet. Click "Choose location…" first, or click Download again to use your browser\'s Downloads folder.'; return; }
+          plain(); info.textContent='Download started. Check your browser\'s downloads.'; return; }
+        go.disabled=true; const bar=$('#dlProg'), fill=bar.querySelector('i'); bar.hidden=false; info.textContent='Downloading…';
+        let w=null;
+        try{ const r=await fetch(url); if(!r.ok||!r.body) throw new Error('HTTP '+r.status);
+          const total=+r.headers.get('content-length')||ed.sizeMB*1048576; let got=0; w=await handle.createWritable();
+          const rd=r.body.getReader(); for(;;){ const {done,value}=await rd.read(); if(done) break; await w.write(value); got+=value.length;
+            fill.style.width=Math.min(100,got/total*100)+'%'; info.textContent=`Downloading… ${(got/1048576).toFixed(0)} of ${(total/1048576).toFixed(0)} MB`; }
+          await w.close(); fill.style.width='100%'; info.textContent='Saved to the folder you chose. Now run '+file+'.';
+        }catch(e){ try{ if(w) await w.abort(); }catch(_){}
+          bar.hidden=true; info.textContent='The site could not save it straight to that folder, so your browser will download it instead.'; plain(); }
+        go.disabled=false; };
     }
     step(); timer=setInterval(step,250);
     OrionGames.start(current, $('#gameArea'), $('#gameHud'));

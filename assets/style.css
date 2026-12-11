@@ -114,7 +114,7 @@ footer .wrap{display:flex;gap:20px;flex-wrap:wrap;justify-content:space-between}
 .app-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 60%,transparent)}
 .app-card .glow{position:absolute;width:180px;height:180px;right:-60px;top:-60px;border-radius:50%;background:radial-gradient(closest-side,var(--c),transparent);opacity:.35;filter:blur(10px)}
 .app-card .mini-orb{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,var(--c) 45%,color-mix(in srgb,var(--c) 30%,#000) 80%);box-shadow:0 0 22px var(--c);animation:breathe 4s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.08);box-shadow:0 0 34px var(--c)}}
+@keyframes breathe{50%{transform:scale(1.08)}}
 .app-card h3{margin:0}
 .price{font-size:1.5rem;font-weight:800}
 .price s{font-size:1rem;color:var(--muted);font-weight:500;margin-right:6px}
@@ -236,8 +236,8 @@ select.chip option{background:var(--bg2);color:var(--text)}
 .float.f1{top:6%;left:-4%}.float.f2{top:10%;right:-6%}.float.f3{bottom:8%;left:-2%}.float.f4{bottom:4%;right:-4%}
 @media (max-width:980px){.hero2{grid-template-columns:1fr;text-align:center}.hero2 .lead{margin:0 auto}.hero2 .cta,.status-line{justify-content:center}.float{display:none}}
 .voice-line{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);display:flex;gap:3px;align-items:center;height:26px}
-.voice-line i{width:3px;background:var(--accent);border-radius:2px;height:20%;animation:eq 1.2s ease-in-out infinite;opacity:.8}
-@keyframes eq{50%{height:100%}}
+.voice-line i{width:3px;background:var(--accent);border-radius:2px;height:100%;transform:scaleY(.2);animation:eq 1.2s ease-in-out infinite;opacity:.8}
+@keyframes eq{50%{transform:scaleY(1)}}
 .sys-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:26px}
 .sys-grid .panel-hud h3{font-size:1.08rem;margin:10px 0 6px;display:flex;align-items:center;gap:10px}
 .sys-grid .panel-hud p{margin:0;color:var(--muted);font-size:.95rem}
@@ -590,3 +590,18 @@ button.radar:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
 .cmd-out:not(:empty){background:var(--bg)!important;z-index:5}
 .ready-box .file{word-break:normal;overflow-wrap:anywhere}
 .ready-box .file .sz{white-space:nowrap}
+
+/* ---------- performance: no live blurs over moving things ---------- */
+.aurora{filter:none;opacity:.6}
+.aurora span{mix-blend-mode:normal!important;will-change:transform}
+header.top{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,transparent)}
+.card{backdrop-filter:none}
+.modal{backdrop-filter:none;background:rgba(3,4,12,.86)}
+.app-card .glow{filter:none;opacity:.25}
+/* hero sleeps when it is off screen or the tab is hidden */
+.cine.idle *, .cine.idle{animation-play-state:paused!important}
+.cine.idle .reactor{transition:none}
+.save-steps{display:grid;gap:10px;margin-top:12px}
+.save-step{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:.9rem}
+.save-step .n{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.75rem}
+.save-step .muted{font-size:.82rem;margin-top:2px}

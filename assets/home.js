@@ -235,12 +235,15 @@
 
   // ---- waveform in command bar ----
   const cv=$('#wave'), cx=cv.getContext('2d'); let energy=.25, ph=0;
-  function wave(){ const w=cv.width,h=cv.height, col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#3fd8ff';
+  let col='#3fd8ff'; const readCol=()=>{ col=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#3fd8ff'; }; readCol();
+  new MutationObserver(readCol).observe(document.documentElement,{attributes:true,attributeFilter:['data-ot']});
+  function wave(){ const w=cv.width,h=cv.height;
     cx.clearRect(0,0,w,h); energy+= (.25-energy)*.04; ph+=.12;
     for(let k=0;k<3;k++){ cx.strokeStyle=col; cx.globalAlpha=[.9,.45,.25][k]; cx.lineWidth=k?1:1.4; cx.beginPath();
       for(let x=0;x<=w;x+=2){ const env=Math.sin(Math.PI*x/w); const y=h/2+Math.sin(x*.18+ph*(1+k*.3)+k)*env*h*.42*energy*(1-k*.25); x?cx.lineTo(x,y):cx.moveTo(x,y);} cx.stroke(); }
-    cx.globalAlpha=1; if(!low()) requestAnimationFrame(wave); }
-  wave(); window.addEventListener('orion:motion',()=>{ if(!low()) wave(); });
+    cx.globalAlpha=1; if(!low() && window.orionHeroAwake!==false) requestAnimationFrame(wave); else waving=false; }
+  let waving=false; const startWave=()=>{ if(!waving && !low() && window.orionHeroAwake!==false){ waving=true; requestAnimationFrame(wave); } };
+  waving=true; wave(); window.addEventListener('orion:motion',startWave); window.addEventListener('orion:wake',startWave);
 
   // ---- command bar ----
   const out=$('#cmdOut'), inp=$('#cmdIn'); let hideT;
@@ -290,3 +293,20 @@
     else if(colR.parentNode!==grid){ grid.append(colR); sec.remove(); } }
   place(); mq.addEventListener('change',place);
 })();
+
+// ---- keep it light: sleep the hero when unseen, and switch to low graphics on slow PCs ----
+(function(){
+  const cine=document.getElementById('cine'); if(!cine) return;
+  window.orionHeroAwake=true;
+  const set=v=>{ if(window.orionHeroAwake===v) return; window.orionHeroAwake=v; cine.classList.toggle('idle',!v); if(v) window.dispatchEvent(new Event('orion:wake')); };
+  if('IntersectionObserver' in window) new IntersectionObserver(es=>es.forEach(e=>set(e.isIntersecting && !document.hidden)),{threshold:0.05}).observe(cine);
+  document.addEventListener('visibilitychange',()=>set(!document.hidden && cine.getBoundingClientRect().bottom>0));
+  // auto low graphics: only when the visitor never chose, and the page really runs slowly
+  const chose = orionStore.get('orion-motion',null)!==null || /[?&]om=/.test(location.search);
+  if(chose || orionLowMotion() || navigator.webdriver) return;
+  setTimeout(()=>{ if(document.hidden) return; let n=0, t0=performance.now();
+    const f=now=>{ n++; if(now-t0<2500) requestAnimationFrame(f); else { const fps=n*1000/(now-t0);
+      if(fps<38 && !document.hidden){ orionSetMotion(true); orionToast('Switched to low graphics so the site runs smoothly. You can change this in Display.'); } } };
+    requestAnimationFrame(f); }, 4500);
+})();
+
