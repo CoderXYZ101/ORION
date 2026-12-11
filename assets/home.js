@@ -265,3 +265,17 @@
     say(cmds[c]? cmds[c](rest.join(' ')) : `Unknown command "<b>${c.replace(/[<>&"]/g,'')}</b>". Type <b>help</b>.`); });
   window.say=say;
 })();
+
+// ---- screenshot gallery ----
+(function(){
+  const T=[...document.querySelectorAll('.gthumb')], img=document.getElementById('gImg'); if(!T.length||!img) return;
+  let i=0; const n=T.length;
+  function show(k){ i=(k+n)%n; const b=T[i]; T.forEach(x=>x.classList.toggle('on',x===b)); T.forEach(x=>x.setAttribute('aria-pressed',x===b));
+    img.src=b.dataset.src; img.alt='ORION app: '+b.dataset.cap; document.getElementById('gCap').textContent=b.dataset.cap;
+    document.getElementById('gNum').textContent=String(i+1).padStart(2,'0')+' / '+String(n).padStart(2,'0'); }
+  T.forEach((b,k)=>b.addEventListener('click',()=>show(k)));
+  document.getElementById('gPrev').onclick=()=>show(i-1); document.getElementById('gNext').onclick=()=>show(i+1);
+  document.querySelector('.gallery').addEventListener('keydown',e=>{ if(e.key==='ArrowRight'){ show(i+1); e.preventDefault(); } if(e.key==='ArrowLeft'){ show(i-1); e.preventDefault(); } });
+  // warm the cache for the next image only
+  img.addEventListener('load',()=>{ const nx=T[(i+1)%n]; if(nx){ const p=new Image(); p.src=nx.dataset.src; } });
+})();

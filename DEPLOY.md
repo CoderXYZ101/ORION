@@ -57,6 +57,16 @@ GitHub (**Settings > Pages > Custom domain**) and follow the DNS steps they show
 - **Stripe**: create a **Payment Link** per product. The bundle picks are sent as `client_reference_id`.
 - Licence keys: Lemon Squeezy can generate them for you (turn on "License keys" on the product).
 
+## Licence keys for ORION Pro (Lemon Squeezy + Netlify)
+The key functions are already in `netlify/functions/` (`lemonsqueezy-webhook.mjs`, `claim-licence.mjs`,
+`lib/orion-licence.mjs`). They need the site on **Netlify** (Option C); Firebase Hosting can't run them.
+- Full setup, environment variables and Lemon Squeezy webhook steps: `orion_v1/server/README.md` in the app folder.
+- **The signing key goes ONLY into the secret Netlify setting `ORION_SIGNING_KEY`.** Never put the .pem file
+  or its text in this repo, in `config.js`, or anywhere in the site. If it leaks, anyone can make Pro keys.
+- Buyers get their key on `claim.html` (order number + email). In Lemon Squeezy, set the product's
+  thank-you / confirmation link to `https://YOUR-SITE/claim.html`.
+- When the shop is live, set `licence.demo: false` in `assets/config.js` so the page never shows the sample key.
+
 ## Publish an app update
 The ORION app checks `https://YOUR-SITE/version.json`. The sample in this folder says 1.0.0, so nobody is offered an update yet.
 1. Build the new installer, e.g. `ORION-Setup.exe` for version 1.0.1.
