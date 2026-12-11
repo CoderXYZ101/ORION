@@ -1,0 +1,154 @@
+(function(){
+  const C = ORION_CONFIG, $ = s=>document.querySelector(s), money = n=>n===0?'Free':C.symbol+n;
+  const fmtSize = mb => mb>=1024 ? (mb/1024).toFixed(1)+' GB' : mb+' MB';
+  let pc = null;
+
+  // ---- plan strip ----
+  const eds = C.editions.filter(e=>e.tier==='edition'), prices = eds.map(e=>e.price);
+  const plans = [
+    {t:'Free', p:'$0', d:'ORION with 4 starter plugins. Yours to keep.', b:'Download Free', act:'dl:free'},
+    {t:'Pro editions', p:`${C.symbol}${Math.min(...prices)}–${Math.max(...prices)}`, d:`One-time price per edition. ${C.bundle3.label} for ${C.symbol}${C.bundle3.price}.`, b:"Build a bundle", act:"scroll:bundle"},
+    {t:'ORION Core', p: C.core.saleOn?`${C.symbol}${C.core.salePrice} <s style="font-size:1rem" class="muted">${C.symbol}${C.core.price}</s>`:`${C.symbol}${C.core.price}`, d:'Every edition and plugin, plus personalizing by code.', b:'Buy Core', act:'buy:core', hot:true},
+    {t:'Custom order', p:'Quoted', d:'Tell us your needs. We reply with price and days, or decline.', b:'Personalize', act:'scroll:personalize'}
+  ];
+  $('#plans').innerHTML = plans.map(p=>`<div class="card" style="${p.hot?'border-color:var(--accent2)':''}">
+    ${p.hot&&C.core.saleOn?'<span class="pill">Launch sale</span>':''}
+    <h3 style="margin-top:8px">${p.t}</h3><div class="price">${p.p}</div><p class="muted">${p.d}</p>
+    <button class="btn ${p.hot?'primary':'ghost'}" data-act="${p.act}">${p.b}</button></div>`).join('');
+
+  // ---- app cards ----
+  function fits(e){ if(!pc) return null; return pc.ram>=e.ram && pc.disk>=e.diskGB; }
+  function card(e){
+    const f = fits(e);
+    const price = e.tier==='core' && C.core.saleOn ? `<s>${C.symbol}${C.core.price}</s>${C.symbol}${C.core.salePrice}` : money(e.price);
+    const gpuNote = pc && e.vram>pc.vram ? ' (will use CPU, slower)' : '';
+    return `<article class="card app-card" style="--c:${e.color}" data-tier="${e.tier}">
+      <div class="glow"></div>
+      <div style="display:flex;gap:12px;align-items:center"><div class="mini-orb"></div>
+        <div><h3>${e.name}</h3><span class="pill">${e.tag}</span></div></div>
+      <p class="muted" style="margin:0">${e.blurb}</p>
+      <div class="price">${price}${e.price?'<span class="muted" style="font-size:.8rem;font-weight:500"> one time</span>':''}</div>
+      <div class="specs">
+        <div><span class="muted">Download</span><b>${fmtSize(e.sizeMB)}</b></div>
+        <div><span class="muted">RAM</span><b>${e.ram} GB+</b></div>
+        <div><span class="muted">VRAM</span><b>${e.vram?e.vram+' GB+':'Not needed'}</b></div>
+        <div><span class="muted">Disk</span><b>${e.diskGB} GB</b></div>
+      </div>
+      <div style="font-size:.85rem"><span class="muted">Model pack:</span> ${e.pack}</div>
+      ${f===null?'':`<div class="fit ${f?'yes':'no'}">${f?'✓ Fits your PC'+gpuNote:'✕ Needs more RAM or disk'}</div>`}
+      <div class="actions">
+        <button class="btn primary" data-act="dl:${e.id}">Download</button>
+        ${e.price?`<button class="btn ghost" data-act="buy:${e.id}">Buy</button>`:''}
+      </div></article>`;
+  }
+  let filter='all';
+  function renderApps(){ $('#apps').innerHTML = C.editions.filter(e=>filter==='all'||e.tier===filter).map(card).join(''); }
+  document.querySelectorAll('.tabs .chip').forEach(b=>b.onclick=()=>{ filter=b.dataset.f; document.querySelectorAll('.tabs .chip').forEach(x=>x.setAttribute('aria-pressed',x===b)); renderApps(); });
+  renderApps();
+
+  // ---- check my PC ----
+  if(navigator.deviceMemory) $('#pcHint').textContent = `Your browser hints at about ${navigator.deviceMemory} GB or more of RAM (browsers cap this number, so check Task Manager).`;
+  $('#pcCheck').onclick = ()=>{
+    pc = {ram:+$('#pcRam').value||0, vram:+$('#pcVram').value||0, disk:+$('#pcDisk').value||0};
+    const ok = C.editions.filter(fits);
+    const speed = pc.vram>=4?'fast (3B models on GPU)':pc.vram>=2?'good (small models on GPU)':'okay (runs on CPU)';
+    $('#pcResult').innerHTML = `<div class="card" style="padding:16px"><b>${ok.length} of ${C.editions.length}</b> apps fit your PC. Expected speed: <b>${speed}</b>.
+      ${pc.ram<8?'<br><span style="color:var(--danger)">ORION needs at least 8 GB RAM.</span>':''}</div>`;
+    renderApps();
+  };
+
+  // ---- personalize ----
+  $('#depositNote').textContent = C.orders.depositNote;
+  $('#orderBase').innerHTML = C.editions.map(e=>`<option>${e.name}</option>`).join('') + '<option>Not sure</option>';
+  $('#orderForm').onsubmit = async ev=>{
+    ev.preventDefault();
+    const data = Object.fromEntries(new FormData(ev.target)); data.sentAt = new Date().toISOString(); data.status='pending';
+    const st = $('#orderStatus');
+    if(C.orders.endpoint){
+      try{ const r = await fetch(C.orders.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+        if(!r.ok) throw new Error(r.status); st.textContent='Sent! You will get a reply by email.'; ev.target.reset(); }
+      catch(e){ st.textContent='Could not send right now. Please try again later.'; }
+    } else {
+      const list = JSON.parse(orionStore.get('orion-orders','[]')); list.push(data); orionStore.set('orion-orders',JSON.stringify(list));
+      st.textContent='Saved (demo mode: no server yet, so the request stays in this browser).'; ev.target.reset();
+    }
+  };
+
+  // ---- actions ----
+  document.addEventListener('click',e=>{
+    const b = e.target.closest('[data-act]'); if(!b) return;
+    const [k,v] = b.dataset.act.split(':');
+    if(k==='scroll') document.getElementById(v).scrollIntoView({behavior:orionLowMotion()?'auto':'smooth'});
+    if(k==='buy') goCheckout(v);
+    if(k==='dl') openWait(C.editions.find(x=>x.id===v));
+  });
+
+  // ---- checkout ----
+  window.goCheckout=function(id, extra){
+    let url=(C.checkout.links||{})[id];
+    if(!url){ orionToast('Checkout is coming soon. Payments are not set up yet.'); return; }
+    try{ const u=new URL(url); if(extra){ if(C.checkout.provider==='lemonsqueezy') u.searchParams.set('checkout[custom][editions]',extra); else if(C.checkout.provider==='stripe') u.searchParams.set('client_reference_id',extra.replace(/[^a-z0-9_-]/gi,'-')); } url=u.href; }catch(e){ orionToast('That checkout link looks wrong. Check config.js.'); return; }
+    const w=window.open(url,'_blank','noopener'); if(!w) location.href=url;
+  };
+
+  // ---- waiting room ----
+  const modal=$('#waitRoom'); let timer=null, current='spark';
+  function openWait(ed){
+    const R=C.release, file=R.fileName(ed.id), live=!!R.baseUrl;
+    modal.classList.add('open'); document.body.style.overflow='hidden';
+    $('#wrTitle').textContent = `Preparing ${ed.name} ${R.version}`;
+    $('#wrInfo').textContent = `${fmtSize(ed.sizeMB)} installer · model pack ${ed.pack} (downloaded inside the app). Play a game while you wait.`;
+    const ready=$('#wrReady'); ready.hidden=true; ready.innerHTML='';
+    const stages=['CHECK','PACKAGE','VERIFY','READY'], msgs=['Checking which build fits your PC','Packaging the installer','Verifying the file signature','Ready'];
+    $('#wrStatus').insertAdjacentHTML('afterend',''); let st=document.getElementById('wrStages');
+    if(!st){ st=document.createElement('div'); st.id='wrStages'; st.className='stages'; $('#wrStatus').before(st); }
+    let p=0; const total=C.preparingSeconds*1000, start=performance.now();
+    clearInterval(timer);
+    const step=()=>{ p=Math.min(1,(performance.now()-start)/total); $('#wrBar').style.width=(p*100)+'%';
+      const k=Math.min(stages.length-1,Math.floor(p*(stages.length-1)+ (p>=1?1:0)));
+      st.innerHTML=stages.map((n,i)=>`<span class="${i<k?'done':i===k?'on':''}">${i<k?'✓ ':''}${n}</span>`).join('');
+      $('#wrStatus').textContent = p<1 ? `${msgs[k]}… ${Math.round(p*100)}%` : 'Ready.';
+      if(p>=1){ clearInterval(timer); showReady(); } };
+    function showReady(){
+      const sha=R.sha256[ed.id];
+      ready.innerHTML = `<div class="tag">// ${live?'Your download is ready':'Preview: installers not published yet'}</div>
+        <div class="file" style="margin:6px 0">${file} · ${fmtSize(ed.sizeMB)}</div>
+        ${sha?`<div class="sha">SHA-256 ${sha}</div>`:''}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          ${live?`<a class="btn primary" href="${R.baseUrl+file}" download>${icon('download')} Download installer</a>`:`<button class="btn primary" disabled>${icon('download')} Download installer</button>`}
+          <a class="btn ghost" href="https://ollama.com/download/windows" target="_blank" rel="noopener">Get Ollama (free)</a>
+        </div>
+        <ol><li>Install Ollama if you don't have it.</li><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes.</li><li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li></ol>
+        ${live?'':'<p class="readout" style="margin:8px 0 0">The button turns on once the owner adds the file link in config.js.</p>'}`;
+      ready.hidden=false;
+    }
+    step(); timer=setInterval(step,250);
+    OrionGames.start(current, $('#gameArea'), $('#gameHud'));
+  }
+  function closeWait(){ modal.classList.remove('open'); document.body.style.overflow=''; clearInterval(timer); OrionGames.stop(); }
+  $('#wrClose').onclick=closeWait;
+  modal.addEventListener('click',e=>{ if(e.target===modal) closeWait(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&modal.classList.contains('open')) closeWait(); });
+  document.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>{ current=b.dataset.game;
+    document.querySelectorAll('[data-game]').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    OrionGames.start(current,$('#gameArea'),$('#gameHud')); });
+})();
+
+/* ---- pick-any-3 bundle ---- */
+(function(){
+  const C=ORION_CONFIG, $=s=>document.querySelector(s), eds=C.editions.filter(e=>e.tier==='edition');
+  let picked=[];
+  $('#bPrice').textContent=C.symbol+C.bundle3.price;
+  function paint(){
+    $('#pickGrid').innerHTML=eds.map(e=>`<button class="pick" data-id="${e.id}" aria-pressed="${picked.includes(e.id)}"><b>${e.name.replace('ORION ','')}</b><span>${e.tag} · ${C.symbol}${e.price}</span></button>`).join('');
+    $('#slots').innerHTML=[0,1,2].map(i=>{ const e=eds.find(x=>x.id===picked[i]); return `<div class="slot ${e?'full':''}">${e?e.name.replace('ORION ',''):'SLOT '+(i+1)}</div>`; }).join('');
+    const sep=picked.reduce((a,id)=>a+eds.find(e=>e.id===id).price,0);
+    $('#bSep').textContent=C.symbol+sep; $('#bSave').textContent=picked.length===3?C.symbol+Math.max(0,sep-C.bundle3.price):'pick 3';
+    $('#bBuy').disabled=picked.length!==3;
+  }
+  $('#pickGrid').addEventListener('click',e=>{ const b=e.target.closest('.pick'); if(!b) return; const id=b.dataset.id;
+    if(picked.includes(id)) picked=picked.filter(x=>x!==id); else if(picked.length<3) picked.push(id); else orionToast('You can pick 3. Tap one to remove it first.'); paint(); });
+  $('#bClear').onclick=()=>{ picked=[]; paint(); };
+  $('#bBuy').onclick=()=>goCheckout('bundle3', picked.join('-'));
+  paint();
+})();
