@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION · Your private AI assistant, on your own PC</title>
+<meta name="claude:search" content="Website for ORION, a private AI assistant for Windows PCs. HUD-style control-room home page with a compact top bar and display menu, download hub with bundle picker, demo chat, key guide, FAQ, contact and draft legal pages.">
+<meta name="description" content="ORION is a private AI assistant for Windows that runs offline on your own PC, asks before it acts, and can undo file changes.">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+</head>
+<body data-page="home">
+<!-- HERO -->
+<section class="cine" id="cine">
+  <div class="reactor-wrap" id="rwrap"><div class="reactor" id="reactor" aria-hidden="true"><div class="glow"></div></div></div>
+
+  <div class="boot" id="boot" aria-hidden="true">
+    <div class="boot-in">
+      <div class="boot-ring"></div>
+      <pre id="bootLog" class="readout"></pre>
+      <button class="chip" id="bootSkip">Skip</button>
+    </div>
+  </div>
+  <div class="hud-grid">
+    <div class="col-l">
+      <div class="cine-text">
+        <div class="tag">Local AI system · build 1.0 · offline</div>
+        <h1 class="wordmark">ORION</h1>
+        <p class="cine-sub">A private assistant that lives on your PC. It talks, codes, cleans and controls your system, and it asks before anything big.</p>
+        <div class="cta">
+          <a class="btn primary" href="download.html"><svg class="i"><use href="#i-download"/></svg> Get ORION</a>
+          <a class="btn ghost" href="chat.html"><svg class="i"><use href="#i-chat"/></svg> Try ORION Web</a>
+        </div>
+      </div>
+      <div class="panel-hud widget w-log" data-drag>
+        <div class="w-head"><span class="tag">Event stream</span><span class="readout">LIVE · DEMO <span class="grip">⋮⋮</span></span></div>
+        <div class="log" id="log"></div>
+      </div>
+    </div>
+    <div class="col-r">
+      <div class="panel-hud widget w-clock" data-drag>
+        <div class="w-head"><span class="tag">Local time</span><span class="grip">⋮⋮</span></div>
+        <div class="clock-row"><div class="big-time" id="clock">00:00</div><div class="sec" id="sec">00</div></div>
+        <div class="kv"><span>DATE</span><b id="date">--</b></div>
+        <div class="kv"><span>SESSION</span><b id="uptime">00:00:00</b></div>
+      </div>
+      <div class="panel-hud widget" data-drag>
+        <div class="w-head"><span class="tag">Resources</span><span class="readout">DEMO <span class="grip">⋮⋮</span></span></div>
+        <div class="gauges" id="gauges"></div>
+        <div class="kv"><span>VRAM</span><span class="sbar"><i id="sbV"></i></span><b id="vV">--</b></div>
+        <div class="kv"><span>DISK</span><span class="sbar"><i id="sbD"></i></span><b id="vD">--</b></div>
+        <div class="kv"><span>TOKENS</span><svg class="spark" id="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points=""/></svg><b id="vT">--</b></div>
+      </div>
+      <div class="panel-hud widget" data-drag>
+        <div class="w-head"><span class="tag">Perimeter scan</span><span class="readout">OUTBOUND <b class="warn-t">0</b> <span class="grip">⋮⋮</span></span></div>
+        <div class="radar-row">
+          <div class="radar"><i class="sweep"></i><span class="blip" style="left:64%;top:30%"></span><span class="blip" style="left:30%;top:62%;animation-delay:-1.3s"></span><span class="blip amber" style="left:72%;top:70%;animation-delay:-2.2s"></span></div>
+          <div class="radar-info readout">
+            <div class="kv"><span>MODE</span><b>LOCAL</b></div>
+            <div class="kv"><span>PORTS</span><b>0 OPEN</b></div>
+            <div class="kv"><span>CLOUD</span><b class="warn-t">OFF</b></div>
+            <div class="kv"><span>CAM/MIC</span><b>IDLE</b></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel-hud widget w-map" data-drag>
+        <div class="w-head"><span class="tag">System map</span><span class="grip">⋮⋮</span></div>
+        <svg viewBox="0 0 240 150" class="sysmap" id="sysmap"></svg>
+        <div class="readout" id="mapInfo">Hover a node</div>
+      </div>
+    </div>
+  </div>
+  <form class="cmdbar panel-hud" id="cmd" autocomplete="off">
+    <canvas id="wave" width="120" height="36" aria-hidden="true"></canvas>
+    <label class="sr" for="cmdIn">Command</label>
+    <input id="cmdIn" placeholder="Type a command… try  help" spellcheck="false">
+    <button class="chip" type="submit">Run</button>
+    <button class="chip" type="button" id="sndBtn" aria-pressed="false" title="Interface sounds">Sound: off</button>
+    <div class="cmd-out readout" id="cmdOut" aria-live="polite"></div>
+  </form>
+  <div class="hud-bar readout">
+    <span><i class="dot"></i> OFFLINE</span>
+    <span>APPROVAL <b>ON</b></span>
+    <span>UNDO <b>READY</b></span>
+    <span>MODEL <b>3B LOCAL</b></span>
+    <span class="hide-sm">READOUTS ARE A DEMO</span>
+  </div>
+</section>
+<main class="wrap">
+
+  <!-- SYSTEMS -->
+  <section class="home-sec">
+    <div class="tag">// Systems</div>
+    <h2>Everything runs on your machine</h2>
+    <div class="sys-grid">
+      <div class="panel-hud"><span class="code">SYS-01</span><h3><svg class="i"><use href="#i-broom"/></svg>PC cleanup</h3><p>Finds temp files, old downloads and duplicates. You see the list first, then they go to a safe bin you can undo.</p></div>
+      <div class="panel-hud"><span class="code">SYS-02</span><h3><svg class="i"><use href="#i-code"/></svg>Coding help</h3><p>Explains errors, writes scripts, and runs commands only when you press Approve.</p></div>
+      <div class="panel-hud"><span class="code">SYS-03</span><h3><svg class="i"><use href="#i-monitor"/></svg>System control</h3><p>Open apps, change volume, find files, check battery. Plain words in, actions out.</p></div>
+      <div class="panel-hud"><span class="code">SYS-04</span><h3><svg class="i"><use href="#i-brain"/></svg>Memory</h3><p>Remembers your projects and preferences in a local file you can read and delete.</p></div>
+      <div class="panel-hud"><span class="code">SYS-05</span><h3><svg class="i"><use href="#i-mic"/></svg>Voice</h3><p>Say "ORION" and talk. Speech is turned into text on your PC, not in the cloud.</p></div>
+      <div class="panel-hud"><span class="code">SYS-06</span><h3><svg class="i"><use href="#i-shield"/></svg>Safety layer</h3><p>Approve / Cancel prompts for risky steps, a full action log, and undo for file changes.</p></div>
+    </div>
+  </section>
+
+  <!-- GESTURE -->
+  <section class="home-sec">
+    <div class="gesture">
+      <div class="hand-demo panel-hud" aria-hidden="true">
+        <div class="tabs-mock"><span></span><span class="on"></span><span></span><span></span></div>
+        <svg class="hand i" viewBox="0 0 24 24" style="stroke-width:1.2"><use href="#i-palm"/></svg>
+        <div class="cap readout">swipe → next tab</div>
+      </div>
+      <div>
+        <div class="tag">// Roadmap · coming later</div>
+        <h2>Gesture control</h2>
+        <p class="muted">Control ORION with your hands through your webcam. Wave to switch tabs, hold up a palm to pause. The camera feed is processed on your PC and is never uploaded or saved. It is off until you turn it on.</p>
+        <div class="gest-list">
+          <div><svg class="i"><use href="#i-swipe"/></svg><span><b>Swipe left / right</b><br><span class="muted">Switch tabs or windows</span></span></div>
+          <div><svg class="i"><use href="#i-palm"/></svg><span><b>Open palm</b><br><span class="muted">Pause ORION, or start listening</span></span></div>
+          <div><svg class="i"><use href="#i-pinch"/></svg><span><b>Pinch</b><br><span class="muted">Grab and move a window</span></span></div>
+          <div><svg class="i"><use href="#i-fist"/></svg><span><b>Closed fist</b><br><span class="muted">Stop: cancel what ORION is doing</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREENSHOTS -->
+  <section class="home-sec">
+    <div class="tag">// Inside the app</div>
+    <h2>Screenshots</h2>
+    <p class="muted">Real screenshots go here once the desktop app is ready.</p>
+    <div class="shots">
+      <figure class="shot"><span class="soon">SCREENSHOT · SOON</span><figcaption>01 · MAIN CHAT</figcaption></figure>
+      <figure class="shot"><span class="soon">SCREENSHOT · SOON</span><figcaption>02 · APPROVAL PROMPT</figcaption></figure>
+      <figure class="shot"><span class="soon">SCREENSHOT · SOON</span><figcaption>03 · PC CLEANUP + UNDO</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- THEMES -->
+  <section class="home-sec">
+    <div class="tag">// Looks</div>
+    <h2>Pick your look</h2>
+    <p class="muted">The same themes come to the app. On a slower PC, switch on <b>Low graphics</b> at the top to turn off the heavy effects.</p>
+    <div class="theme-pick" id="themePick"></div>
+  </section>
+
+  <!-- EDITIONS -->
+  <section class="grid g2" style="align-items:stretch">
+    <div class="panel-hud">
+      <div class="tag">// Editions</div>
+      <h3 style="margin-top:8px;font-size:1.5rem">One assistant, shaped for your work</h3>
+      <p class="muted" id="editionList"></p>
+      <p><b>ORION Core</b> includes everything. <span id="corePrice"></span></p>
+      <a class="btn ghost" href="download.html"><svg class="i"><use href="#i-store"/></svg> Compare editions</a>
+    </div>
+    <div class="panel-hud">
+      <div class="tag">// Custom</div>
+      <h3 style="margin-top:8px;font-size:1.5rem">Want something made just for you?</h3>
+      <p class="muted">Tell us what you need. We reply with a price and how many days it takes, or say no if it's not a good fit.</p>
+      <a class="btn primary" href="download.html#personalize"><svg class="i"><use href="#i-wand"/></svg> Personalize ORION</a>
+    </div>
+  </section>
+  <div style="height:40px"></div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

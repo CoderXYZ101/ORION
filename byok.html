@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Use your own AI key with ORION</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+</head>
+<body data-page="byok">
+<main class="wrap" style="max-width:860px">
+  <header class="page-head">
+    <div class="tag">// Bring your own key</div>
+    <h1>Use your own AI key</h1>
+    <p>ORION works offline with no key at all. If you want bigger cloud models for some jobs, get your own free key from a provider and paste it into ORION.</p>
+    <div class="strip"><span>KEY STORED <b>ON YOUR PC</b></span><span>SHARED WITH ORION <b>NEVER</b></span><span>REMOVE <b>ANY TIME</b></span></div>
+  </header>
+  <nav class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px">
+    <a class="btn ghost" href="#groq"><svg class="i"><use href="#i-key"/></svg> Groq</a>
+    <a class="btn ghost" href="#gemini"><svg class="i"><use href="#i-key"/></svg> Gemini</a>
+    <a class="btn ghost" href="#paste"><svg class="i"><use href="#i-settings"/></svg> Paste in ORION</a>
+    <a class="btn ghost" href="#safe"><svg class="i"><use href="#i-shield"/></svg> Keep it safe</a>
+  </nav>
+
+  <section class="card" id="groq" style="margin:30px 0">
+    <span class="pill">Fast and free to start</span>
+    <h2 style="font-size:1.7rem;margin-top:10px">Groq</h2>
+    <div class="guide-step"><div class="n">1</div><div>Go to <a href="https://console.groq.com/keys" target="_blank" rel="noopener">console.groq.com/keys</a> and sign in (Google, GitHub or email).</div></div>
+    <div class="guide-step"><div class="n">2</div><div>Click <b>Create API Key</b>. Give it a name like <code>ORION</code>.</div></div>
+    <div class="guide-step"><div class="n">3</div><div>Copy the key right away. It starts with <code>gsk_</code> and Groq shows it only once.</div></div>
+    <div class="guide-step"><div class="n">4</div><div>Paste it into ORION (see below).</div></div>
+  </section>
+
+  <section class="card" id="gemini" style="margin:30px 0">
+    <span class="pill">Free tier with a Google account</span>
+    <h2 style="font-size:1.7rem;margin-top:10px">Google Gemini</h2>
+    <div class="guide-step"><div class="n">1</div><div>Go to <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> and sign in with your Google account.</div></div>
+    <div class="guide-step"><div class="n">2</div><div>Accept the terms if asked, then click <b>Create API key</b>.</div></div>
+    <div class="guide-step"><div class="n">3</div><div>Pick a Google Cloud project (or let it make one for you).</div></div>
+    <div class="guide-step"><div class="n">4</div><div>Copy the key and paste it into ORION.</div></div>
+    <p class="muted" style="font-size:.88rem">Steps on provider sites can change. If a button has moved, look for "API keys" in the menu.</p>
+  </section>
+
+  <section id="paste" style="padding-top:10px">
+    <div class="tag">// In ORION</div>
+    <h2 style="font-size:1.7rem">Where to paste it</h2>
+    <ol class="steps">
+      <li>Open ORION and click the <b>⚙ Settings</b> icon.</li>
+      <li>Go to <b>AI providers</b> and pick <b>Groq</b> or <b>Gemini</b>.</li>
+      <li>Paste the key and press <b>Test</b>. A green tick means it works.</li>
+      <li>Press <b>Save</b>. Switch back to <b>Offline only</b> any time.</li>
+    </ol>
+    <div class="mock-settings" aria-label="Example of the ORION settings screen">
+      <div class="bar">⚙ Settings · AI providers</div>
+      <div class="row"><span>Groq</span><input value="gsk_••••••••••••••••" readonly aria-label="Example Groq key"><span class="fit yes">✓ Works</span></div>
+      <div class="row"><span>Gemini</span><input placeholder="Paste key here" readonly aria-label="Example Gemini key"><span class="muted">Not set</span></div>
+      <div class="row"><span>Mode</span><span>Offline first, use cloud only when I allow</span><span></span></div>
+    </div>
+    <p class="muted" style="font-size:.85rem">This is a preview of the settings screen. The exact layout may change as the app is built.</p>
+  </section>
+
+  <section class="card" id="safe" style="margin-bottom:70px">
+    <h3>Keep your key safe</h3>
+    <ul class="muted">
+      <li>Never post your key online or share it in chats or screenshots.</li>
+      <li>If you think someone saw it, delete it on the provider site and make a new one.</li>
+      <li>Free tiers have limits. The provider site shows how much you have used.</li>
+      <li>ORION staff will never ask for your key.</li>
+    </ul>
+  </section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+</body>
+</html>

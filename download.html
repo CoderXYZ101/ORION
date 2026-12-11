@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download ORION · Editions, specs and model packs</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+</head>
+<body data-page="download">
+<main class="wrap">
+  <header class="page-head">
+    <div class="tag">// Download hub</div>
+    <h1>Choose your ORION</h1>
+    <p>Every edition is a Windows app that runs offline. Each card shows the download size, the PC it needs, and the model pack that fits it.</p>
+    <div class="strip"><span>EDITIONS <b>10</b></span><span>PLATFORM <b>WINDOWS 10/11</b></span><span>MIN RAM <b>8 GB</b></span><span>PAYMENT <b>ONE-TIME</b></span></div>
+    <div class="placeholder-note" style="margin-top:18px">PREVIEW SITE · installers and checkout are not live yet. Download opens the waiting room, Buy buttons are placeholders.</div>
+  </header>
+
+  <section class="grid g3" id="plans" style="padding-top:10px"></section>
+
+  <section id="v1">
+    <div class="sec-title"><h2>What's in ORION 1.0</h2><span class="tag">// In every edition</span></div>
+    <div class="feat-grid">
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-monitor"/></svg>HUD window + tray</h3><p>Starts hidden in the tray. <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> shows or hides it.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-mic"/></svg>Offline voice</h3><p>Say "Hey ORION", or push-to-talk with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>V</kbd>. Speech stays on your PC.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-chat"/></svg>Chat</h3><p>A small local model through Ollama. <code>/run</code> a command after you allow it.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-code"/></svg>Code helper</h3><p>Explain, fix, write or review code. Old files go to quarantine before they're replaced.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-broom"/></svg>PC Care</h3><p>Junk and temp files, big files, startup apps. Asks first, and everything can be restored.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-brain"/></svg>Memory</h3><p>"Remember…" and "forget…". Saved in a file on your PC only.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-shield"/></svg>Safety layer</h3><p>An Allow prompt for every command and delete, a quarantine you can undo, and a full activity log.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-cpu"/></svg>Fits your PC</h3><p>Checks your hardware and suggests a model. It never picks one over about 3B on its own.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-spark"/></svg>Optional cloud</h3><p>Ollama Cloud models or your own key for bigger jobs. <span class="pill warn">Coming soon</span></p></div>
+    </div>
+    <div class="req panel-hud">
+      <div class="tag">// Requirements</div>
+      <div class="req-grid">
+        <div class="kv"><span>SYSTEM</span><b>Windows 10 / 11, 64-bit</b></div>
+        <div class="kv"><span>RAM</span><b>8 GB or more</b></div>
+        <div class="kv"><span>GPU</span><b>Optional · NVIDIA 2 GB+ is faster</b></div>
+        <div class="kv"><span>DISK</span><b>4–10 GB free, by edition</b></div>
+        <div class="kv"><span>ALSO NEEDS</span><b><a href="https://ollama.com/download/windows" target="_blank" rel="noopener">Ollama</a> (free) · setup guides you</b></div>
+        <div class="kv"><span>MIC</span><b>Optional, for voice</b></div>
+      </div>
+      <p class="readout" style="margin:10px 0 0">v1 status: the core app is ready. Edition plugins arrive in free updates, and every edition includes all the features above.</p>
+    </div>
+  </section>
+
+  <section class="card" id="checkpc" style="padding:28px">
+    <div class="grid g2">
+      <div>
+        <div class="tag">// Check my PC</div>
+        <h2 style="font-size:1.8rem">Will it run?</h2>
+        <p class="muted">Websites can't read your PC parts, so type them in. Here is how to find them on Windows:</p>
+        <ol class="muted" style="padding-left:20px">
+          <li>Press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Esc</kbd> to open Task Manager.</li>
+          <li>Go to <b>Performance</b>. <b>Memory</b> shows your RAM.</li>
+          <li><b>GPU</b> shows "Dedicated GPU memory". That is your VRAM.</li>
+          <li>Open <b>This PC</b> to see free disk space.</li>
+        </ol>
+        <p class="muted" style="font-size:.9rem">No graphics card? ORION still runs on the processor, just a bit slower.</p>
+      </div>
+      <div>
+        <div class="pc-form">
+          <label>RAM (GB)<input id="pcRam" type="number" min="1" max="256" value="8" style="width:110px"></label>
+          <label>VRAM (GB)<input id="pcVram" type="number" min="0" max="64" value="2" style="width:110px"></label>
+          <label>Free disk (GB)<input id="pcDisk" type="number" min="0" max="10000" value="50" style="width:120px"></label>
+          <button class="btn primary" id="pcCheck">Check</button>
+        </div>
+        <p id="pcHint" class="muted" style="font-size:.85rem"></p>
+        <div id="pcResult" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title"><h2>All editions</h2><span class="tag">// Compare</span></div>
+    <div class="tabs" role="tablist">
+      <button class="chip" data-f="all" aria-pressed="true">All</button>
+      <button class="chip" data-f="free" aria-pressed="false">Free</button>
+      <button class="chip" data-f="edition" aria-pressed="false">Pro editions</button>
+      <button class="chip" data-f="core" aria-pressed="false">Core</button>
+    </div>
+    <div class="grid g3" id="apps"></div>
+  </section>
+
+  <section id="bundle">
+    <div class="sec-title"><h2>Build a bundle</h2><span class="tag">// Any 3 editions</span></div>
+    <div class="bundle">
+      <div class="card"><p class="muted" style="margin-top:0">Pick any 3 editions. You get all three for one bundle price.</p><div class="pick-grid" id="pickGrid"></div></div>
+      <div class="card">
+        <div class="eyebrow">Your bundle</div>
+        <div class="slots" id="slots"></div>
+        <div class="kv" style="grid-template-columns:1fr auto"><span>SEPARATELY</span><b id="bSep">$0</b></div>
+        <div class="kv" style="grid-template-columns:1fr auto"><span>BUNDLE PRICE</span><b id="bPrice"></b></div>
+        <div class="kv" style="grid-template-columns:1fr auto"><span>YOU SAVE</span><b id="bSave" class="warn-t">$0</b></div>
+        <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn primary" id="bBuy" disabled>Buy bundle</button><button class="btn ghost" id="bClear">Clear</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="personalize">
+    <div class="grid g2" style="align-items:start">
+      <div>
+        <div class="tag">// Custom order</div>
+        <h2>Personalize ORION</h2>
+        <p class="muted">Need a plugin or a version shaped for your job? Send your needs. The owner reads every request and will:</p>
+        <ol class="steps">
+          <li><b>Accept or decline</b><br><span class="muted">Some ideas can't be done safely or well. You'll hear back either way.</span></li>
+          <li><b>Reply with a price and days</b><br><span class="muted">A clear quote and an estimate of how long it takes.</span></li>
+          <li><b>Start after a deposit</b><br><span class="muted" id="depositNote"></span></li>
+        </ol>
+      </div>
+      <form class="card form-grid" id="orderForm">
+        <label>Your name<input name="name" required maxlength="80"></label>
+        <label>Email<input name="email" type="email" required maxlength="120"></label>
+        <label>Start from<select name="base" id="orderBase"></select></label>
+        <label>Budget (USD, optional)<input name="budget" type="number" min="0"></label>
+        <label class="full">What do you need ORION to do?<textarea name="needs" required maxlength="3000" placeholder="Example: I run a small bakery. I want ORION to read my order sheet each morning and make a baking list."></textarea></label>
+        <label>Needed by (optional)<input name="deadline" type="date"></label>
+        <label>Your PC (optional)<input name="pc" placeholder="e.g. 8 GB RAM, GTX 1650"></label>
+        <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+          <button class="btn primary" type="submit">Send request</button>
+          <span class="muted" id="orderStatus" style="font-size:.9rem"></span>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Waiting room -->
+<div class="modal" id="waitRoom" role="dialog" aria-modal="true" aria-labelledby="wrTitle">
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:start">
+      <div>
+        <div class="eyebrow">Waiting room</div>
+        <h3 id="wrTitle" style="margin:4px 0">Preparing your download</h3>
+        <p class="muted" id="wrInfo" style="margin:0;font-size:.9rem"></p>
+      </div>
+      <button class="chip" id="wrClose" aria-label="Close">Close ✕</button>
+    </div>
+    <div class="progress" style="margin-top:14px"><i id="wrBar"></i></div>
+    <p class="readout" id="wrStatus" style="margin:6px 0 0"></p>
+    <div id="wrReady" class="ready-box" hidden></div>
+    <div class="game-tabs">
+      <button class="chip" data-game="spark" aria-pressed="true">⚡ Spark Catch</button>
+      <button class="chip" data-game="stars" aria-pressed="false">✦ Star Pairs</button>
+      <button class="chip" data-game="drift" aria-pressed="false">☄ Comet Drift</button>
+    </div>
+    <div class="game-area" id="gameArea"></div>
+    <div class="game-hud" id="gameHud"></div>
+  </div>
+</div>
+
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/games.js"></script>
+<script src="assets/download.js"></script>
+</body>
+</html>

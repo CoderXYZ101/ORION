@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION · FAQ and contact</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+</head>
+<body data-page="faq">
+<main class="wrap" style="max-width:900px">
+  <header class="page-head">
+    <div class="tag">// Help</div>
+    <h1>FAQ and contact</h1>
+    <p>Quick answers about ORION. If yours isn't here, send a message below.</p>
+  </header>
+  <section style="padding-top:0">
+    <div class="sec-title"><h2>Common questions</h2><span class="tag">// FAQ</span></div>
+    <details class="q"><summary>Does ORION need the internet?</summary><p>No. The app runs AI models on your own PC with Ollama. You only need the internet to download it, and for optional extras like web search or your own cloud key.</p></details>
+    <details class="q"><summary>What PC do I need?</summary><p>Windows 10 or 11 with at least 8 GB of RAM. A graphics card with 2 GB or more makes it faster, but ORION also runs on the processor. Each edition lists its exact needs on the Download page.</p></details>
+    <details class="q"><summary>Do I need to install anything else?</summary><p>Yes, <a href="https://ollama.com/download/windows" target="_blank" rel="noopener">Ollama</a>, which is free. It runs the AI models. ORION's setup points you to it, and then ORION downloads a small model pack (about 1–4 GB) inside the app.</p></details>
+    <details class="q"><summary>Can ORION delete my files or break my PC?</summary><p>ORION asks before any risky step, like running a command or moving files. Cleaned files go to an undo bin first, and every action is written to a log you can read.</p></details>
+    <details class="q"><summary>Is my data private?</summary><p>Yes. Chats, memory and files stay on your PC. The ORION Web chat is different: it runs online, so don't type private things there. See the Privacy page.</p></details>
+    <details class="q"><summary>What is the difference between Free, editions and Core?</summary><p>Free has a few starter plugins. Each edition adds tools for one kind of work, like coding or study. Core has every edition and plugin, plus personalizing by code.</p></details>
+    <details class="q"><summary>Is it a subscription?</summary><p>No. Editions and Core are one-time purchases. Optional cloud features use your own provider key, so you pay the provider directly if you go over their free limits.</p></details>
+    <details class="q"><summary>Do I get updates?</summary><p>Yes. Updates for your version are included. Big new versions may be offered as a paid upgrade, always optional.</p></details>
+    <details class="q"><summary>Can I get a refund?</summary><p>Yes, within the window on the Refunds page if ORION doesn't work on your PC.</p></details>
+    <details class="q"><summary>Can ORION play games for me or get around anti-cheat?</summary><p>No. ORION won't control online games or bypass anti-cheat. Automating your own single-player tasks and normal apps is fine.</p></details>
+    <details class="q"><summary>How does a custom order work?</summary><p>Send your needs on the Download page under Personalize. The owner accepts or declines, then replies with a price and the number of days. Work starts after a small deposit.</p></details>
+  </section>
+  <section id="contact" style="padding-bottom:80px">
+    <div class="sec-title"><h2>Contact</h2><span class="tag">// Message</span></div>
+    <div class="grid g2" style="align-items:start">
+      <div><p class="muted">Questions, bugs, or partnership ideas. We usually reply within a few days.</p>
+        <div class="kv" style="grid-template-columns:90px 1fr"><span>EMAIL</span><b id="cEmail" style="text-align:left">Coming soon</b></div>
+        <div class="kv" style="grid-template-columns:90px 1fr"><span>CUSTOM</span><b style="text-align:left"><a href="download.html#personalize">Use the Personalize form</a></b></div>
+      </div>
+      <form class="card form-grid" id="contactForm">
+        <label>Name<input name="name" required maxlength="80"></label>
+        <label>Email<input name="email" type="email" required maxlength="120"></label>
+        <label class="full">Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Billing</option><option>Other</option></select></label>
+        <label class="full">Message<textarea name="msg" required maxlength="3000"></textarea></label>
+        <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+        <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit"><svg class="i"><use href="#i-mail"/></svg> Send</button><span class="readout" id="cStatus"></span></div>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+<script>
+(function(){ const C=ORION_CONFIG.contact, f=document.getElementById('contactForm'), st=document.getElementById('cStatus');
+  if(C.email){ const e=document.getElementById('cEmail'); e.innerHTML=''; const a=document.createElement('a'); a.href='mailto:'+C.email; a.textContent=C.email; e.append(a); }
+  let last=0;
+  f.onsubmit=async ev=>{ ev.preventDefault(); const d=Object.fromEntries(new FormData(f));
+    if(d.website) return; if(Date.now()-last<30000){ st.textContent='Please wait a moment before sending again.'; return; } last=Date.now();
+    delete d.website; d.sentAt=new Date().toISOString();
+    if(C.endpoint){ try{ const r=await fetch(C.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}); if(!r.ok) throw 0; st.textContent='Sent. Thanks!'; f.reset(); }catch(e){ st.textContent='Could not send. Try again later.'; } }
+    else { const l=JSON.parse(orionStore.get('orion-contact','[]')); l.push(d); orionStore.set('orion-contact',JSON.stringify(l)); st.textContent='Saved (demo mode, no server yet).'; f.reset(); } };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION Web · Chat preview</title>
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+<style>footer{display:none}</style>
+</head>
+<body data-page="chat">
+<main class="wrap chat-wrap">
+  <div class="chat-shell">
+    <div class="card chat-head">
+      <div style="display:flex;gap:12px;align-items:center">
+        <div style="width:40px;height:40px"><canvas id="miniOrb" style="width:40px;height:40px"></canvas></div>
+        <div><b style="font-family:var(--display);letter-spacing:.12em">ORION WEB</b> <span class="pill warn">Preview</span><br>
+          <span class="readout" id="modelLabel"></span></div>
+      </div>
+      <div class="counter readout">FREE TODAY <b id="left"></b> / <span id="limit"></span></div>
+    </div>
+    <div class="chat-log" id="log" aria-live="polite"></div>
+    <form class="card chat-input" id="form" style="padding:10px;display:block">
+      <div class="quick" id="quick"></div>
+      <div style="display:flex;gap:10px">
+        <label class="sr" for="box">Message</label>
+        <textarea id="box" placeholder="Ask ORION Web something…" maxlength="2000"></textarea>
+        <button class="btn primary" id="send" type="submit">Send</button>
+      </div>
+    </form>
+  </div>
+  <aside class="chat-side">
+    <div class="panel-hud">
+      <div class="w-head"><span class="tag">Session</span><span class="readout">FREE</span></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>MESSAGES LEFT</span><b id="sLeft">--</b></div>
+      <div class="sbar" style="margin:6px 0 8px"><i id="sBar"></i></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>RESETS IN</span><b id="sReset">--</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>SENT TODAY</span><b id="sSent">0</b></div>
+    </div>
+    <div class="panel-hud">
+      <div class="w-head"><span class="tag">Model link</span><span class="readout" id="sMode">--</span></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>BACKEND</span><b id="sBackend">--</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>LAST REPLY</span><b id="sLat">-- ms</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>KEYS STORED</span><b>NONE</b></div>
+    </div>
+    <div class="panel-hud">
+      <div class="w-head"><span class="tag">Web vs app</span></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>CHAT</span><b>BOTH</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>WORKS OFFLINE</span><b>APP ONLY</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>CONTROLS YOUR PC</span><b>APP ONLY</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>NO DAILY LIMIT</span><b>APP ONLY</b></div>
+      <a class="btn primary" href="download.html" style="margin-top:12px;width:100%;justify-content:center"><svg class="i"><use href="#i-download"/></svg> Get the app</a>
+    </div>
+  </aside>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/chat.js"></script>
+</body>
+</html>
