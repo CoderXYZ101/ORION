@@ -47,6 +47,15 @@ window.ORION_CONFIG = {
   // How long the fake "preparing download" takes (seconds). Real builds are not published yet.
   preparingSeconds: 25,
 
+  // Website address once it is live (used for share links). Example: "https://orion-ai.netlify.app"
+  siteUrl: "",
+
+  // FORMS (contact + Personalize). Easiest: make a free form at formspree.io and paste its ID
+  // (the part after /f/ in https://formspree.io/f/abcdwxyz). Both forms then email you.
+  // Or leave it empty and set orders.endpoint / contact.endpoint to your own URL (e.g. the Firebase template).
+  // All empty = demo mode (saved in this browser only).
+  forms: { formspreeId: "" },
+
   // Personalize (custom order) form. Leave endpoint empty = demo mode (saved in this browser only).
   orders: { endpoint: "", depositNote: "A small deposit is taken only after the owner accepts your request." },
 
@@ -55,9 +64,9 @@ window.ORION_CONFIG = {
 
   // ORION Web chat
   chat: {
-    apiUrl: "",          // e.g. "https://your-server.example/api/chat"  (empty = mock replies)
-    mockMode: true,      // true = canned replies, works with no server
-    freeDailyLimit: 20,  // messages per day on Free
+    apiUrl: "",          // Netlify template: "/api/chat"  ·  Firebase: your function URL  (empty = mock replies)
+    mockMode: true,      // true = canned replies. Set false once apiUrl works. See server/README.md
+    freeDailyLimit: 20,  // shown on the page. The server template enforces its own DAILY_LIMIT too
     modelLabel: "Hosted model: to be decided"
   }
 };

@@ -1,0 +1,9 @@
+{
+  "name": "orion-web",
+  "private": true,
+  "description": "ORION website. Static files; package.json only lists what the optional chat function needs.",
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.0"
+  }
+}

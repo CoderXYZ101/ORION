@@ -32,3 +32,9 @@ specs, model packs, release/installer links, checkout links, chat API URL, mock 
 - Screenshots on the home page (placeholder frames)
 - All HUD readouts on the home page are demo numbers
 - Hosted chat model (set `chat.apiUrl`, expects POST {messages} and returns {reply})
+
+## Extra files
+- `version.json`: update info the ORION desktop app can check (`latest`, `downloads`, `notes`).
+- `sitemap.xml`, `robots.txt`, `assets/og.png`: SEO and share preview. Run `tools/set-domain.mjs` after deploy.
+- `netlify/`, `netlify.toml`, `package.json`, `server/`: optional chat and form servers. See `server/README.md`.
+

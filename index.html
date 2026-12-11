@@ -3,8 +3,17 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ORION · Your private AI assistant, on your own PC</title>
-<meta name="claude:search" content="Website for ORION, a private AI assistant for Windows PCs. HUD-style control-room home page with a compact top bar and display menu, download hub with bundle picker, demo chat, key guide, FAQ, contact and draft legal pages.">
 <meta name="description" content="ORION is a private AI assistant for Windows that runs offline on your own PC, asks before it acts, and can undo file changes.">
+<meta name="theme-color" content="#05080f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ORION">
+<meta property="og:title" content="ORION · Your private AI assistant, on your own PC">
+<meta property="og:description" content="ORION is a private AI assistant for Windows that runs offline on your own PC, asks before it acts, and can undo file changes.">
+<meta property="og:image" content="https://YOUR-DOMAIN/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://YOUR-DOMAIN/">
+<meta name="claude:search" content="Website for ORION, a private AI assistant for Windows PCs. HUD-style control-room home page with a compact top bar and display menu, download hub with bundle picker, demo chat, key guide, FAQ, contact and draft legal pages.">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/prefs.js"></script>
@@ -39,29 +48,32 @@
     </div>
     <div class="col-r">
       <div class="panel-hud widget w-clock" data-drag>
-        <div class="w-head"><span class="tag">Local time</span><span class="grip">⋮⋮</span></div>
+        <div class="w-head"><span class="tag">Local time</span><span class="readout">YOUR CLOCK <span class="grip">⋮⋮</span></span></div>
         <div class="clock-row"><div class="big-time" id="clock">00:00</div><div class="sec" id="sec">00</div></div>
         <div class="kv"><span>DATE</span><b id="date">--</b></div>
+        <div class="kv"><span>ZONE</span><b id="tz">--</b></div>
         <div class="kv"><span>SESSION</span><b id="uptime">00:00:00</b></div>
       </div>
       <div class="panel-hud widget" data-drag>
-        <div class="w-head"><span class="tag">Resources</span><span class="readout">DEMO <span class="grip">⋮⋮</span></span></div>
+        <div class="w-head"><span class="tag">Resources</span><span class="readout" title="Read from your browser. Browsers can't see real CPU or RAM use; the desktop app can.">THIS DEVICE · LIVE <span class="grip">⋮⋮</span></span></div>
         <div class="gauges" id="gauges"></div>
-        <div class="kv"><span>VRAM</span><span class="sbar"><i id="sbV"></i></span><b id="vV">--</b></div>
-        <div class="kv"><span>DISK</span><span class="sbar"><i id="sbD"></i></span><b id="vD">--</b></div>
-        <div class="kv"><span>TOKENS</span><svg class="spark" id="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points=""/></svg><b id="vT">--</b></div>
+        <div class="kv"><span>CPU</span><span class="sbar"><i id="sbC"></i></span><b id="vC">--</b></div>
+        <div class="kv"><span>MEMORY</span><span class="sbar"><i id="sbM"></i></span><b id="vM">--</b></div>
+        <div class="kv"><span>NETWORK</span><span class="sbar"><i id="sbN"></i></span><b id="vN">--</b></div>
+        <div class="kv"><span>FRAME</span><svg class="spark" id="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points=""/></svg><b id="vT">--</b></div>
       </div>
       <div class="panel-hud widget" data-drag>
-        <div class="w-head"><span class="tag">Perimeter scan</span><span class="readout">OUTBOUND <b class="warn-t">0</b> <span class="grip">⋮⋮</span></span></div>
+        <div class="w-head"><span class="tag">Perimeter scan</span><span class="readout"><span id="scanState">IDLE</span> <span class="grip">⋮⋮</span></span></div>
         <div class="radar-row">
-          <div class="radar"><i class="sweep"></i><span class="blip" style="left:64%;top:30%"></span><span class="blip" style="left:30%;top:62%;animation-delay:-1.3s"></span><span class="blip amber" style="left:72%;top:70%;animation-delay:-2.2s"></span></div>
-          <div class="radar-info readout">
-            <div class="kv"><span>MODE</span><b>LOCAL</b></div>
-            <div class="kv"><span>PORTS</span><b>0 OPEN</b></div>
-            <div class="kv"><span>CLOUD</span><b class="warn-t">OFF</b></div>
-            <div class="kv"><span>CAM/MIC</span><b>IDLE</b></div>
+          <button type="button" class="radar" id="radar" title="Run a scan of this device" aria-label="Run a scan of this device"><i class="sweep"></i></button>
+          <div class="radar-info readout" id="scanInfo">
+            <div class="kv"><span>LINK</span><b id="sLink">--</b></div>
+            <div class="kv"><span>SCREEN</span><b id="sScr">--</b></div>
+            <div class="kv"><span>SYSTEM</span><b id="sSys">--</b></div>
+            <div class="kv"><span>CAM/MIC</span><b id="sCam">--</b></div>
           </div>
         </div>
+        <div class="scan-line readout" id="scanLine">Click the radar or type <b>scan</b>.</div>
       </div>
       <div class="panel-hud widget w-map" data-drag>
         <div class="w-head"><span class="tag">System map</span><span class="grip">⋮⋮</span></div>

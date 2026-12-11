@@ -132,3 +132,16 @@ window.mountOrb = function(canvas, opts={}){
   restart();
   return { pulse(){energy=1;} };
 };
+
+/* Send a form: Formspree (forms.formspreeId) > own endpoint > demo (kept in this browser).
+   Returns "sent" or "demo"; throws if a real send fails. */
+window.orionSend=async function(kind,data,endpoint){
+  const C=window.ORION_CONFIG||{}, id=(C.forms&&C.forms.formspreeId||'').trim();
+  const body=Object.assign({form:kind,_subject:'ORION '+kind+' form'},data);
+  let url=id? 'https://formspree.io/f/'+encodeURIComponent(id) : (endpoint||'');
+  if(!url){ const k='orion-'+kind, l=JSON.parse(orionStore.get(k,'[]')); l.push(data); orionStore.set(k,JSON.stringify(l.slice(-50))); return 'demo'; }
+  const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok) throw new Error('Server said '+r.status);
+  return 'sent';
+};
+

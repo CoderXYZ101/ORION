@@ -64,14 +64,9 @@
     ev.preventDefault();
     const data = Object.fromEntries(new FormData(ev.target)); data.sentAt = new Date().toISOString(); data.status='pending';
     const st = $('#orderStatus');
-    if(C.orders.endpoint){
-      try{ const r = await fetch(C.orders.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
-        if(!r.ok) throw new Error(r.status); st.textContent='Sent! You will get a reply by email.'; ev.target.reset(); }
-      catch(e){ st.textContent='Could not send right now. Please try again later.'; }
-    } else {
-      const list = JSON.parse(orionStore.get('orion-orders','[]')); list.push(data); orionStore.set('orion-orders',JSON.stringify(list));
-      st.textContent='Saved (demo mode: no server yet, so the request stays in this browser).'; ev.target.reset();
-    }
+    try{ const how=await orionSend('order',data,C.orders.endpoint);
+      st.textContent= how==='sent' ? 'Sent! You will get a reply by email.' : 'Saved (demo mode: no form service yet, so the request stays in this browser).'; ev.target.reset(); }
+    catch(e){ st.textContent='Could not send right now. Please try again later.'; }
   };
 
   // ---- actions ----

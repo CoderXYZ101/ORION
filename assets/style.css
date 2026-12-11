@@ -544,3 +544,15 @@ body[data-page="home"] header.top.scrolled,header.top.m-open{background:color-mi
 .stages span{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;padding:4px 8px;border:1px solid var(--card-b);color:var(--muted)}
 .stages span.on{border-color:var(--accent);color:var(--accent)}
 .stages span.done{color:var(--text);border-color:color-mix(in srgb,var(--accent) 40%,transparent)}
+
+/* live device readouts */
+button.radar{padding:0;cursor:pointer;color:inherit;font:inherit}
+button.radar:focus-visible{outline:1px solid var(--accent);outline-offset:3px}
+.radar.scanning .sweep{animation-duration:1.1s}
+.blip.na{background:var(--muted);box-shadow:none;opacity:.6}
+.blip.new{animation:blipin .6s ease-out, blipf 3.2s linear .6s infinite}
+@keyframes blipin{from{transform:scale(3);opacity:0}to{transform:scale(1);opacity:1}}
+.scan-line{margin-top:8px;min-height:1.3em;font-size:.66rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-line b{color:var(--accent);font-weight:500}
+.radar-info .kv b{max-width:118px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+[data-om="low"] .radar.scanning .sweep{animation:none}
