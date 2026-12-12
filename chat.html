@@ -27,7 +27,10 @@
         <div><b style="font-family:var(--display);letter-spacing:.12em">ORION WEB</b> <span class="pill warn">Preview</span><br>
           <span class="readout" id="modelLabel"></span></div>
       </div>
-      <div class="counter readout">FREE TODAY <b id="left"></b> / <span id="limit"></span></div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <div class="counter readout" id="counter">FREE TODAY <b id="left"></b> / <span id="limit"></span></div>
+        <button class="btn ghost" type="button" id="keyBtn" style="padding:8px 14px"><svg class="i"><use href="#i-key"/></svg> <span id="keyBtnTxt">Use my own key</span></button>
+      </div>
     </div>
     <div class="chat-log" id="log" aria-live="polite"></div>
     <form class="card chat-input" id="form" style="padding:10px;display:block">
@@ -51,18 +54,49 @@
       <div class="w-head"><span class="tag">Model link</span><span class="readout" id="sMode">--</span></div>
       <div class="kv" style="grid-template-columns:1fr auto"><span>BACKEND</span><b id="sBackend">--</b></div>
       <div class="kv" style="grid-template-columns:1fr auto"><span>LAST REPLY</span><b id="sLat">-- ms</b></div>
-      <div class="kv" style="grid-template-columns:1fr auto"><span>KEYS STORED</span><b>NONE</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>YOUR KEY</span><b id="sKey">NONE</b></div>
     </div>
     <div class="panel-hud">
       <div class="w-head"><span class="tag">Web vs app</span></div>
       <div class="kv" style="grid-template-columns:1fr auto"><span>CHAT</span><b>BOTH</b></div>
       <div class="kv" style="grid-template-columns:1fr auto"><span>WORKS OFFLINE</span><b>APP ONLY</b></div>
       <div class="kv" style="grid-template-columns:1fr auto"><span>CONTROLS YOUR PC</span><b>APP ONLY</b></div>
-      <div class="kv" style="grid-template-columns:1fr auto"><span>NO DAILY LIMIT</span><b>APP ONLY</b></div>
+      <div class="kv" style="grid-template-columns:1fr auto"><span>NO DAILY LIMIT</span><b>APP OR OWN KEY</b></div>
       <a class="btn primary" href="download.html" style="margin-top:12px;width:100%;justify-content:center"><svg class="i"><use href="#i-download"/></svg> Get the app</a>
     </div>
   </aside>
 </main>
+<div class="modal" id="keyModal" role="dialog" aria-modal="true" aria-labelledby="keyTitle">
+  <div class="panel byok-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="keyTitle" style="font-size:1.3rem;margin:0">Use my own key</h2>
+      <button class="btn ghost" type="button" id="keyClose" style="padding:6px 12px" aria-label="Close">✕</button>
+    </div>
+    <p class="muted" style="font-size:.9rem">Chat with your own free or paid API key and skip the daily limit. Your messages and key go <b>straight from this browser to the provider</b>. They never pass through ORION's server, and ORION never sees or logs your key. <a href="byok.html">How to get a key</a></p>
+    <form id="keyForm" autocomplete="off">
+      <label class="byok-l" for="kProv">Provider</label>
+      <select id="kProv">
+        <option value="groq">Groq</option>
+        <option value="gemini">Google Gemini</option>
+        <option value="openrouter">OpenRouter</option>
+      </select>
+      <label class="byok-l" for="kKey">API key</label>
+      <div style="display:flex;gap:8px">
+        <input id="kKey" type="password" spellcheck="false" autocomplete="off" placeholder="Paste your key" style="flex:1">
+        <button class="btn ghost" type="button" id="kShow" style="padding:8px 12px">Show</button>
+      </div>
+      <label class="byok-l" for="kModel">Model <span class="muted">(optional)</span></label>
+      <input id="kModel" type="text" spellcheck="false" autocomplete="off">
+      <label class="byok-chk"><input type="checkbox" id="kRemember"><span>Remember on this browser <span class="muted">(only on your own device; otherwise it is forgotten when you close the tab)</span></span></label>
+      <div class="byok-msg" id="kMsg" aria-live="polite"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn ghost" type="button" id="kTest">Test</button>
+        <button class="btn primary" type="submit" id="kUse">Use this key</button>
+        <button class="btn ghost" type="button" id="kRemove">Remove key</button>
+      </div>
+    </form>
+  </div>
+</div>
 <script src="assets/config.js"></script>
 <script src="assets/icons.js"></script>
 <script src="assets/common.js"></script>

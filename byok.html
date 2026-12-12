@@ -28,6 +28,8 @@
   <nav class="grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:10px">
     <a class="btn ghost" href="#groq"><svg class="i"><use href="#i-key"/></svg> Groq</a>
     <a class="btn ghost" href="#gemini"><svg class="i"><use href="#i-key"/></svg> Gemini</a>
+    <a class="btn ghost" href="#openrouter"><svg class="i"><use href="#i-key"/></svg> OpenRouter</a>
+    <a class="btn ghost" href="#web"><svg class="i"><use href="#i-chat"/></svg> Use in web chat</a>
     <a class="btn ghost" href="#paste"><svg class="i"><use href="#i-settings"/></svg> Paste in ORION</a>
     <a class="btn ghost" href="#safe"><svg class="i"><use href="#i-shield"/></svg> Keep it safe</a>
   </nav>
@@ -49,6 +51,23 @@
     <div class="guide-step"><div class="n">3</div><div>Pick a Google Cloud project (or let it make one for you).</div></div>
     <div class="guide-step"><div class="n">4</div><div>Copy the key and paste it into ORION.</div></div>
     <p class="muted" style="font-size:.88rem">Steps on provider sites can change. If a button has moved, look for "API keys" in the menu.</p>
+  </section>
+
+  <section class="card" id="openrouter" style="margin:30px 0">
+    <span class="pill">Many models, some free</span>
+    <h2 style="font-size:1.7rem;margin-top:10px">OpenRouter</h2>
+    <div class="guide-step"><div class="n">1</div><div>Go to <a href="https://openrouter.ai/settings/keys" target="_blank" rel="noopener">openrouter.ai/settings/keys</a> and sign in.</div></div>
+    <div class="guide-step"><div class="n">2</div><div>Click <b>Create API Key</b>. You can set a credit limit on it to stay safe.</div></div>
+    <div class="guide-step"><div class="n">3</div><div>Copy the key. It starts with <code>sk-or-</code>. Models whose name ends in <code>:free</code> cost nothing.</div></div>
+  </section>
+
+  <section class="card" id="web" style="margin:30px 0">
+    <span class="pill">No daily limit</span>
+    <h2 style="font-size:1.7rem;margin-top:10px">Use your key in ORION Web chat</h2>
+    <div class="guide-step"><div class="n">1</div><div>Open <a href="chat.html">ORION Web</a> and press <b>Use my own key</b>.</div></div>
+    <div class="guide-step"><div class="n">2</div><div>Pick Groq, Gemini or OpenRouter, paste your key and press <b>Test</b>.</div></div>
+    <div class="guide-step"><div class="n">3</div><div>Press <b>Use this key</b>. Your chats now go straight from your browser to that provider, and the free daily limit no longer applies.</div></div>
+    <p class="muted" style="font-size:.88rem">Your key never goes to ORION's server. By default it is forgotten when you close the tab. Tick <b>Remember on this browser</b> only on your own device, and press <b>Remove</b> to wipe it.</p>
   </section>
 
   <section id="paste" style="padding-top:10px">
