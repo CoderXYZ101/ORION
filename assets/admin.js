@@ -8,7 +8,8 @@
   const el = (tag, props={}, kids=[])=>{ const e=document.createElement(tag); for(const k in props){ if(k==='text') e.textContent=props[k]; else if(k==='cls') e.className=props[k]; else if(k.startsWith('on')) e[k]=props[k]; else e.setAttribute(k,props[k]); } kids.forEach(k=>k&&e.append(k)); return e; };
   const priceOf = id => id==='bundle3' ? C.bundle3.price : id==='core' ? (C.core.saleOn?C.core.salePrice:C.core.price) : ((C.editions.find(e=>e.id===id)||{}).price||0);
   const nameOf = id => id==='bundle3' ? (C.bundle3.label||'Any 3 editions') : ((C.editions.find(e=>e.id===id)||{}).name||id);
-  const R = C.release||{}, downloadUrl = R.baseUrl ? R.baseUrl + R.fileName('core') : (C.siteUrl ? C.siteUrl.replace(/\/$/,'') : location.origin) + '/download.html';
+  const R = C.release||{}, pageUrl = (C.siteUrl ? C.siteUrl.replace(/\/$/,'') : location.origin) + '/download.html';
+  const dlFor = o => { const sl = R.editionUrl && (R.editionSlug||{})[o.edition]; return sl ? R.editionUrl.replace(/\/?$/,'/') + sl : (R.baseUrl ? R.baseUrl + (R.asset||'ORION-Setup.exe') : pageUrl); };
   const payLinkFor = o => o.payLink || (S.paymentLinks||{})[o.edition] || (S.paymentLinks||{}).any || '';
 
   if(!orionFireOn()){
@@ -54,7 +55,7 @@
   }
 
   function fill(t, o){ const v={ name:o.name||'', edition:nameOf(o.edition)+(o.picks?' ('+o.picks.split('-').map(nameOf).join(', ')+')':''), price:C.symbol+priceOf(o.edition), order:orionOrderNo(o.id),
-      payLink:payLinkFor(o)||'[payment link]', payNote:S.paymentNote||'', downloadUrl, key:o.key||'[licence key]', support:S.supportEmail||'' };
+      payLink:payLinkFor(o)||'[payment link]', payNote:S.paymentNote||'', downloadUrl:dlFor(o), key:o.key||'[licence key]', support:S.supportEmail||'' };
     return t.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m); }
   function gmail(o, tpl){ const u=new URL('https://mail.google.com/mail/'); u.searchParams.set('view','cm'); u.searchParams.set('fs','1'); u.searchParams.set('to',o.email);
     u.searchParams.set('su',fill(tpl.subject,o)); u.searchParams.set('body',fill(tpl.body,o)); if(me&&me.email) u.searchParams.set('authuser',me.email); return u.href; }

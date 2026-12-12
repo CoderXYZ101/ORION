@@ -13,8 +13,8 @@ It asks before anything risky and can undo file changes.
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 134.4 MB |
-| SHA-256 | `45dd474fd98cce9a8e282a702ad4b8e6ac9251c5937dae2ddb858264f17c4cd9` |
+| File | `ORION-Setup.exe`, 134.4 MB (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `57c4f1a4caf8f2c45a6bad93e5673dc76232befea26676d6a395989674d955a1` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -24,7 +24,7 @@ To check the file before you run it, open PowerShell in the download folder and 
 The installer isn't code-signed yet, so Windows may show "Windows protected your PC".
 Click **More info**, then **Run anyway**.
 
-> **Status: test build.** Expect rough edges. Payments and Pro licence keys are not live yet.
+> **Status: test build.** Expect rough edges. Orders are handled by hand for now (see the Download page).
 
 ## What it can do
 

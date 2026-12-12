@@ -35,6 +35,15 @@ messages per visitor per day.
 9. In `assets/config.js`, set `chat.apiUrl` to that URL. Then run `firebase deploy --only hosting`
    from the repo folder.
 
+## Edition downloads (same Worker, nothing extra to set up)
+The Worker also serves `https://orion-chat.YOUR-NAME.workers.dev/dl/<edition>`, for example `/dl/dev`.
+It streams the one `ORION-Setup.exe` from your GitHub Release but names it `ORION-Setup-dev.exe`,
+so setup preselects that edition. You upload the installer only once.
+Editions: `general`, `dev`, `arts`, `write`, `office`, `business`, `edu`, `analysis`, `science`. `/dl/core` gives plain `ORION-Setup.exe`.
+- Turn it on: in `assets/config.js`, set `release.editionUrl` to `https://orion-chat.YOUR-NAME.workers.dev/dl/`, then redeploy the site.
+- New release tag later: change `RELEASE_ASSET_URL` in `wrangler.toml`, then `npx wrangler deploy`.
+- Cloudflare's free plan allows 100,000 requests a day and does not charge for bandwidth.
+
 ## Change things later
 - Another model: change `MODEL` in `wrangler.toml` (see https://console.groq.com/docs/models), then `npx wrangler deploy`.
 - New key: run `npx wrangler secret put GROQ_API_KEY` again.

@@ -89,7 +89,8 @@
   // ---- waiting room ----
   const modal=$('#waitRoom'); let timer=null, current='spark';
   function openWait(ed){
-    const R=C.release, file=R.fileName(ed.id), live=!!R.baseUrl;
+    const R=C.release, asset=R.asset||'ORION-Setup.exe', slug=R.editionUrl&&(R.editionSlug||{})[ed.id], file=slug?`ORION-Setup-${slug}.exe`:asset, live=!!R.baseUrl;
+    const edName=ed.id==='core'?'':ed.name.replace(/^ORION /,'').replace(/^Free$/,'General');
     modal.classList.add('open'); document.body.style.overflow='hidden';
     $('#wrTitle').textContent = `Preparing ${ed.name} ${R.version}`;
     $('#wrInfo').textContent = `${fmtSize(C.release.baseUrl&&C.release.sizeMB||ed.sizeMB)} installer · model pack ${ed.pack} (downloaded inside the app). Play a game while you wait.`;
@@ -105,7 +106,7 @@
       $('#wrStatus').textContent = p<1 ? `${msgs[k]}… ${Math.round(p*100)}%` : 'Ready.';
       if(p>=1){ clearInterval(timer); showReady(); } };
     function showReady(){
-      const sha=typeof R.sha256==='string'?R.sha256:(R.sha256||{})[ed.id], size=R.sizeMB||ed.sizeMB, url=R.baseUrl+file, canPick=typeof window.showSaveFilePicker==='function' && (!live || (()=>{ try{ return new URL(url,location.href).origin===location.origin; }catch(e){ return false; } })());
+      const sha=typeof R.sha256==='string'?R.sha256:(R.sha256||{})[ed.id], size=R.sizeMB||ed.sizeMB, url=slug?R.editionUrl.replace(/\/?$/,'/')+slug:R.baseUrl+asset, canPick=typeof window.showSaveFilePicker==='function' && (!live || !!slug || (()=>{ try{ return new URL(url,location.href).origin===location.origin; }catch(e){ return false; } })());
       ready.innerHTML = `<div class="tag">// ${live?'Your download is ready':'Preview: installers not published yet'}</div>
         <div class="file" style="margin:6px 0">${file} · <span class="sz">${fmtSize(size)}</span>${R.testBuild?' · <span class="warn-t">TEST BUILD '+R.version+'</span>':''}</div>
         ${sha?`<div class="sha">SHA-256 ${sha} <button type="button" class="chip" id="shaHow" style="margin-left:6px">How to check</button></div><div class="sha" id="shaTip" hidden>In PowerShell: <code>Get-FileHash .\\${file}</code>. The Hash must match the line above.</div>`:''}
@@ -121,7 +122,7 @@
               <a class="btn ghost" href="https://ollama.com/download/windows" target="_blank" rel="noopener">Get Ollama (free)</a></div>
             <div class="progress" id="dlProg" hidden style="margin-top:8px"><i></i></div><div class="readout" id="dlInfo"></div></div></div>
         </div>
-        <ol><li>Install Ollama if you don't have it.</li><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes. If it asks where to install, you can pick another drive.</li><li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li>
+        <ol><li>Install Ollama if you don't have it.</li><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes. If it asks where to install, you can pick another drive.</li>${edName?`<li>In setup, check that <b>Job edition</b> says <b>${edName}</b>${slug?' (it is picked for you)':''}.</li>`:'<li>Core is unlocked by your licence key, so any Job edition works in setup.</li>'}<li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li>
           <li>Short on space on C:? AI models are stored by Ollama: open Ollama's settings and change the model location to a folder on another drive (or set the <code>OLLAMA_MODELS</code> environment variable).</li></ol>
         ${live?'':'<p class="readout" style="margin:8px 0 0">The download button turns on once the owner adds the file link in config.js.</p>'}`;
       ready.hidden=false;
