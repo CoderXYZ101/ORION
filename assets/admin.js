@@ -71,7 +71,7 @@
     const pay = el('input',{type:'url',placeholder:'Payment link',value:payLinkFor(o)});
     const key = el('input',{type:'text',placeholder:'Paste licence key (ORION-…)',value:o.key||'',spellcheck:'false'});
     const memo = el('textarea',{placeholder:'Private note (only you see this)',maxlength:'2000'}); memo.value=o.adminNote||'';
-    const cmd = 'python tools\\make_licence.py --serial '+orionSerial(o.id)+' --note "'+orionOrderNo(o.id)+' '+String(o.email).replace(/["\\]/g,'')+'"';
+    const cmd = 'python tools\\make_licence.py --edition '+(o.edition==='core'?'core':'pro')+' --serial '+orionSerial(o.id)+' --note "'+orionOrderNo(o.id)+' '+String(o.email).replace(/["\\]/g,'')+'"';
     const fields = ()=>({ status:st.value, payLink:pay.value.trim(), key:key.value.trim(), adminNote:memo.value.trim() });
     const openMail = (tpl, status, need)=>{ const f=fields(); if(need==='pay'&&!f.payLink){ orionToast('Add a payment link first.'); return; } if(need==='key'&&!/^ORION-/.test(f.key)){ orionToast('Paste the licence key first.'); return; }
       Object.assign(o,f); window.open(gmail(o,tpl),'_blank','noopener'); save(o,{...f,status, ['mail_'+status]:new Date().toISOString()}, 'Gmail opened. Status set to: '+STATUS.find(s=>s[0]===status)[1]); };

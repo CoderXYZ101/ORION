@@ -14,7 +14,7 @@ It asks before anything risky and can undo file changes.
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.4 MB |
-| SHA-256 | `17c9c17b3f4b899572a2efac77804d2987ff4d1ae43206e76cfdc35de5ec8f92` |
+| SHA-256 | `45dd474fd98cce9a8e282a702ad4b8e6ac9251c5937dae2ddb858264f17c4cd9` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
