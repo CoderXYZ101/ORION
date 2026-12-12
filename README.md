@@ -14,7 +14,7 @@ It asks before anything risky and can undo file changes.
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.4 MB |
-| SHA-256 | `351059819073c1571f70536b01e1a0cc6c85f06ab6cd373177d015a0fb1b84c1` |
+| SHA-256 | `17c9c17b3f4b899572a2efac77804d2987ff4d1ae43206e76cfdc35de5ec8f92` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -33,12 +33,15 @@ Click **More info**, then **Run anyway**.
 | ![Code helper](assets/shots/orion-code-sm.webp) | ![PC care](assets/shots/orion-pc-care-sm.webp) |
 | **Code helper:** explains and fixes bugs | **PC care:** finds junk, cleans only after you approve |
 | ![Memory](assets/shots/orion-memory-sm.webp) | ![Voice](assets/shots/orion-voice-sm.webp) |
-| **Memory:** remembers what you tell it, in a list you control | **Voice:** say the wake word and talk |
+| **Memory:** remembers what you tell it, in a list you control | **Voice:** say the wake word and talk, or have replies read aloud |
 | ![Study](assets/shots/orion-study-sm.webp) | ![Settings](assets/shots/orion-settings-sm.webp) |
 | **Study:** notes from your own material | **Settings:** checks your hardware and suggests a model |
 
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
+
+**Also:** open everyday apps by name, switch startup apps on or off, copy or read aloud any reply,
+and an optional Wikipedia lookup when you allow internet.
 
 **Safety in every edition:** Approve / Cancel prompts for risky steps, a log of every action,
 and an undo bin for file changes.
