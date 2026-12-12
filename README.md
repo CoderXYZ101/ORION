@@ -1,8 +1,11 @@
 # ORION
 
+*One Reliable Intelligence, Operating Nonstop*
+
 **A private AI assistant for Windows that runs on your own PC.**
 ORION chats, helps with code, cleans up junk files, remembers your projects and listens for your voice.
-It uses small AI models through [Ollama](https://ollama.com), so your chats stay on your machine.
+It uses small AI models through [Ollama](https://ollama.com), so your chats stay on your machine, or a cloud model with your own key
+(Gemini, Groq, OpenRouter, OpenAI, Claude, Mistral, Ollama Cloud or custom) if you prefer.
 It asks before anything risky and can undo file changes.
 
 ![ORION HUD and chat](assets/shots/orion-hud-chat.webp)
@@ -13,18 +16,20 @@ It asks before anything risky and can undo file changes.
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 134.4 MB |
-| SHA-256 | `17c9c17b3f4b899572a2efac77804d2987ff4d1ae43206e76cfdc35de5ec8f92` |
-| Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
+| File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `7d554f95c44afea55c1bbf3329c49787d9500b6d8949c4dda4cf5b97e445d0a7` |
+| Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
 To check the file before you run it, open PowerShell in the download folder and run
 `Get-FileHash .\ORION-Setup.exe`. The hash must match the one in the table.
 
+**First run:** no key is needed. Press **SKIP** on the key page to use ORION Free.
+
 The installer isn't code-signed yet, so Windows may show "Windows protected your PC".
 Click **More info**, then **Run anyway**.
 
-> **Status: test build.** Expect rough edges. Payments and Pro licence keys are not live yet.
+> **Status: test build.** Expect rough edges. Orders are handled by hand for now (see the Download page).
 
 ## What it can do
 
@@ -39,6 +44,13 @@ Click **More info**, then **Run anyway**.
 
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
+
+**New in this build:** film-style chat, a holographic hand that follows your gestures, the **BRAIN** tab (watch ORION think step by step),
+a HIGH / MID / LOW graphics picker, a hologram title bar, any AI provider with your own key (no Ollama needed then), 9 themes, direct panel drag,
+Windows gestures (Alt+Tab and more), a clear "No key needed, SKIP" first run, holo mode (a floating HUD), **EDIT LAYOUT** (drag, resize, lock and reset panels, saved per tab),
+slide-away panels, 14 mappable webcam gestures with pinch to grab and move, **TRAIN** for your own hand poses and
+voice commands (kept on your PC), and an opt-in **Safety Alert** that tells people you choose after a countdown you can
+cancel. It shows your local emergency number and never dials anyone.
 
 **Also:** open everyday apps by name, switch startup apps on or off, copy or read aloud any reply,
 and an optional Wikipedia lookup when you allow internet.

@@ -1,5 +1,6 @@
 // ORION Web chat - Cloudflare Worker.
 // The website sends POST {messages:[{role,content}]} and gets {reply}.
+// It also serves edition downloads at GET /dl/<edition> (see below).
 // The Groq key lives ONLY as an encrypted Cloudflare secret (wrangler secret put GROQ_API_KEY).
 // It is never in this repo, in the website, or in the visitor's browser.
 
@@ -43,8 +44,41 @@ async function countToday(env, ip) {
   return { n, bump: async () => { memCounts.set(key, n + 1); if (memCounts.size > 5000) memCounts.clear(); } };
 }
 
+// ---- Edition downloads: GET /dl/<edition> ----
+// Streams the ONE installer from the GitHub Release, but names the file ORION-Setup-<edition>.exe,
+// so setup preselects that edition. The owner uploads the installer only once.
+const EDITIONS = new Set(["general", "dev", "arts", "write", "office", "business", "edu", "analysis", "science"]);
+const DEFAULT_ASSET = "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe";
+
+async function download(request, env, slug) {
+  const name = slug === "" || slug === "core" ? "ORION-Setup.exe" : (EDITIONS.has(slug) ? `ORION-Setup-${slug}.exe` : null);
+  if (!name) return new Response("Unknown edition", { status: 404 });
+  const fwd = new Headers();
+  const range = request.headers.get("Range");
+  if (range) fwd.set("Range", range);                       // lets browsers resume a broken download
+  const up = await fetch(env.RELEASE_ASSET_URL || DEFAULT_ASSET, {
+    method: request.method === "HEAD" ? "HEAD" : "GET", headers: fwd, redirect: "follow",
+    cf: { cacheEverything: true, cacheTtl: 3600 },
+  });
+  if (!up.ok && up.status !== 206) return new Response("The installer could not be fetched right now. Try again in a minute.", { status: 502 });
+  const h = new Headers();
+  for (const k of ["Content-Length", "Content-Range", "Accept-Ranges", "ETag", "Last-Modified"]) { const v = up.headers.get(k); if (v) h.set(k, v); }
+  h.set("Content-Type", "application/vnd.microsoft.portable-executable");
+  h.set("Content-Disposition", `attachment; filename="${name}"`);
+  h.set("Cache-Control", "public, max-age=300");
+  h.set("Access-Control-Allow-Origin", "*");                // the download page can show progress and save where you choose
+  h.set("Access-Control-Expose-Headers", "Content-Length, Content-Disposition");
+  h.set("X-Content-Type-Options", "nosniff");
+  return new Response(request.method === "HEAD" ? null : up.body, { status: up.status, headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
+    const path = new URL(request.url).pathname;
+    if (path === "/dl" || path.startsWith("/dl/")) {
+      if (request.method !== "GET" && request.method !== "HEAD") return new Response("Use GET", { status: 405 });
+      return download(request, env, path.replace(/^\/dl\/?/, "").replace(/\.exe$/i, "").toLowerCase());
+    }
     const origin = request.headers.get("Origin") || "";
     const { ok, headers } = corsHeaders(origin, env);
 

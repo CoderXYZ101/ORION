@@ -48,8 +48,9 @@ Keys are made on **your PC** with the tool you already have, so the secret signi
 Every order in the admin page shows a ready-made command. Copy it, then run it in the `orion_v1` folder:
 ```
 cd "G:\O.R.I.O.N CORE\orion_v1"
-python tools\make_licence.py --serial 1234567890 --note "OR-A1B2C3 buyer@email.com"
+python tools\make_licence.py --edition pro --serial 1234567890 --note "OR-A1B2C3 buyer@email.com"
 ```
+Core orders get `--edition core` (a Core key); every other edition and the 3-edition bundle get `--edition pro`. The admin page picks the right one for you.
 It prints the key (`ORION-...`). Paste that into the order's **Licence key** box. The serial comes from the order, so running the command again gives the same key.
 First time only, if you have no signing key yet: `python tools\make_licence.py --init`. Back up `tools\private\` to a USB stick and never upload it.
 

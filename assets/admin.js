@@ -8,7 +8,8 @@
   const el = (tag, props={}, kids=[])=>{ const e=document.createElement(tag); for(const k in props){ if(k==='text') e.textContent=props[k]; else if(k==='cls') e.className=props[k]; else if(k.startsWith('on')) e[k]=props[k]; else e.setAttribute(k,props[k]); } kids.forEach(k=>k&&e.append(k)); return e; };
   const priceOf = id => id==='bundle3' ? C.bundle3.price : id==='core' ? (C.core.saleOn?C.core.salePrice:C.core.price) : ((C.editions.find(e=>e.id===id)||{}).price||0);
   const nameOf = id => id==='bundle3' ? (C.bundle3.label||'Any 3 editions') : ((C.editions.find(e=>e.id===id)||{}).name||id);
-  const R = C.release||{}, downloadUrl = R.baseUrl ? R.baseUrl + R.fileName('core') : (C.siteUrl ? C.siteUrl.replace(/\/$/,'') : location.origin) + '/download.html';
+  const R = C.release||{}, pageUrl = (C.siteUrl ? C.siteUrl.replace(/\/$/,'') : location.origin) + '/download.html';
+  const dlFor = o => { const sl = R.editionUrl && (R.editionSlug||{})[o.edition]; return sl ? R.editionUrl.replace(/\/?$/,'/') + sl : (R.baseUrl ? R.baseUrl + (R.asset||'ORION-Setup.exe') : pageUrl); };
   const payLinkFor = o => o.payLink || (S.paymentLinks||{})[o.edition] || (S.paymentLinks||{}).any || '';
 
   if(!orionFireOn()){
@@ -54,7 +55,7 @@
   }
 
   function fill(t, o){ const v={ name:o.name||'', edition:nameOf(o.edition)+(o.picks?' ('+o.picks.split('-').map(nameOf).join(', ')+')':''), price:C.symbol+priceOf(o.edition), order:orionOrderNo(o.id),
-      payLink:payLinkFor(o)||'[payment link]', payNote:S.paymentNote||'', downloadUrl, key:o.key||'[licence key]', support:S.supportEmail||'' };
+      payLink:payLinkFor(o)||'[payment link]', payNote:S.paymentNote||'', downloadUrl:dlFor(o), key:o.key||'[licence key]', support:S.supportEmail||'' };
     return t.replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m); }
   function gmail(o, tpl){ const u=new URL('https://mail.google.com/mail/'); u.searchParams.set('view','cm'); u.searchParams.set('fs','1'); u.searchParams.set('to',o.email);
     u.searchParams.set('su',fill(tpl.subject,o)); u.searchParams.set('body',fill(tpl.body,o)); if(me&&me.email) u.searchParams.set('authuser',me.email); return u.href; }
@@ -71,7 +72,7 @@
     const pay = el('input',{type:'url',placeholder:'Payment link',value:payLinkFor(o)});
     const key = el('input',{type:'text',placeholder:'Paste licence key (ORION-…)',value:o.key||'',spellcheck:'false'});
     const memo = el('textarea',{placeholder:'Private note (only you see this)',maxlength:'2000'}); memo.value=o.adminNote||'';
-    const cmd = 'python tools\\make_licence.py --serial '+orionSerial(o.id)+' --note "'+orionOrderNo(o.id)+' '+String(o.email).replace(/["\\]/g,'')+'"';
+    const cmd = 'python tools\\make_licence.py --edition '+(o.edition==='core'?'core':'pro')+' --serial '+orionSerial(o.id)+' --note "'+orionOrderNo(o.id)+' '+String(o.email).replace(/["\\]/g,'')+'"';
     const fields = ()=>({ status:st.value, payLink:pay.value.trim(), key:key.value.trim(), adminNote:memo.value.trim() });
     const openMail = (tpl, status, need)=>{ const f=fields(); if(need==='pay'&&!f.payLink){ orionToast('Add a payment link first.'); return; } if(need==='key'&&!/^ORION-/.test(f.key)){ orionToast('Paste the licence key first.'); return; }
       Object.assign(o,f); window.open(gmail(o,tpl),'_blank','noopener'); save(o,{...f,status, ['mail_'+status]:new Date().toISOString()}, 'Gmail opened. Status set to: '+STATUS.find(s=>s[0]===status)[1]); };
