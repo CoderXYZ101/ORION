@@ -3,6 +3,8 @@
 This guide is for whoever runs the site. Visitors should read [README.md](README.md) instead.
 
 ## Status
+> **Selling by hand (no payment company yet)?** See [SALES.md](SALES.md): Buy popup, owner-only orders page, ready-made emails, keys from your PC.
+
 | Done | Needs your accounts or content |
 |---|---|
 | All pages, HUD home with live device data, 10 real app screenshots | Payment links (Lemon Squeezy or Stripe) in `config.js` |
@@ -54,6 +56,8 @@ Repo **Settings > Pages**: Source **Deploy from a branch**, branch `main`, folde
 - `licence.claimUrl`: `/.netlify/functions/claim-licence` once the licence functions run on Netlify. Keep `licence.demo: false`.
 
 ## Payments: quick setup notes
+To sell by hand first, leave `checkout.links` empty: Buy then opens the order popup (see SALES.md). Once you paste a checkout link for an edition, Buy goes straight to that checkout instead.
+
 - **Lemon Squeezy** (handles worldwide tax for you): create a store, add one product per edition plus Core and
   "Any 3 editions", then copy each product's checkout link. The bundle button sends the 3 picks as
   `checkout[custom][editions]`, so you'll see them on the order.

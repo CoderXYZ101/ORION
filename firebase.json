@@ -14,7 +14,9 @@
       "netlify.toml",
       "package.json",
       "tools/**",
-      "worker/**"
+      "worker/**",
+      "firestore.rules",
+      "SALES.md"
     ],
     "headers": [
       {
@@ -38,7 +40,23 @@
             "value": "*"
           }
         ]
+      },
+      {
+        "source": "/admin.html",
+        "headers": [
+          {
+            "key": "X-Robots-Tag",
+            "value": "noindex, nofollow"
+          },
+          {
+            "key": "Cache-Control",
+            "value": "no-cache"
+          }
+        ]
       }
     ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
   }
 }

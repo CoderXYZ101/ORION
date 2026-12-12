@@ -139,6 +139,36 @@
   </section>
 </main>
 
+<!-- Buy popup (manual sales) -->
+<div class="modal" id="buyModal" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+  <div class="panel buy-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h2 id="buyTitle" style="font-size:1.3rem;margin:0">Order ORION</h2>
+      <button class="btn ghost" type="button" id="buyClose" style="padding:6px 12px" aria-label="Close">✕</button>
+    </div>
+    <form id="buyForm" class="form-grid" style="margin-top:14px">
+      <label class="full">Edition<select id="buyEdition" name="edition"></select></label>
+      <div class="full muted" id="buyPicks" style="font-size:.88rem"></div>
+      <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
+      <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+      <label class="full">Note (optional)<textarea name="note" maxlength="1000" placeholder="Anything I should know? For example, how you'd like to pay."></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="full muted" style="font-size:.88rem;margin:0">No account needed. I'll email you the payment link, then your download link and licence key once payment arrives. Your details are used only for this order.</p>
+      <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn primary" type="submit" id="buySend">Place order</button>
+        <span id="buyMsg" class="muted" aria-live="polite" style="font-size:.9rem"></span>
+      </div>
+    </form>
+    <div id="buyDone" hidden style="margin-top:14px">
+      <div class="fit yes" style="font-size:1.1rem">✓ Order received</div>
+      <p>Your order number is <b id="buyRef"></b>. You'll get an email at <b id="buyEmailTo"></b> shortly with how to pay. After payment you'll get your download link and licence key.</p>
+      <p class="muted" style="font-size:.88rem">Can't see it? Check your spam folder. <span id="buySupport"></span></p>
+      <p class="muted" id="buyDemo" hidden style="font-size:.85rem">Demo mode: orders are not switched on yet, so this was only saved in your browser.</p>
+      <button class="btn primary" type="button" id="buyOk">Done</button>
+    </div>
+  </div>
+</div>
+
 <!-- Waiting room -->
 <div class="modal" id="waitRoom" role="dialog" aria-modal="true" aria-labelledby="wrTitle">
   <div class="panel">
@@ -168,5 +198,7 @@
 <script src="assets/common.js"></script>
 <script src="assets/games.js"></script>
 <script src="assets/download.js"></script>
+<script src="assets/fire.js"></script>
+<script src="assets/buy.js"></script>
 </body>
 </html>

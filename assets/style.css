@@ -614,3 +614,25 @@ header.top{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,trans
 .byok-msg{margin-top:12px;font-size:.9rem;min-height:1.2em}
 .byok-msg.ok{color:#3ddc97}.byok-msg.bad{color:#ff6b6b}
 #keyBtn.on{border-color:var(--accent);color:var(--accent)}
+
+/* buy popup + admin */
+.buy-panel{width:min(560px,100%)}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+#buyMsg.bad{color:#ff6b6b}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.adm-search{width:100%;font:inherit;padding:10px 12px;background:var(--card);color:var(--text);border:1px solid var(--card-b);border-radius:2px;margin-bottom:14px}
+.adm-list{display:flex;flex-direction:column;gap:14px;margin-bottom:60px}
+.adm-card{padding:18px}
+.adm-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.adm-grid,.adm-form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.adm-wide{grid-column:1/-1}
+.adm-l{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.adm-note{white-space:pre-wrap;word-break:break-word}
+.adm-form input,.adm-form select,.adm-form textarea{width:100%;font:inherit;padding:8px 10px;background:var(--card);color:var(--text);border:1px solid var(--card-b);border-radius:2px}
+.adm-form textarea{min-height:60px}
+.adm-cmd{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.adm-cmd .adm-l{width:100%}
+.adm-cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:8px;background:var(--card);border:1px solid var(--card-b);font-size:.8rem}
+.adm-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.adm-alt{font-size:.85rem;margin-left:auto}
+@media (max-width:640px){.adm-grid,.adm-form{grid-template-columns:1fr}}
+[hidden]{display:none!important}
