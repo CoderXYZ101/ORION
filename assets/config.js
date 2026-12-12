@@ -40,8 +40,8 @@ window.ORION_CONFIG = {
     // Empty = everyone gets ORION-Setup.exe and picks the edition in setup.
     editionUrl: "",
     editionSlug: { free: "general", dev: "dev", arts: "arts", write: "write", office: "office", business: "business", edu: "edu", analysis: "analysis", science: "science", core: "" },
-    sizeMB: 134.5,                        // real installer size (overrides the per-edition estimate)
-    sha256: "f77a76447d827fca89e758a5b1158febfa5d4109387b607d3efc0bdd5f0f7ead",  // one hash, or { free: "...", dev: "..." }
+    sizeMB: 134.6,                        // real installer size (overrides the per-edition estimate)
+    sha256: "7d554f95c44afea55c1bbf3329c49787d9500b6d8949c4dda4cf5b97e445d0a7",  // one hash, or { free: "...", dev: "..." }
     testBuild: true                       // shows a "test build" note in the download window
   },
 

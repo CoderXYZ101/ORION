@@ -16,8 +16,8 @@ It asks before anything risky and can undo file changes.
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 134.5 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `f77a76447d827fca89e758a5b1158febfa5d4109387b607d3efc0bdd5f0f7ead` |
+| File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `7d554f95c44afea55c1bbf3329c49787d9500b6d8949c4dda4cf5b97e445d0a7` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -45,7 +45,8 @@ Click **More info**, then **Run anyway**.
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
 
-**New in this build:** any AI provider with your own key (no Ollama needed then), 9 themes, direct panel drag,
+**New in this build:** film-style chat, a holographic hand that follows your gestures, the **BRAIN** tab (watch ORION think step by step),
+a HIGH / MID / LOW graphics picker, a hologram title bar, any AI provider with your own key (no Ollama needed then), 9 themes, direct panel drag,
 Windows gestures (Alt+Tab and more), a clear "No key needed, SKIP" first run, holo mode (a floating HUD), **EDIT LAYOUT** (drag, resize, lock and reset panels, saved per tab),
 slide-away panels, 14 mappable webcam gestures with pinch to grab and move, **TRAIN** for your own hand poses and
 voice commands (kept on your PC), and an opt-in **Safety Alert** that tells people you choose after a countdown you can
