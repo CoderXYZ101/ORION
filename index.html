@@ -42,7 +42,7 @@
         </div>
       </div>
       <div class="panel-hud widget w-log" data-drag>
-        <div class="w-head"><span class="tag">Event stream</span><span class="readout">LIVE · DEMO <span class="grip">⋮⋮</span></span></div>
+        <div class="w-head"><span class="tag">Event stream</span><span class="readout">DEMO <span class="grip">⋮⋮</span></span></div>
         <div class="log" id="log"></div>
       </div>
     </div>
@@ -57,10 +57,11 @@
       <div class="panel-hud widget" data-drag>
         <div class="w-head"><span class="tag">Resources</span><span class="readout" title="Read from your browser. Browsers can't see real CPU or RAM use; the desktop app can.">THIS DEVICE · LIVE <span class="grip">⋮⋮</span></span></div>
         <div class="gauges" id="gauges"></div>
-        <div class="kv"><span>CPU</span><span class="sbar"><i id="sbC"></i></span><b id="vC">--</b></div>
-        <div class="kv"><span>MEMORY</span><span class="sbar"><i id="sbM"></i></span><b id="vM">--</b></div>
-        <div class="kv"><span>NETWORK</span><span class="sbar"><i id="sbN"></i></span><b id="vN">--</b></div>
+        <div class="kv"><span>THREADS</span><span class="sbar"><i id="sbC"></i></span><b id="vC">--</b></div>
+        <div class="kv"><span>RAM ~</span><span class="sbar"><i id="sbM"></i></span><b id="vM">--</b></div>
+        <div class="kv"><span>NET ~</span><span class="sbar"><i id="sbN"></i></span><b id="vN">--</b></div>
         <div class="kv"><span>FRAME</span><svg class="spark" id="spark" viewBox="0 0 100 20" preserveAspectRatio="none"><polyline points=""/></svg><b id="vT">--</b></div>
+        <div class="scan-line readout" title="Browsers do not show real CPU or RAM use. The ORION app does.">~ = browser estimate · not CPU/RAM use</div>
       </div>
       <div class="panel-hud widget" data-drag>
         <div class="w-head"><span class="tag">Perimeter scan</span><span class="readout"><span id="scanState">IDLE</span> <span class="grip">⋮⋮</span></span></div>
@@ -95,7 +96,7 @@
     <span>APPROVAL <b>ON</b></span>
     <span>UNDO <b>READY</b></span>
     <span>MODEL <b>3B LOCAL</b></span>
-    <span class="hide-sm">READOUTS ARE A DEMO</span>
+    <span class="hide-sm">THIS BAR + EVENTS = APP DEMO</span>
   </div>
 </section>
 <main class="wrap">
