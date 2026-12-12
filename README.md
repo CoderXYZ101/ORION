@@ -17,7 +17,7 @@ It asks before anything risky and can undo file changes.
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `37123a073a70e4dd20d2397a87c02049c64a20e6fc04cbe47bfb694e3db19f1c` |
+| SHA-256 | `65cf02fca9f5443f29a52c9172df7f3cc632f4e04fc85e0d2bf183a7b1fa8094` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
