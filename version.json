@@ -2,11 +2,11 @@
   "version": "1.0.0-alpha.1",
   "date": "2026-12-12",
   "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe",
-  "sha256": "cd33db6ede70a4906c67e6c6ade41648129f519dbc23324460f5e23fbc5d0519",
-  "size": 141025489,
+  "sha256": "f77a76447d827fca89e758a5b1158febfa5d4109387b607d3efc0bdd5f0f7ead",
+  "size": 141066481,
   "notes": [
-    "One installer for every edition (pick your Job edition in setup). New GET OLLAMA button in Settings > AI MODEL.",
-    "Holo mode floating HUD, EDIT LAYOUT (drag, resize, lock, reset; saved per tab), slide-away panels.",
-    "14 mappable gestures with pinch to move, TRAIN your own poses and voice commands, and an opt-in Safety Alert."
+    "Any AI provider with your own key (Gemini, Groq, OpenRouter, OpenAI, Claude, Mistral, Ollama Cloud, custom): no Ollama needed.",
+    "9 themes, direct panel drag, Windows gestures (Alt+Tab and more), clear 'No key needed, SKIP' first run.",
+    "One installer for every edition; GET OLLAMA in Settings > AI MODEL for offline use."
   ]
 }
