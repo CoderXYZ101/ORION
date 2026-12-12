@@ -81,7 +81,7 @@
   // ---- checkout ----
   window.goCheckout=function(id, extra){
     let url=(C.checkout.links||{})[id];
-    if(!url){ orionToast('Checkout is coming soon. Payments are not set up yet.'); return; }
+    if(!url){ if(window.orionBuy) return orionBuy(id, extra); orionToast('Checkout is coming soon. Payments are not set up yet.'); return; }
     try{ const u=new URL(url); if(extra){ if(C.checkout.provider==='lemonsqueezy') u.searchParams.set('checkout[custom][editions]',extra); else if(C.checkout.provider==='stripe') u.searchParams.set('client_reference_id',extra.replace(/[^a-z0-9_-]/gi,'-')); } url=u.href; }catch(e){ orionToast('That checkout link looks wrong. Check config.js.'); return; }
     const w=window.open(url,'_blank','noopener'); if(!w) location.href=url;
   };

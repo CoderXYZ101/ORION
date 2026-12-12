@@ -71,6 +71,54 @@ window.ORION_CONFIG = {
   // Contact form. Leave empty = demo mode (saved in this browser only). email is shown on the page if set.
   contact: { email: "", endpoint: "" },
 
+  // ---------- MANUAL SALES (no payment company needed) ----------
+  // Buy button -> popup -> order saved in your Firebase database -> you email the buyer from admin.html.
+  // FIREBASE: Firebase console > Project settings > General > Your apps > Web app > copy firebaseConfig here.
+  // These values are public by design (they only name your project). Security comes from firestore.rules.
+  // Empty apiKey = orders go to the forms setting above (or demo mode).
+  firebase: {
+    sdk: "13.4.0",
+    apiKey: "",
+    authDomain: "",
+    projectId: "",
+    appId: ""
+  },
+  sales: {
+    // Google accounts allowed into admin.html. ALSO put the same emails in firestore.rules (that is the real lock).
+    adminEmails: ["YOUR-ADMIN@gmail.com"],
+    supportEmail: "",             // shown to buyers and used as reply-to in emails
+    // Where buyers pay. One link per edition, or put one link in "any" and leave the rest empty.
+    paymentLinks: { any: "", dev: "", arts: "", write: "", office: "", business: "", edu: "", analysis: "", science: "", core: "", bundle3: "" },
+    paymentNote: "Pay with the link below. Add your order number in the payment note so I can match it.",
+    // Two emails the admin page fills in for you. You only press Send in Gmail.
+    // {name} {edition} {price} {order} {payLink} {payNote} {downloadUrl} {key} {support} are replaced.
+    // 1) Payment email: sent right after an order comes in.
+    payEmail: {
+      subject: "Your ORION order {order}: how to pay",
+      body:
+"Hi {name},\n\n" +
+"Thanks for ordering {edition} ({price}).\n\n" +
+"To pay, use this link:\n{payLink}\n\n" +
+"{payNote}\nYour order number is {order}.\n\n" +
+"As soon as the payment arrives, I will email your download link and licence key.\n\n" +
+"Questions? Just reply, or write to {support}.\n\nThanks,\nORION"
+    },
+    // 2) Delivery email: sent after you see the payment.
+    deliveryEmail: {
+      subject: "Your ORION licence key: order {order}",
+      body:
+"Hi {name},\n\n" +
+"Payment received, thank you! Here is everything for {edition}.\n\n" +
+"DOWNLOAD\n{downloadUrl}\n\n" +
+"YOUR LICENCE KEY\n{key}\nOpen ORION and paste it where it asks for your licence key.\n\n" +
+"INSTALL TIPS\n" +
+"- If Windows shows \"Windows protected your PC\", click More info, then Run anyway. ORION is new, so Windows does not know it yet.\n" +
+"- ORION needs about 8 GB of RAM. On first start it downloads a small AI model inside the app.\n" +
+"- Keep this email safe: it has your key.\n\n" +
+"Questions? Just reply, or write to {support}.\n\nEnjoy,\nORION"
+    }
+  },
+
   // ORION Web chat
   chat: {
     apiUrl: "",          // paste your Cloudflare Worker URL here, e.g. "https://orion-chat.YOUR-NAME.workers.dev" (empty = demo replies)

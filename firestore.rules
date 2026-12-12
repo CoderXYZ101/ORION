@@ -1,0 +1,38 @@
+rules_version = '2';
+// ORION orders. Deploy with:  firebase deploy --only firestore:rules
+// The public can ONLY create a new order with checked fields. Nobody but the admin emails below can read or change orders.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // >>> Put your admin Google email(s) here (same as sales.adminEmails in assets/config.js) <<<
+    function isAdmin() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email.lower() in ['your-admin@gmail.com'];
+    }
+
+    function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+
+    function validNewOrder(d) {
+      return d.keys().hasOnly(['name', 'email', 'edition', 'picks', 'note', 'status', 'createdAt'])
+        && d.keys().hasAll(['name', 'email', 'edition', 'status', 'createdAt'])
+        && str(d.name, 1, 80)
+        && str(d.email, 5, 120) && d.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
+        && d.edition in ['dev', 'arts', 'write', 'office', 'business', 'edu', 'analysis', 'science', 'core', 'bundle3']
+        && (!('picks' in d) || str(d.picks, 0, 80))
+        && (!('note' in d) || str(d.note, 0, 1000))
+        && d.status == 'new'
+        && d.createdAt == request.time;
+    }
+
+    match /orders/{orderId} {
+      allow create: if validNewOrder(request.resource.data);
+      allow read, update, delete: if isAdmin();
+    }
+
+    // everything else is closed
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

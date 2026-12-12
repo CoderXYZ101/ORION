@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /netlify/
 Disallow: /server/
+Disallow: /admin.html
 
 Sitemap: https://YOUR-DOMAIN/sitemap.xml
