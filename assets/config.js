@@ -30,11 +30,14 @@ window.ORION_CONFIG = {
   // Release info for the download buttons. Put the real file host in baseUrl when installers exist
   // (e.g. a GitHub Release: "https://github.com/YOU/orion/releases/download/v1.0.0/").
   release: {
-    version: "1.0.0",
-    date: "",                 // e.g. "2027-01-15"
-    baseUrl: "",              // empty = installers not published yet
-    fileName: id => `ORION-${id[0].toUpperCase()+id.slice(1)}-Setup-1.0.0.exe`,
-    sha256: {}                // e.g. { free: "abc123..." } shown so people can check the file
+    version: "1.0.0-alpha.1",
+    date: "2026-12-12",
+    // Installer hosted as a GitHub Release asset (free, no bandwidth limit, too big for git and Firebase's free daily quota).
+    baseUrl: "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/",
+    fileName: id => "ORION-Setup.exe",   // one installer for every edition; the licence key unlocks Pro
+    sizeMB: 134.4,                        // real installer size (overrides the per-edition estimate)
+    sha256: "351059819073c1571f70536b01e1a0cc6c85f06ab6cd373177d015a0fb1b84c1",  // one hash, or { free: "...", dev: "..." }
+    testBuild: true                       // shows a "test build" note in the download window
   },
 
   // Checkout. Paste a payment link per product when your store is ready. Empty = "coming soon".

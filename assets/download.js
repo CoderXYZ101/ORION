@@ -29,7 +29,7 @@
       <p class="muted" style="margin:0">${e.blurb}</p>
       <div class="price">${price}${e.price?'<span class="muted" style="font-size:.8rem;font-weight:500"> one time</span>':''}</div>
       <div class="specs">
-        <div><span class="muted">Download</span><b>${fmtSize(e.sizeMB)}</b></div>
+        <div><span class="muted">Download</span><b>${fmtSize(C.release.baseUrl&&C.release.sizeMB||e.sizeMB)}</b></div>
         <div><span class="muted">RAM</span><b>${e.ram} GB+</b></div>
         <div><span class="muted">VRAM</span><b>${e.vram?e.vram+' GB+':'Not needed'}</b></div>
         <div><span class="muted">Disk</span><b>${e.diskGB} GB</b></div>
@@ -92,7 +92,7 @@
     const R=C.release, file=R.fileName(ed.id), live=!!R.baseUrl;
     modal.classList.add('open'); document.body.style.overflow='hidden';
     $('#wrTitle').textContent = `Preparing ${ed.name} ${R.version}`;
-    $('#wrInfo').textContent = `${fmtSize(ed.sizeMB)} installer · model pack ${ed.pack} (downloaded inside the app). Play a game while you wait.`;
+    $('#wrInfo').textContent = `${fmtSize(C.release.baseUrl&&C.release.sizeMB||ed.sizeMB)} installer · model pack ${ed.pack} (downloaded inside the app). Play a game while you wait.`;
     const ready=$('#wrReady'); ready.hidden=true; ready.innerHTML='';
     const stages=['CHECK','PACKAGE','VERIFY','READY'], msgs=['Checking which build fits your PC','Packaging the installer','Verifying the file signature','Ready'];
     $('#wrStatus').insertAdjacentHTML('afterend',''); let st=document.getElementById('wrStages');
@@ -105,10 +105,10 @@
       $('#wrStatus').textContent = p<1 ? `${msgs[k]}… ${Math.round(p*100)}%` : 'Ready.';
       if(p>=1){ clearInterval(timer); showReady(); } };
     function showReady(){
-      const sha=R.sha256[ed.id], url=R.baseUrl+file, canPick=typeof window.showSaveFilePicker==='function';
+      const sha=typeof R.sha256==='string'?R.sha256:(R.sha256||{})[ed.id], size=R.sizeMB||ed.sizeMB, url=R.baseUrl+file, canPick=typeof window.showSaveFilePicker==='function' && (!live || (()=>{ try{ return new URL(url,location.href).origin===location.origin; }catch(e){ return false; } })());
       ready.innerHTML = `<div class="tag">// ${live?'Your download is ready':'Preview: installers not published yet'}</div>
-        <div class="file" style="margin:6px 0">${file} · <span class="sz">${fmtSize(ed.sizeMB)}</span></div>
-        ${sha?`<div class="sha">SHA-256 ${sha}</div>`:''}
+        <div class="file" style="margin:6px 0">${file} · <span class="sz">${fmtSize(size)}</span>${R.testBuild?' · <span class="warn-t">TEST BUILD '+R.version+'</span>':''}</div>
+        ${sha?`<div class="sha">SHA-256 ${sha} <button type="button" class="chip" id="shaHow" style="margin-left:6px">How to check</button></div><div class="sha" id="shaTip" hidden>In PowerShell: <code>Get-FileHash .\\${file}</code>. The Hash must match the line above.</div>`:''}
         <div class="save-steps">
           <div class="save-step"><span class="n">1</span><div><b>Choose where to save it</b>
             ${canPick?`<div class="muted">Pick any folder, for example on your <b>G:</b> drive if <b>C:</b> is full.</div>
@@ -126,6 +126,7 @@
         ${live?'':'<p class="readout" style="margin:8px 0 0">The download button turns on once the owner adds the file link in config.js.</p>'}`;
       ready.hidden=false;
       let handle=null; const info=$('#dlInfo');
+      const sh=$('#shaHow'); if(sh) sh.onclick=()=>{ $('#shaTip').hidden=!$('#shaTip').hidden; };
       const pick=$('#pickLoc');
       if(pick) pick.onclick=async()=>{ try{ handle=await window.showSaveFilePicker({suggestedName:file, startIn:'downloads', types:[{description:'Windows installer',accept:{'application/vnd.microsoft.portable-executable':['.exe']}}]});
           $('#pickInfo').textContent='Saving as '+handle.name+' in the folder you chose'; }
@@ -138,7 +139,7 @@
         go.disabled=true; const bar=$('#dlProg'), fill=bar.querySelector('i'); bar.hidden=false; info.textContent='Downloading…';
         let w=null;
         try{ const r=await fetch(url); if(!r.ok||!r.body) throw new Error('HTTP '+r.status);
-          const total=+r.headers.get('content-length')||ed.sizeMB*1048576; let got=0; w=await handle.createWritable();
+          const total=+r.headers.get('content-length')||size*1048576; let got=0; w=await handle.createWritable();
           const rd=r.body.getReader(); for(;;){ const {done,value}=await rd.read(); if(done) break; await w.write(value); got+=value.length;
             fill.style.width=Math.min(100,got/total*100)+'%'; info.textContent=`Downloading… ${(got/1048576).toFixed(0)} of ${(total/1048576).toFixed(0)} MB`; }
           await w.close(); fill.style.width='100%'; info.textContent='Saved to the folder you chose. Now run '+file+'.';
