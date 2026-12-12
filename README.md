@@ -1,40 +1,71 @@
-# ORION website (first version)
+# ORION
 
-Plain HTML/CSS/JS. No build step.
+**A private AI assistant for Windows that runs on your own PC.**
+ORION chats, helps with code, cleans up junk files, remembers your projects and listens for your voice.
+It uses small AI models through [Ollama](https://ollama.com), so your chats stay on your machine.
+It asks before anything risky and can undo file changes.
 
-## Open it
-Double-click `index.html`, or run a tiny local server in this folder:
+![ORION HUD and chat](assets/shots/orion-hud-chat.webp)
 
-    python -m http.server 8080
+## Download
 
-then open http://localhost:8080
+**[⬇ ORION 1.0.0-alpha.1 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.1)**
 
-## Pages
-- `index.html`    landing page (orb, aurora, dark/light, low-motion switch)
-- `download.html` download hub, Check my PC, Personalize form, waiting room with 3 mini games
-- `chat.html`     ORION Web chat (demo replies until a server is set)
-- `byok.html`     how to get your own Groq / Gemini key
-- `faq.html`      FAQ + contact form (demo mode until `contact.endpoint` is set)
-- `privacy.html`, `terms.html`, `refunds.html`  DRAFT legal templates: fill the [brackets] and get them checked before selling
+| | |
+|---|---|
+| File | `ORION-Setup.exe`, 134.4 MB |
+| SHA-256 | `351059819073c1571f70536b01e1a0cc6c85f06ab6cd373177d015a0fb1b84c1` |
+| Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
+| Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
-## Put it online
-See `DEPLOY.md` (Netlify Drop or GitHub Pages, free).
+To check the file before you run it, open PowerShell in the download folder and run
+`Get-FileHash .\ORION-Setup.exe`. The hash must match the one in the table.
 
-## Change things
-Everything editable is in `assets/config.js`: prices, editions, download sizes,
-specs, model packs, release/installer links, checkout links, chat API URL, mock mode, daily free limit, order form endpoint.
+The installer isn't code-signed yet, so Windows may show "Windows protected your PC".
+Click **More info**, then **Run anyway**.
 
-## Placeholders (not built yet)
-- Buy / checkout buttons (payments)
-- Licence keys
-- Real installer files (download shows the waiting room only)
-- Order form + contact form servers (saved in the browser in demo mode)
-- Screenshots on the home page (placeholder frames)
-- All HUD readouts on the home page are demo numbers
-- Hosted chat model (set `chat.apiUrl`, expects POST {messages} and returns {reply})
+> **Status: test build.** Expect rough edges. Payments and Pro licence keys are not live yet.
 
-## Extra files
-- `version.json`: update feed for the ORION desktop app. How to publish an update: end of `DEPLOY.md`.
-- `sitemap.xml`, `robots.txt`, `assets/og.png`: SEO and share preview. Run `tools/set-domain.mjs` after deploy.
-- `netlify/`, `netlify.toml`, `package.json`, `server/`: optional chat and form servers. See `server/README.md`.
+## What it can do
 
+| | |
+|---|---|
+| ![Code helper](assets/shots/orion-code-sm.webp) | ![PC care](assets/shots/orion-pc-care-sm.webp) |
+| **Code helper:** explains and fixes bugs | **PC care:** finds junk, cleans only after you approve |
+| ![Memory](assets/shots/orion-memory-sm.webp) | ![Voice](assets/shots/orion-voice-sm.webp) |
+| **Memory:** remembers what you tell it, in a list you control | **Voice:** say the wake word and talk |
+| ![Study](assets/shots/orion-study-sm.webp) | ![Settings](assets/shots/orion-settings-sm.webp) |
+| **Study:** notes from your own material | **Settings:** checks your hardware and suggests a model |
+
+More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
+They show sample content, not real user data.
+
+**Safety in every edition:** Approve / Cancel prompts for risky steps, a log of every action,
+and an undo bin for file changes.
+
+## This repository
+
+This repo holds the **ORION website**: landing page, download hub, web chat preview,
+your-own-key guide, FAQ, the Claim your key page and draft legal pages. It's plain HTML, CSS and JS
+with no build step.
+
+**Try it locally:**
+```
+python -m http.server 8080
+```
+Then open http://localhost:8080.
+
+**Put it online:** see [DEPLOY.md](DEPLOY.md). It covers Firebase Hosting step by step, plus Netlify and GitHub Pages.
+
+**Change prices, links and settings:** everything lives in [`assets/config.js`](assets/config.js).
+
+| Path | What it is |
+|---|---|
+| `index.html`, `download.html`, `chat.html`, `byok.html`, `claim.html`, `faq.html` | The site's pages |
+| `privacy.html`, `terms.html`, `refunds.html` | Draft legal pages (not final) |
+| `assets/` | Styles, scripts, icons, screenshots |
+| `version.json` | Update feed the ORION app checks |
+| `netlify/`, `server/` | Optional server functions: web chat, forms, licence keys |
+| `tools/set-domain.mjs` | Fills your website address into the SEO tags |
+
+The desktop app's source is kept separately from this website repo.
