@@ -13,8 +13,8 @@ It asks before anything risky and can undo file changes.
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 134.4 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `57c4f1a4caf8f2c45a6bad93e5673dc76232befea26676d6a395989674d955a1` |
+| File | `ORION-Setup.exe`, 134.5 MB (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `3473750e9d86bf3745c408c748afa7440a43bd94753ef80c34bc3eb91ea65f25` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -39,6 +39,11 @@ Click **More info**, then **Run anyway**.
 
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
+
+**New in this build:** holo mode (a floating HUD), **EDIT LAYOUT** (drag, resize, lock and reset panels, saved per tab),
+slide-away panels, 14 mappable webcam gestures with pinch to grab and move, **TRAIN** for your own hand poses and
+voice commands (kept on your PC), and an opt-in **Safety Alert** that tells people you choose after a countdown you can
+cancel. It shows your local emergency number and never dials anyone.
 
 **Also:** open everyday apps by name, switch startup apps on or off, copy or read aloud any reply,
 and an optional Wikipedia lookup when you allow internet.
