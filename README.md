@@ -1,5 +1,7 @@
 # ORION
 
+*One Reliable Intelligence, Operating Nonstop*
+
 **A private AI assistant for Windows that runs on your own PC.**
 ORION chats, helps with code, cleans up junk files, remembers your projects and listens for your voice.
 It uses small AI models through [Ollama](https://ollama.com), so your chats stay on your machine.

@@ -636,3 +636,4 @@ header.top{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,trans
 .adm-alt{font-size:.85rem;margin-left:auto}
 @media (max-width:640px){.adm-grid,.adm-form{grid-template-columns:1fr}}
 [hidden]{display:none!important}
+.tagline{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:-4px 0 14px;opacity:.9}

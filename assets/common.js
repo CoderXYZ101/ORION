@@ -64,7 +64,7 @@
 
   // Footer
   const f = document.createElement('footer');
-  f.innerHTML = `<div class="wrap"><div><b>ORION</b> · a private assistant that runs on your own PC.<br><span style="font-size:.8rem">Asks before it acts · Undo for file changes · No account needed offline</span></div>
+  f.innerHTML = `<div class="wrap"><div><b>ORION</b> · <i>One Reliable Intelligence, Operating Nonstop</i><br>A private assistant that runs on your own PC.<br><span style="font-size:.8rem">Asks before it acts · Undo for file changes · No account needed offline</span></div>
     <div class="links"><a href="download.html">Download</a><a href="faq.html">FAQ</a><a href="faq.html#contact">Contact</a><a href="claim.html">Claim key</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a></div>
     <div>© ${new Date().getFullYear()} ORION</div></div>`;
   // HUD ring decoration for page headers
