@@ -2,8 +2,8 @@
   "version": "1.0.0-alpha.2",
   "date": "2026-12-12",
   "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.2/ORION-Setup.exe",
-  "sha256": "37123a073a70e4dd20d2397a87c02049c64a20e6fc04cbe47bfb694e3db19f1c",
-  "size": 141115486,
+  "sha256": "65cf02fca9f5443f29a52c9172df7f3cc632f4e04fc85e0d2bf183a7b1fa8094",
+  "size": 141113954,
   "notes": [
     "Indian English voice model, plus Train my voice so ORION learns how you speak.",
     "More tolerant 'Hey ORION' wake word, quick web facts, and a faster start.",

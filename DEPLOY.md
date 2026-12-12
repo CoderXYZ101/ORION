@@ -47,7 +47,7 @@ Repo **Settings > Pages**: Source **Deploy from a branch**, branch `main`, folde
 - Own domain (optional): buy one, then add it in Firebase (**Hosting > Add custom domain**) or Netlify, and follow the DNS steps they show.
 
 ## Settings in `assets/config.js`
-- `release`: the installer link, size and SHA-256. These are already set for the current test build (`ORION-Setup.exe`, 141,115,486 bytes, SHA-256 `37123a07…1f1c`). One file (`ORION-Setup.exe`) covers every edition. Set `release.editionUrl` to your Worker's `/dl/` address to give each edition its own file name, which preselects it in setup (see `worker/README.md`).
+- `release`: the installer link, size and SHA-256. These are already set for the current test build (`ORION-Setup.exe`, 141,113,954 bytes, SHA-256 `65cf02fc…8094`). One file (`ORION-Setup.exe`) covers every edition. Set `release.editionUrl` to your Worker's `/dl/` address to give each edition its own file name, which preselects it in setup (see `worker/README.md`).
 - `checkout.provider` + `checkout.links`: one payment link per product. If a link is empty, its Buy button says "coming soon".
 - `forms.formspreeId`: make a free form at https://formspree.io and paste the ID after `/f/`.
   Contact and Personalize messages then reach your email.

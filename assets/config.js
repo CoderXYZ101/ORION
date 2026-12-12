@@ -41,7 +41,7 @@ window.ORION_CONFIG = {
     editionUrl: "",
     editionSlug: { free: "general", dev: "dev", arts: "arts", write: "write", office: "office", business: "business", edu: "edu", analysis: "analysis", science: "science", core: "" },
     sizeMB: 134.6,                        // real installer size (overrides the per-edition estimate)
-    sha256: "37123a073a70e4dd20d2397a87c02049c64a20e6fc04cbe47bfb694e3db19f1c",  // one hash, or { free: "...", dev: "..." }
+    sha256: "65cf02fca9f5443f29a52c9172df7f3cc632f4e04fc85e0d2bf183a7b1fa8094",  // one hash, or { free: "...", dev: "..." }
     testBuild: true                       // shows a "test build" note in the download window
   },
 
