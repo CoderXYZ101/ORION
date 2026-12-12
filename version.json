@@ -1,12 +1,12 @@
 {
-  "version": "1.0.0-alpha.1",
+  "version": "1.0.0-alpha.2",
   "date": "2026-12-12",
-  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe",
-  "sha256": "7d554f95c44afea55c1bbf3329c49787d9500b6d8949c4dda4cf5b97e445d0a7",
-  "size": 141097058,
+  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.2/ORION-Setup.exe",
+  "sha256": "37123a073a70e4dd20d2397a87c02049c64a20e6fc04cbe47bfb694e3db19f1c",
+  "size": 141115486,
   "notes": [
-    "Film-style chat, holographic hand, BRAIN tab, HIGH/MID/LOW graphics picker, hologram title bar, 9 themes.",
-    "Any AI provider with your own key (Gemini, Groq, OpenRouter, OpenAI, Claude, Mistral, Ollama Cloud, custom): no Ollama needed.",
-    "One installer for every edition; clear 'No key needed, SKIP' first run; GET OLLAMA for offline use."
+    "Indian English voice model, plus Train my voice so ORION learns how you speak.",
+    "More tolerant 'Hey ORION' wake word, quick web facts, and a faster start.",
+    "Film-style chat, holographic hand, BRAIN tab, HIGH/MID/LOW graphics, 9 themes, any AI provider with your own key."
   ]
 }

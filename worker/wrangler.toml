@@ -9,7 +9,7 @@ ALLOWED_ORIGINS = "https://YOUR-PROJECT-ID.web.app,https://YOUR-PROJECT-ID.fireb
 DAILY_LIMIT = "20"
 MODEL = "llama-3.1-8b-instant"
 # The one installer file in your GitHub Release. /dl/<edition> serves it as ORION-Setup-<edition>.exe.
-RELEASE_ASSET_URL = "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe"
+RELEASE_ASSET_URL = "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.2/ORION-Setup.exe"
 
 # The Groq key is NOT here. Add it as a secret:  npx wrangler secret put GROQ_API_KEY
 

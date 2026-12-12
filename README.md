@@ -12,12 +12,12 @@ It asks before anything risky and can undo file changes.
 
 ## Download
 
-**[⬇ ORION 1.0.0-alpha.1 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.1)**
+**[⬇ ORION 1.0.0-alpha.2 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.2)**
 
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `7d554f95c44afea55c1bbf3329c49787d9500b6d8949c4dda4cf5b97e445d0a7` |
+| SHA-256 | `37123a073a70e4dd20d2397a87c02049c64a20e6fc04cbe47bfb694e3db19f1c` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -45,7 +45,10 @@ Click **More info**, then **Run anyway**.
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
 
-**New in this build:** film-style chat, a holographic hand that follows your gestures, the **BRAIN** tab (watch ORION think step by step),
+**New in 1.0.0-alpha.2:** an Indian English voice model, **Train my voice**, a more tolerant "Hey ORION" wake word,
+quick web facts and a faster start.
+
+**Also new:** film-style chat, a holographic hand that follows your gestures, the **BRAIN** tab (watch ORION think step by step),
 a HIGH / MID / LOW graphics picker, a hologram title bar, any AI provider with your own key (no Ollama needed then), 9 themes, direct panel drag,
 Windows gestures (Alt+Tab and more), a clear "No key needed, SKIP" first run, holo mode (a floating HUD), **EDIT LAYOUT** (drag, resize, lock and reset panels, saved per tab),
 slide-away panels, 14 mappable webcam gestures with pinch to grab and move, **TRAIN** for your own hand poses and

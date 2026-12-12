@@ -48,7 +48,7 @@ async function countToday(env, ip) {
 // Streams the ONE installer from the GitHub Release, but names the file ORION-Setup-<edition>.exe,
 // so setup preselects that edition. The owner uploads the installer only once.
 const EDITIONS = new Set(["general", "dev", "arts", "write", "office", "business", "edu", "analysis", "science"]);
-const DEFAULT_ASSET = "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe";
+const DEFAULT_ASSET = "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.2/ORION-Setup.exe";
 
 async function download(request, env, slug) {
   const name = slug === "" || slug === "core" ? "ORION-Setup.exe" : (EDITIONS.has(slug) ? `ORION-Setup-${slug}.exe` : null);
