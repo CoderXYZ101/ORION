@@ -1,56 +1,57 @@
-# Put the ORION website online (free)
+# Owner guide: run, deploy and finish the ORION website
 
-The site is plain HTML/CSS/JS. There is nothing to build. Upload the **contents** of this
-`orion_web` folder (index.html must be at the top level).
+This guide is for whoever runs the site. Visitors should read [README.md](README.md) instead.
 
-> **Want the live chat?** Use Firebase Hosting (Option D) or Netlify from GitHub (Option C). Drop and GitHub Pages only serve static
-> files, so the chat stays in demo mode there. Everything else works on all three.
+## Status
+| Done | Needs your accounts or content |
+|---|---|
+| All pages, HUD home with live device data, 10 real app screenshots | Payment links (Lemon Squeezy or Stripe) in `config.js` |
+| Download hub, bundle picker, waiting room, save-location step | Pro licence keys: Netlify + `ORION_SIGNING_KEY` secret (see below) |
+| Real test installer (GitHub Release `v1.0.0-alpha.1`) and `version.json` | Formspree ID for the contact and Personalize forms |
+| Claim your key page, 404 page, SEO tags, sitemap | A model key for the live web chat (Groq, Gemini or Ollama Cloud) |
+| Server templates for chat, forms and licence keys | Your domain (then run `tools/set-domain.mjs`) |
+| | The `[brackets]` in privacy, terms and refunds, checked by someone qualified |
 
-## Option A: Netlify Drop (fastest, 2 minutes)
-1. Go to https://app.netlify.com/drop and sign up (free).
-2. Drag the `orion_web` folder onto the page.
-3. You get a link like `https://something.netlify.app`. Under **Site configuration > Change site name** you can rename it.
-4. To update later: open the site in Netlify > **Deploys** > drag the folder again.
+## 1. Firebase Hosting (what this repo is set up for)
+Free plan, no card. Works as a static site: the chat gives demo replies, the forms use demo mode
+until you add a Formspree ID, and the Claim key page asks buyers to email their order number.
 
-## Option B: GitHub Pages
-1. Make a new **public** repository on GitHub, e.g. `orion-site`.
-2. **Add file > Upload files**, drag everything inside `orion_web`, then **Commit**.
-3. Repository **Settings > Pages**: Source = **Deploy from a branch**, Branch = `main`, folder `/ (root)`, **Save**.
-4. After a minute the site is at `https://YOUR-NAME.github.io/orion-site/`.
+1. Create a project at https://console.firebase.google.com (**Create a project**, Analytics off). Note the project ID.
+2. Get the Firebase tool. Either:
+   - download the **Windows standalone binary** from https://firebase.google.com/docs/cli
+     (no Node needed, and you can keep it on any drive), then double-click it, or
+   - if you have Node.js, run `npm i -g firebase-tools`.
+3. `firebase login` and allow access in the browser.
+4. `cd /d "G:\path\to\this\folder"` (the folder with `index.html` and `firebase.json`).
+5. `firebase use --add`, pick your project, and type the alias `default`.
+6. `firebase deploy --only hosting`. The **Hosting URL** it prints (`https://YOUR-ID.web.app`) is your live site.
+7. To update the site later, change the files and run step 6 again.
 
-## Option C: Netlify from GitHub (needed for the live chat)
-1. The site is already in the GitHub repository `CoderXYZ101/ORION`.
-2. Netlify > **Add new project > Import from Git** > pick the repo. Leave the base directory empty.
-   `netlify.toml` already tells Netlify the rest. Deploy.
-3. Set up the chat (5 minutes): see `server/README.md`.
+Don't put installers on Firebase Hosting. The free plan allows about 360 MB of downloads a day.
+Use GitHub Releases instead (see "Publish an app update").
 
-## Option D: Firebase Hosting (what the repo is set up for)
-1. `npm i -g firebase-tools`, `firebase login`, then in the repo folder `firebase use --add`.
-2. `firebase deploy --only hosting` puts the site online at `https://YOUR-PROJECT.web.app`.
-   Everything works as a static site: chat uses demo replies, forms use demo mode (or Formspree),
-   and the Claim key page asks buyers to email their order number until a key server exists.
-3. For the live chat and form inbox, follow the Firebase part of `server/README.md` and run `firebase deploy`.
+## 2. Netlify (needed for live chat and automatic licence keys)
+Netlify > **Add new project > Import from Git** > pick this repo, leave the base directory empty, then **Deploy**.
+`netlify.toml` does the rest. Chat setup: [server/README.md](server/README.md).
+For a quick static copy, drag the folder onto https://app.netlify.com/drop instead.
 
-## After you have the address (all options)
-Run once: `node tools/set-domain.mjs https://your-site.netlify.app`, then deploy again.
-It fills the `YOUR-DOMAIN` placeholders in the SEO tags, `sitemap.xml` and `robots.txt`.
-Then add the site in Google Search Console and submit `sitemap.xml`.
+## 3. GitHub Pages (static only)
+Repo **Settings > Pages**: Source **Deploy from a branch**, branch `main`, folder `/ (root)`, then **Save**.
 
-## Your own domain (optional)
-Buy a domain (Namecheap, Cloudflare, Porkbun…), then add it in Netlify (**Domain management**) or
-GitHub (**Settings > Pages > Custom domain**) and follow the DNS steps they show. HTTPS is free on both.
+## After the first deploy
+- Fill in your address: run `node tools/set-domain.mjs https://YOUR-ID.web.app`, or use find and replace
+  in an editor (`https://YOUR-DOMAIN` becomes your address). Then deploy again.
+- Add the site to Google Search Console and submit `sitemap.xml`.
+- Own domain (optional): buy one, then add it in Firebase (**Hosting > Add custom domain**) or Netlify, and follow the DNS steps they show.
 
-## Before you go live: edit `assets/config.js`
-- `checkout.links`: paste a payment link per product from Lemon Squeezy or Stripe, and set `checkout.provider`.
-- `release.baseUrl` + `release.sha256`: where the installers live, e.g. a GitHub Release
-  (`https://github.com/YOU/orion/releases/download/v1.0.0/`). Upload files named like `ORION-Dev-Setup-1.0.0.exe`.
-- `forms.formspreeId`: make a free form at https://formspree.io, copy the ID after `/f/`, paste it. Contact
-  and Personalize requests then arrive in your email (free plan: 50 a month). Or use the Firebase `form`
-  function URL in `orders.endpoint` / `contact.endpoint` (see `server/README.md`).
-- `contact.email`: your support email.
-- `chat.apiUrl` + `chat.mockMode: false`: after the chat server is set up (`server/README.md`).
-- `version.json`: the desktop app's update check (see "Publish an app update" below).
-- Fill in the `[brackets]` on privacy.html, terms.html and refunds.html, and have them checked.
+## Settings in `assets/config.js`
+- `release`: the installer link, size and SHA-256. These are already set for the test build.
+- `checkout.provider` + `checkout.links`: one payment link per product. If a link is empty, its Buy button says "coming soon".
+- `forms.formspreeId`: make a free form at https://formspree.io and paste the ID after `/f/`.
+  Contact and Personalize messages then reach your email.
+- `contact.email`: your support email, shown on the FAQ page.
+- `chat.apiUrl` + `chat.mockMode: false`: set these after the chat server is running.
+- `licence.claimUrl`: `/.netlify/functions/claim-licence` once the licence functions run on Netlify. Keep `licence.demo: false`.
 
 ## Payments: quick setup notes
 - **Lemon Squeezy** (handles worldwide tax for you): create a store, add one product per edition plus Core and
@@ -61,7 +62,7 @@ GitHub (**Settings > Pages > Custom domain**) and follow the DNS steps they show
 
 ## Licence keys for ORION Pro (Lemon Squeezy + Netlify)
 The key functions are already in `netlify/functions/` (`lemonsqueezy-webhook.mjs`, `claim-licence.mjs`,
-`lib/orion-licence.mjs`). They need the site on **Netlify** (Option C); Firebase Hosting can't run them.
+`lib/orion-licence.mjs`). They need the site on **Netlify** (option 2 below); Firebase Hosting can't run them.
 - Full setup, environment variables and Lemon Squeezy webhook steps: `orion_v1/server/README.md` in the app folder.
 - **The signing key goes ONLY into the secret Netlify setting `ORION_SIGNING_KEY`.** Never put the .pem file
   or its text in this repo, in `config.js`, or anywhere in the site. If it leaks, anyone can make Pro keys.
@@ -71,7 +72,7 @@ The key functions are already in `netlify/functions/` (`lemonsqueezy-webhook.mjs
   Keep `licence.demo: false` on the live site (true only shows a sample key for previews).
 
 ## Publish an app update
-The ORION app checks `https://YOUR-SITE/version.json`. The sample in this folder says 1.0.0, so nobody is offered an update yet.
+The ORION app checks `https://YOUR-SITE/version.json`. It currently describes the 1.0.0-alpha.1 test build, so nobody is offered an update yet.
 1. Build the new installer, e.g. `ORION-Setup.exe` for version 1.0.1.
 2. GitHub repo > **Releases > Draft a new release**, tag `v1.0.1`, attach the .exe, **Publish**.
    Right-click the attached file > copy link. That is `installer_url` (must start with https).

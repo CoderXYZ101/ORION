@@ -1,4 +1,4 @@
-# ORION Web chat and forms: server templates
+# ORION server templates: web chat, forms and licence keys
 
 The website never holds an AI key. The browser talks to a tiny server function, and only that
 function knows the key. It also counts messages per visitor per day, so nobody can use up your
@@ -11,7 +11,7 @@ Providers: `groq` (free tier, fast), `gemini` (free tier), `ollama` (Ollama Clou
 
 ## Netlify (free, no card needed)
 File: `netlify/functions/chat.mjs`. It runs at `/api/chat` and stores counts in Netlify Blobs.
-1. Deploy with **Option C** in `DEPLOY.md` (Netlify from GitHub).
+1. Deploy with **Netlify** (section 2 in `DEPLOY.md`).
 2. Netlify > **Site configuration > Environment variables**, add:
    - `PROVIDER` = `groq` (or `gemini` / `ollama`)
    - `API_KEY` = your key for that provider (mark it as a secret)
@@ -45,3 +45,8 @@ Functions need the **Blaze** plan (card on file; small sites usually stay inside
 ## Keeping costs safe
 - Keep `DAILY_LIMIT` low and set a spending cap or budget alert at your model provider.
 - Never paste a key into `config.js` or any file in the website.
+
+## Licence keys (Netlify)
+`netlify/functions/lemonsqueezy-webhook.mjs` and `claim-licence.mjs` make ORION Pro keys after a Lemon Squeezy order.
+Setup and the secret `ORION_SIGNING_KEY` are covered in [DEPLOY.md](../DEPLOY.md) under "Licence keys".
+
