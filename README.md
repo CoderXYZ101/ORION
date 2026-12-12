@@ -14,8 +14,8 @@ It asks before anything risky and can undo file changes.
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.5 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `3473750e9d86bf3745c408c748afa7440a43bd94753ef80c34bc3eb91ea65f25` |
-| Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free) |
+| SHA-256 | `cd33db6ede70a4906c67e6c6ade41648129f519dbc23324460f5e23fbc5d0519` |
+| Needs | Windows 10 or 11 (64-bit), 8 GB RAM, [Ollama](https://ollama.com/download/windows) (free; ORION can download it for you with **GET OLLAMA** in Settings › AI MODEL, about 1.9 GB, to a folder you pick) |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
 To check the file before you run it, open PowerShell in the download folder and run

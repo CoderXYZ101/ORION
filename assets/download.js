@@ -119,10 +119,11 @@
           <div class="save-step"><span class="n">2</span><div><b>Download</b>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
               ${live?`<button type="button" class="btn primary" id="dlGo">${icon('download')} Download installer</button>`:`<button class="btn primary" disabled>${icon('download')} Download installer</button>`}
-              <a class="btn ghost" href="https://ollama.com/download/windows" target="_blank" rel="noopener">Get Ollama (free)</a></div>
+              </div>
             <div class="progress" id="dlProg" hidden style="margin-top:8px"><i></i></div><div class="readout" id="dlInfo"></div></div></div>
         </div>
-        <ol><li>Install Ollama if you don't have it.</li><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes. If it asks where to install, you can pick another drive.</li>${edName?`<li>In setup, check that <b>Job edition</b> says <b>${edName}</b>${slug?' (it is picked for you)':''}.</li>`:'<li>Core is unlocked by your licence key, so any Job edition works in setup.</li>'}<li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li>
+        <ol><li>Run <b>${file}</b>. Windows may ask "Do you want to allow…": choose Yes. If it asks where to install, you can pick another drive.</li>${edName?`<li>In setup, check that <b>Job edition</b> says <b>${edName}</b>${slug?' (it is picked for you)':''}.</li>`:'<li>Core is unlocked by your licence key, so any Job edition works in setup.</li>'}<li>ORION opens in the tray. Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd>, then go to Settings to download the model pack.</li>
+          <li>No Ollama yet? In ORION, open <b>Settings › AI MODEL</b> and click <b>GET OLLAMA</b>. It downloads the official installer (about 1.9 GB), checks it, and saves it to the folder you choose. Or get it yourself from <a href="https://ollama.com/download/windows" target="_blank" rel="noopener">ollama.com</a>.</li>
           <li>Short on space on C:? AI models are stored by Ollama: open Ollama's settings and change the model location to a folder on another drive (or set the <code>OLLAMA_MODELS</code> environment variable).</li></ol>
         ${live?'':'<p class="readout" style="margin:8px 0 0">The download button turns on once the owner adds the file link in config.js.</p>'}`;
       ready.hidden=false;

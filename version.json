@@ -2,10 +2,10 @@
   "version": "1.0.0-alpha.1",
   "date": "2026-12-12",
   "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe",
-  "sha256": "3473750e9d86bf3745c408c748afa7440a43bd94753ef80c34bc3eb91ea65f25",
-  "size": 141024115,
+  "sha256": "cd33db6ede70a4906c67e6c6ade41648129f519dbc23324460f5e23fbc5d0519",
+  "size": 141025489,
   "notes": [
-    "One installer for every edition: pick your Job edition in setup. Accepts Core licence keys.",
+    "One installer for every edition (pick your Job edition in setup). New GET OLLAMA button in Settings > AI MODEL.",
     "Holo mode floating HUD, EDIT LAYOUT (drag, resize, lock, reset; saved per tab), slide-away panels.",
     "14 mappable gestures with pinch to move, TRAIN your own poses and voice commands, and an opt-in Safety Alert."
   ]
