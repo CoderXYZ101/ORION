@@ -1,0 +1,19 @@
+# ORION Web chat Worker. Deploy from this folder:  npx wrangler deploy
+name = "orion-chat"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Your live site address(es), comma-separated, no trailing slash. Only these sites may use the chat.
+ALLOWED_ORIGINS = "https://YOUR-PROJECT-ID.web.app,https://YOUR-PROJECT-ID.firebaseapp.com"
+DAILY_LIMIT = "20"
+MODEL = "llama-3.1-8b-instant"
+
+# The Groq key is NOT here. Add it as a secret:  npx wrangler secret put GROQ_API_KEY
+
+# Optional but recommended: a real daily limit that survives restarts.
+# 1) npx wrangler kv namespace create LIMITS
+# 2) paste the id it prints below and remove the # from the 3 lines
+# [[kv_namespaces]]
+# binding = "LIMITS"
+# id = "PASTE_ID_HERE"
