@@ -605,3 +605,12 @@ header.top{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,trans
 .save-step{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;font-size:.9rem}
 .save-step .n{width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--accent);color:var(--accent);font-family:var(--mono);font-size:.75rem}
 .save-step .muted{font-size:.82rem;margin-top:2px}
+
+/* bring-your-own-key panel (chat) */
+.byok-panel{width:min(520px,100%)}
+.byok-panel select,.byok-panel input[type=text],.byok-panel input[type=password]{width:100%;font:inherit;padding:10px 12px;background:var(--card);color:var(--text);border:1px solid var(--card-b);border-radius:2px}
+.byok-l{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+.byok-chk{display:flex;gap:8px;align-items:flex-start;margin-top:14px;font-size:.88rem}
+.byok-msg{margin-top:12px;font-size:.9rem;min-height:1.2em}
+.byok-msg.ok{color:#3ddc97}.byok-msg.bad{color:#ff6b6b}
+#keyBtn.on{border-color:var(--accent);color:var(--accent)}
