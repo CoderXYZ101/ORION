@@ -124,7 +124,7 @@
 
   // ---- resources: real values the browser can give (no fake numbers) ----
   const NA='N/A', nav=navigator;
-  const G=[['FPS','fps'],['HEAP %','heap'],['BATT %','bat']];
+  const G=[['FPS','fps'],['TAB MEM %','heap'],['BATT %','bat']];
   const garc=(r,a1,a2)=>{ const p=a=>[50+Math.cos((a-90)*Math.PI/180)*r,50+Math.sin((a-90)*Math.PI/180)*r]; const [x1,y1]=p(a1),[x2,y2]=p(a2); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A${r} ${r} 0 ${a2-a1>180?1:0} 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
   $('#gauges').innerHTML=G.map(([l,id])=>{ let t=''; for(let i=0;i<=20;i++){ const a=-135+i*13.5, r1=i%5?44:41, q=x=>(x-90)*Math.PI/180;
       t+=`<line x1="${(50+Math.cos(q(a))*r1).toFixed(1)}" y1="${(50+Math.sin(q(a))*r1).toFixed(1)}" x2="${(50+Math.cos(q(a))*47).toFixed(1)}" y2="${(50+Math.sin(q(a))*47).toFixed(1)}" style="stroke:var(--accent)" stroke-opacity="${i%5?.3:.7}" stroke-width=".8"/>`; }
@@ -158,11 +158,11 @@
     else gauge('bat',null);
     // cores and memory: what the browser reports (memory is rounded and capped at 8 GB by browsers)
     $('#vC').textContent=dev.cores? dev.cores+' THREADS' : NA; bar('sbC', dev.cores? dev.cores/16*100 : null);
-    $('#vM').textContent=dev.mem? (dev.mem>=8?'8+ GB':dev.mem+' GB') : NA; bar('sbM', dev.mem? dev.mem/8*100 : null);
+    $('#vM').textContent=dev.mem? (dev.mem>=8?'~8+ GB':'~'+dev.mem+' GB') : NA; bar('sbM', dev.mem? dev.mem/8*100 : null);
     const c=conn(); if(!nav.onLine){ $('#vN').textContent='OFFLINE'; bar('sbN',0); }
-    else if(c&&c.downlink!=null){ $('#vN').textContent=(c.effectiveType||'').toUpperCase()+' · '+(c.downlink>=10?Math.round(c.downlink):c.downlink)+' MB/S'; bar('sbN', Math.min(100,c.downlink/10*100)); }
+    else if(c&&c.downlink!=null){ $('#vN').textContent=(c.effectiveType||'').toUpperCase()+' · '+(c.downlink>=10?Math.round(c.downlink):c.downlink)+' MBPS'; bar('sbN', Math.min(100,c.downlink/10*100)); }
     else { $('#vN').textContent='ONLINE'; bar('sbN',null); }
-    $('#vN').title='Speed is the browser\'s own estimate in megabits per second';
+    $('#vN').title='The browser\'s own rough estimate, in megabits per second (browsers cap it at 10)';
     // frame-time sparkline (real milliseconds per frame)
     const pts=ftimes.slice(-24);
     if(!low()&&pts.length>2){ const mx=Math.max(34,...pts); $('#spark polyline').setAttribute('points',pts.map((v,i)=>`${(i/(pts.length-1)*100).toFixed(1)},${(19-Math.min(v,mx)/mx*18).toFixed(1)}`).join(' '));
@@ -183,11 +183,11 @@
     ['screen','Screen', async()=>{ const w=screen.width, h=screen.height, r=window.devicePixelRatio||1; return {ok:!!w, v:w? `${w}×${h} @${+r.toFixed(2)}x`:NA}; }],
     ['sys','Browser and OS', async()=>{ const v=sysInfo(); return {ok:v!==NA, v}; }],
     ['cores','CPU threads', async()=>({ok:!!dev.cores, v:dev.cores? dev.cores+' threads':NA})],
-    ['mem','Device memory', async()=>({ok:!!dev.mem, v:dev.mem? (dev.mem>=8?'8 GB or more':dev.mem+' GB'):NA, warn:dev.mem&&dev.mem<8})],
+    ['mem','Device memory', async()=>({ok:!!dev.mem, v:dev.mem? (dev.mem>=8?'~8 GB or more (estimate)':'~'+dev.mem+' GB (estimate)'):NA, warn:dev.mem&&dev.mem<8})],
     ['gpu','Graphics', async()=>{ try{ const g=document.createElement('canvas').getContext('webgl'); if(!g) return {ok:false,v:NA}; const x=g.getExtension('WEBGL_debug_renderer_info');
         let v=x? g.getParameter(x.UNMASKED_RENDERER_WEBGL) : 'WebGL ready'; v=String(v).replace(/^ANGLE \(|\)$/g,'').split(',').slice(0,2).join(',').replace(/Direct3D.*|vs_.*|\(0x[0-9A-F]+\)/gi,'').trim(); return {ok:true, v:v||'WebGL ready'}; }catch(e){ return {ok:false,v:NA}; } }],
     ['cam','Camera and mic', async()=>{ const c=await perm('camera'), m=await perm('microphone'); if(!c&&!m) return {ok:false,v:NA};
-        const used=[c,m].includes('granted'); return {ok:true, v:used?'ALLOWED':'NOT IN USE', warn:used}; }],
+        const used=[c,m].includes('granted'); return {ok:true, v:used?'SITE HAS ACCESS':'NO ACCESS', warn:used}; }],
     ['bat','Battery', async()=>{ if(!dev.bat) return {ok:false,v:NA}; const l=Math.round(dev.bat.level*100); return {ok:true, v:l+'%'+(dev.bat.charging?' · charging':''), warn:l<20&&!dev.bat.charging}; }],
     ['store','Local storage', async()=>{ let ok=false; try{ const k='orion:t'; localStorage.setItem(k,'1'); localStorage.removeItem(k); ok=true; }catch(e){} return {ok:true, v:ok?'AVAILABLE':'BLOCKED (fine)', warn:!ok}; }]
   ];
