@@ -36,7 +36,7 @@ window.ORION_CONFIG = {
     baseUrl: "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/",
     fileName: id => "ORION-Setup.exe",   // one installer for every edition; the licence key unlocks Pro
     sizeMB: 134.4,                        // real installer size (overrides the per-edition estimate)
-    sha256: "351059819073c1571f70536b01e1a0cc6c85f06ab6cd373177d015a0fb1b84c1",  // one hash, or { free: "...", dev: "..." }
+    sha256: "17c9c17b3f4b899572a2efac77804d2987ff4d1ae43206e76cfdc35de5ec8f92",  // one hash, or { free: "...", dev: "..." }
     testBuild: true                       // shows a "test build" note in the download window
   },
 

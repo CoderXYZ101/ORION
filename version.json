@@ -2,7 +2,7 @@
   "version": "1.0.0-alpha.1",
   "date": "2026-12-12",
   "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.1/ORION-Setup.exe",
-  "sha256": "351059819073c1571f70536b01e1a0cc6c85f06ab6cd373177d015a0fb1b84c1",
-  "size": 140915164,
-  "notes": ["First test build of ORION for Windows."]
+  "sha256": "17c9c17b3f4b899572a2efac77804d2987ff4d1ae43206e76cfdc35de5ec8f92",
+  "size": 140931714,
+  "notes": ["First test build of ORION for Windows.", "Voice: pick a voice, speed and test; read-aloud and copy buttons.", "Optional Wikipedia lookup; startup-app toggles in PC Care; open everyday apps by name."]
 }
