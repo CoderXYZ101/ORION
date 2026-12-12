@@ -13,7 +13,8 @@
       "netlify/**",
       "netlify.toml",
       "package.json",
-      "tools/**"
+      "tools/**",
+      "worker/**"
     ],
     "headers": [
       {

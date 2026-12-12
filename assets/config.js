@@ -73,9 +73,9 @@ window.ORION_CONFIG = {
 
   // ORION Web chat
   chat: {
-    apiUrl: "",          // Netlify template: "/api/chat"  ·  Firebase: your function URL  (empty = mock replies)
-    mockMode: true,      // true = canned replies. Set false once apiUrl works. See server/README.md
+    apiUrl: "",          // paste your Cloudflare Worker URL here, e.g. "https://orion-chat.YOUR-NAME.workers.dev" (empty = demo replies)
+    mockMode: false,     // true forces demo replies even when apiUrl is set
     freeDailyLimit: 20,  // shown on the page. The server template enforces its own DAILY_LIMIT too
-    modelLabel: "Hosted model: to be decided"
+    modelLabel: "Llama 3.1 8B via Groq (web preview)"
   }
 };
