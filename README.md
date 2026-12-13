@@ -17,7 +17,7 @@ It asks before anything risky and can undo file changes.
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `263019831bd0c0c4fc8cad89fbfec287417b067e5086c683c01d5883d5cee21c` |
+| SHA-256 | `7b6dfef3afa5bcf7eb7023541cdbdb1fb3d8ca0e8bcd2f55025ffb245ed91f5c` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -47,7 +47,8 @@ They show sample content, not real user data.
 
 **New in 1.0.0-alpha.3:** correct current facts read straight from Wikipedia, exact maths, multiple chats,
 LOCAL / WEB tags on answers, replies in 10 Indian languages, Voice ID, opt-in control of other apps by voice and
-gestures, and your own show/hide key.
+gestures, your own show/hide key, and a banner when a newer
+version is available (with an off switch in Settings).
 
 **In 1.0.0-alpha.2:** an Indian English voice model, **Train my voice**, a more tolerant "Hey ORION" wake word,
 quick web facts and a faster start.

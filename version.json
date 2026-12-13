@@ -2,11 +2,12 @@
   "version": "1.0.0-alpha.3",
   "date": "2026-12-13",
   "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.3/ORION-Setup.exe",
-  "sha256": "263019831bd0c0c4fc8cad89fbfec287417b067e5086c683c01d5883d5cee21c",
-  "size": 141143927,
+  "sha256": "7b6dfef3afa5bcf7eb7023541cdbdb1fb3d8ca0e8bcd2f55025ffb245ed91f5c",
+  "size": 141147018,
   "notes": [
     "Correct current facts (President, PM, RBI head and more), read straight from Wikipedia; plain maths worked out exactly.",
     "Multiple chats, LOCAL / WEB tags on answers, replies in 10 Indian languages (Hindi, Telugu, Tamil and more).",
-    "Voice ID, control other apps by voice and gestures (opt-in), and your own show/hide key."
+    "Voice ID, control other apps by voice and gestures (opt-in), and your own show/hide key.",
+    "Banner when a newer version is available, with an off switch in Settings."
   ]
 }
