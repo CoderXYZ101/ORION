@@ -12,12 +12,12 @@ It asks before anything risky and can undo file changes.
 
 ## Download
 
-**[⬇ ORION 1.0.0-alpha.3 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.3)**
+**[⬇ ORION 1.0.0-alpha.4 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.4)**
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `7b6dfef3afa5bcf7eb7023541cdbdb1fb3d8ca0e8bcd2f55025ffb245ed91f5c` |
+| File | `ORION-Setup.exe`, 134.7 MB (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `1e2874a9d6f6b9faf5a7d78fd452f0a8b38eacb5a1dde9c485c420e75fab8337` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -45,7 +45,11 @@ Click **More info**, then **Run anyway**.
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
 
-**New in 1.0.0-alpha.3:** correct current facts read straight from Wikipedia, exact maths, multiple chats,
+**New in 1.0.0-alpha.4:** every question in one message answered in order, a FAST / SMART model switch, automatic
+memory you can view, edit and delete, Tidy Downloads (with undo), duplicate finder, free-up-space, game mode, a PC
+health report, weekly cleanup, the MAX look, and fixes for updates, graphics-chip crashes, websites and Chrome.
+
+**In 1.0.0-alpha.3:** correct current facts read straight from Wikipedia, exact maths, multiple chats,
 LOCAL / WEB tags on answers, replies in 10 Indian languages, Voice ID, opt-in control of other apps by voice and
 gestures, your own show/hide key, and a banner when a newer
 version is available (with an off switch in Settings).
