@@ -1,15 +1,16 @@
 {
-  "version": "1.0.0-alpha.4",
+  "version": "1.0.0-alpha.5",
   "date": "2026-12-13",
-  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.4/ORION-Setup.exe",
-  "sha256": "1e2874a9d6f6b9faf5a7d78fd452f0a8b38eacb5a1dde9c485c420e75fab8337",
-  "size": 141216670,
+  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.5/ORION-Setup.exe",
+  "sha256": "6831bf81b728973080f4ace81b9a16cf657834ab36e41f390e05f0097d5e7b51",
+  "size": 141266144,
   "notes": [
-    "Several questions in one message are all answered, in order.",
-    "FAST and SMART model switch.",
-    "Automatic memory with a list to view, edit and delete.",
-    "Tidy Downloads (with undo), find duplicates, free up space, game mode, PC health report, weekly cleanup.",
-    "MAX look: the Arc Reactor showpiece.",
-    "Fixes: update address, graphics-chip crash retry, opening websites and Chrome."
+    "Gestures now work outside ORION: swipes, scroll and an air pointer that follows your index finger, with pinch to click.",
+    "Better Rock sign vs Fist reading.",
+    "Train my hand with a live camera view, a gesture strip, and a live voice readout.",
+    "First-start guided training (can be skipped).",
+    "Open any installed app by name.",
+    "Exact volume (volume 40) and a pinch-slide volume gesture.",
+    "Fix for the download certificate error, plus a DOWNLOAD IN BROWSER button."
   ]
 }
