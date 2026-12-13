@@ -12,12 +12,12 @@ It asks before anything risky and can undo file changes.
 
 ## Download
 
-**[⬇ ORION 1.0.0-alpha.2 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.2)**
+**[⬇ ORION 1.0.0-alpha.3 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.3)**
 
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 134.6 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `65cf02fca9f5443f29a52c9172df7f3cc632f4e04fc85e0d2bf183a7b1fa8094` |
+| SHA-256 | `263019831bd0c0c4fc8cad89fbfec287417b067e5086c683c01d5883d5cee21c` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -45,7 +45,11 @@ Click **More info**, then **Run anyway**.
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
 
-**New in 1.0.0-alpha.2:** an Indian English voice model, **Train my voice**, a more tolerant "Hey ORION" wake word,
+**New in 1.0.0-alpha.3:** correct current facts read straight from Wikipedia, exact maths, multiple chats,
+LOCAL / WEB tags on answers, replies in 10 Indian languages, Voice ID, opt-in control of other apps by voice and
+gestures, and your own show/hide key.
+
+**In 1.0.0-alpha.2:** an Indian English voice model, **Train my voice**, a more tolerant "Hey ORION" wake word,
 quick web facts and a faster start.
 
 **Also new:** film-style chat, a holographic hand that follows your gestures, the **BRAIN** tab (watch ORION think step by step),

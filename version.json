@@ -1,12 +1,12 @@
 {
-  "version": "1.0.0-alpha.2",
-  "date": "2026-12-12",
-  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.2/ORION-Setup.exe",
-  "sha256": "65cf02fca9f5443f29a52c9172df7f3cc632f4e04fc85e0d2bf183a7b1fa8094",
-  "size": 141113954,
+  "version": "1.0.0-alpha.3",
+  "date": "2026-12-13",
+  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.3/ORION-Setup.exe",
+  "sha256": "263019831bd0c0c4fc8cad89fbfec287417b067e5086c683c01d5883d5cee21c",
+  "size": 141143927,
   "notes": [
-    "Indian English voice model, plus Train my voice so ORION learns how you speak.",
-    "More tolerant 'Hey ORION' wake word, quick web facts, and a faster start.",
-    "Film-style chat, holographic hand, BRAIN tab, HIGH/MID/LOW graphics, 9 themes, any AI provider with your own key."
+    "Correct current facts (President, PM, RBI head and more), read straight from Wikipedia; plain maths worked out exactly.",
+    "Multiple chats, LOCAL / WEB tags on answers, replies in 10 Indian languages (Hindi, Telugu, Tamil and more).",
+    "Voice ID, control other apps by voice and gestures (opt-in), and your own show/hide key."
   ]
 }
