@@ -12,12 +12,12 @@ It asks before anything risky and can undo file changes.
 
 ## Download
 
-**[⬇ ORION 1.0.0-alpha.5 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.5)**
+**[⬇ ORION 1.0.0-alpha.6 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.6)**
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 134.7 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `6831bf81b728973080f4ace81b9a16cf657834ab36e41f390e05f0097d5e7b51` |
+| File | `ORION-Setup.exe`, 168 MB (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `dc8694d744e5a9f21a11cb7cd4b8ba7e86c9a79b0328c62aeaafc10d82b4493f` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -45,7 +45,7 @@ Click **More info**, then **Run anyway**.
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
 
-**New in 1.0.0-alpha.5:** gestures that work outside ORION (swipes, scroll, an air pointer with pinch to click),
+**In 1.0.0-alpha.5:** gestures that work outside ORION (swipes, scroll, an air pointer with pinch to click),
 better Rock-sign reading, Train my hand with a live camera view, guided first-start training (skippable), open any
 installed app by name, exact volume and a pinch-slide volume gesture, and a fix for the download certificate error
 with a DOWNLOAD IN BROWSER button.

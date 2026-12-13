@@ -9,7 +9,7 @@ This guide is for whoever runs the site. Visitors should read [README.md](README
 |---|---|
 | All pages, HUD home with live device data, 10 real app screenshots | Payment links (Lemon Squeezy or Stripe) in `config.js` |
 | Download hub, bundle picker, waiting room, save-location step | Pro licence keys: Netlify + `ORION_SIGNING_KEY` secret (see below) |
-| Real test installer (GitHub Release `v1.0.0-alpha.5`) and `version.json` | Formspree ID for the contact and Personalize forms |
+| Real test installer (GitHub Release `v1.0.0-alpha.6`) and `version.json` | Formspree ID for the contact and Personalize forms |
 | Claim your key page, 404 page, SEO tags, sitemap | A model key for the live web chat (Groq, Gemini or Ollama Cloud) |
 | Server templates for chat, forms and licence keys | Your domain (then run `tools/set-domain.mjs`) |
 | | The `[brackets]` in privacy, terms and refunds, checked by someone qualified |
@@ -47,7 +47,7 @@ Repo **Settings > Pages**: Source **Deploy from a branch**, branch `main`, folde
 - Own domain (optional): buy one, then add it in Firebase (**Hosting > Add custom domain**) or Netlify, and follow the DNS steps they show.
 
 ## Settings in `assets/config.js`
-- `release`: the installer link, size and SHA-256. These are already set for the current test build (`ORION-Setup.exe`, 141,266,144 bytes, SHA-256 `6831bf81…7b51`). One file (`ORION-Setup.exe`) covers every edition. Set `release.editionUrl` to your Worker's `/dl/` address to give each edition its own file name, which preselects it in setup (see `worker/README.md`).
+- `release`: the installer link, size and SHA-256. These are already set for the current test build (`ORION-Setup.exe`, 176,189,381 bytes, SHA-256 `dc8694d7…493f`). One file (`ORION-Setup.exe`) covers every edition. Set `release.editionUrl` to your Worker's `/dl/` address to give each edition its own file name, which preselects it in setup (see `worker/README.md`).
 - `checkout.provider` + `checkout.links`: one payment link per product. If a link is empty, its Buy button says "coming soon".
 - `forms.formspreeId`: make a free form at https://formspree.io and paste the ID after `/f/`.
   Contact and Personalize messages then reach your email.
@@ -76,7 +76,7 @@ The key functions are already in `netlify/functions/` (`lemonsqueezy-webhook.mjs
   Keep `licence.demo: false` on the live site (true only shows a sample key for previews).
 
 ## Publish an app update
-The ORION app checks `https://raw.githubusercontent.com/CoderXYZ101/ORION/main/version.json`, so a change goes live as soon as it is merged into main: **publish the GitHub Release first, then merge**. It currently describes the 1.0.0-alpha.5 test build, so apps on older versions are offered the update.
+The ORION app checks `https://raw.githubusercontent.com/CoderXYZ101/ORION/main/version.json`, so a change goes live as soon as it is merged into main: **publish the GitHub Release first, then merge**. It currently describes the 1.0.0-alpha.6 test build, so apps on older versions are offered the update.
 1. Build the new installer, e.g. `ORION-Setup.exe` for version 1.0.1.
 2. GitHub repo > **Releases > Draft a new release**, tag `v1.0.1`, attach the .exe, **Publish**.
    Right-click the attached file > copy link. That is `installer_url` (must start with https).
