@@ -56,7 +56,7 @@ window.ORION_CONFIG = {
   preparingSeconds: 25,
 
   // Website address once it is live (used for share links). Example: "https://orion-ai.netlify.app"
-  siteUrl: "",
+  siteUrl: "https://orion-ai-bot.web.app",
 
   // FORMS (contact + Personalize). Easiest: make a free form at formspree.io and paste its ID
   // (the part after /f/ in https://formspree.io/f/abcdwxyz). Both forms then email you.

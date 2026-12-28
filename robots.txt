@@ -4,4 +4,4 @@ Disallow: /netlify/
 Disallow: /server/
 Disallow: /admin.html
 
-Sitemap: https://YOUR-DOMAIN/sitemap.xml
+Sitemap: https://orion-ai-bot.web.app/sitemap.xml
