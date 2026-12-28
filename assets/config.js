@@ -30,19 +30,19 @@ window.ORION_CONFIG = {
   // Release info for the download buttons. Put the real file host in baseUrl when installers exist
   // (e.g. a GitHub Release: "https://github.com/YOU/orion/releases/download/v1.0.0/").
   release: {
-    version: "1.0.0-alpha.6",
-    date: "2026-12-13",
+    version: "1.0.0",
+    date: "2026-12-28",
     // Installer hosted as a GitHub Release asset (free, no bandwidth limit, too big for git and Firebase's free daily quota).
-    baseUrl: "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.6/",
+    baseUrl: "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0/",
     asset: "ORION-Setup.exe",             // the ONE file in the GitHub Release. Its setup has a "Job edition" picker.
     // Optional: your Cloudflare Worker address + /dl/ (e.g. "https://orion-chat.YOUR-NAME.workers.dev/dl/").
     // Then each edition downloads as ORION-Setup-<edition>.exe, which preselects that edition in setup.
     // Empty = everyone gets ORION-Setup.exe and picks the edition in setup.
     editionUrl: "",
     editionSlug: { free: "general", dev: "dev", arts: "arts", write: "write", office: "office", business: "business", edu: "edu", analysis: "analysis", science: "science", core: "" },
-    sizeMB: 168.0,                        // real installer size (overrides the per-edition estimate)
-    sha256: "dc8694d744e5a9f21a11cb7cd4b8ba7e86c9a79b0328c62aeaafc10d82b4493f",  // one hash, or { free: "...", dev: "..." }
-    testBuild: true                       // shows a "test build" note in the download window
+    sizeMB: 168.5,                        // real installer size (overrides the per-edition estimate)
+    sha256: "bf4adafde1b9b3b70b8379a4ecab4bf4272c38d47c874b4548dfda37327e10bb",  // one hash, or { free: "...", dev: "..." }
+    testBuild: false                      // shows a "test build" note in the download window
   },
 
   // Checkout. Paste a payment link per product when your store is ready. Empty = "coming soon".

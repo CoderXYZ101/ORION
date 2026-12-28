@@ -16,7 +16,8 @@
       "tools/**",
       "worker/**",
       "firestore.rules",
-      "SALES.md"
+      "SALES.md",
+      "*.bat"
     ],
     "headers": [
       {
