@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ORION · My order</title>
+<meta name="description" content="Your private ORION order page: replies, how to pay, and your licence key.">
+<meta name="theme-color" content="#05080f">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="assets/favicon.svg">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/prefs.js"></script>
+</head>
+<body data-page="order">
+<main class="wrap" style="max-width:820px">
+  <header class="page-head">
+    <div class="tag" id="oTag">// Private page</div>
+    <h1 id="oTitle">My orders</h1>
+    <p id="oSub" class="muted">Orders, custom requests and messages you sent from this browser.</p>
+  </header>
+
+  <!-- No link: list of orders saved in this browser -->
+  <section id="mine" hidden style="padding-top:0">
+    <div class="card" id="mineList"></div>
+    <form class="card form-grid" id="pasteForm" style="margin-top:14px">
+      <label class="full">Have your private link? Paste it here<input name="link" required placeholder="https://…/order.html#…" autocomplete="off" spellcheck="false"></label>
+      <div class="full"><button class="btn primary" type="submit">Open</button> <span class="muted" id="pasteMsg"></span></div>
+    </form>
+  </section>
+
+  <!-- One conversation -->
+  <section id="one" hidden style="padding-top:0">
+    <div class="card o-head">
+      <div class="o-top"><b id="oNo"></b><span class="pill" id="oStatus"></span><span class="muted" id="oWhen"></span></div>
+      <div id="oWhat"></div>
+      <ol class="o-steps" id="oSteps" hidden></ol>
+    </div>
+
+    <div class="card o-pay" id="oPay" hidden>
+      <div class="tag">// How to pay</div>
+      <div class="price" id="oAmount"></div>
+      <p id="oSeller" hidden style="margin:4px 0">You are paying: <b id="oSellerName"></b></p>
+      <p id="oPayNote" class="o-text"></p>
+      <a class="btn primary" id="oPayLink" target="_blank" rel="noopener noreferrer" hidden>Pay now</a>
+      <p class="muted" style="font-size:.85rem;margin:10px 0 0">After you pay, send a message below so I can check it. Your key appears on this page.</p>
+    </div>
+
+    <div class="card o-key" id="oKey" hidden>
+      <div class="tag">// Your licence key</div>
+      <div class="link-row"><input id="oKeyText" readonly aria-label="Licence key" spellcheck="false"><button class="btn ghost" type="button" id="oKeyCopy">Copy key</button></div>
+      <p class="muted" style="font-size:.9rem">Open ORION and paste it where it asks for your licence key. <b>Windows only.</b></p>
+      <a class="btn primary" id="oDl" target="_blank" rel="noopener noreferrer" hidden>Download ORION</a>
+    </div>
+
+    <div class="card">
+      <div class="tag">// Messages</div>
+      <div class="o-msgs" id="oMsgs" aria-live="polite"></div>
+      <form id="oReply" class="o-reply">
+        <label class="sr-only" for="oText">Your message</label>
+        <textarea id="oText" maxlength="3000" required placeholder="Write a message…"></textarea>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit" id="oSend">Send</button><span class="muted" id="oMsg" style="font-size:.9rem"></span></div>
+      </form>
+      <p class="muted" id="oClosed" hidden>This conversation is closed. Need more help? Use the <a href="faq.html#contact">contact form</a>.</p>
+    </div>
+
+    <div class="link-box" style="margin-top:14px">
+      <b>Keep this page's link</b>
+      <p class="warn-t"><b>This link is the only way back in.</b> If you lose it, you lose access to this page. Anyone who has it can see this page and your key, so keep it private.</p>
+      <div class="link-row"><input id="oLink" readonly aria-label="Private link"><button class="btn ghost" type="button" id="oLinkCopy">Copy link</button></div>
+      <p class="muted" style="font-size:.85rem;margin:0">Saved in this browser too. <button type="button" class="linkish" id="oForget">Remove from this browser</button></p>
+    </div>
+  </section>
+
+  <div class="card" id="oSetup" hidden><h3>Orders aren't open yet</h3><p>This page will show your order once ordering opens. You can <a href="download.html">download ORION Free</a> now.</p></div>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/icons.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/fire.js"></script>
+<script src="assets/order.js"></script>
+</body>
+</html>

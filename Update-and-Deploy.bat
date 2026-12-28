@@ -16,11 +16,11 @@ echo.
 echo [2/2] Putting the website live on Firebase...
 where firebase >nul 2>nul
 if not errorlevel 1 (
-  call firebase deploy --only hosting
+  call firebase deploy --only hosting,firestore:rules
 ) else if exist "%~dp0firebase-tools-win.exe" (
-  "%~dp0firebase-tools-win.exe" deploy --only hosting
+  "%~dp0firebase-tools-win.exe" deploy --only hosting,firestore:rules
 ) else if exist "%USERPROFILE%\Downloads\firebase-tools-win.exe" (
-  "%USERPROFILE%\Downloads\firebase-tools-win.exe" deploy --only hosting
+  "%USERPROFILE%\Downloads\firebase-tools-win.exe" deploy --only hosting,firestore:rules
 ) else (
   echo Firebase tools not found. Put firebase-tools-win.exe in this folder and try again.
 )
