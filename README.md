@@ -12,12 +12,12 @@ It asks before anything risky and can undo file changes.
 
 ## Download
 
-**[⬇ ORION 1.0.0-alpha.6 for Windows (test build)](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0-alpha.6)**
+**[⬇ ORION 1.0.0 for Windows](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0)**
 
 | | |
 |---|---|
-| File | `ORION-Setup.exe`, 168 MB (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `dc8694d744e5a9f21a11cb7cd4b8ba7e86c9a79b0328c62aeaafc10d82b4493f` |
+| File | `ORION-Setup.exe`, 168 MB, **Windows only** (one installer for every edition: choose your **Job edition** in setup) |
+| SHA-256 | `bf4adafde1b9b3b70b8379a4ecab4bf4272c38d47c874b4548dfda37327e10bb` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -29,7 +29,7 @@ To check the file before you run it, open PowerShell in the download folder and 
 The installer isn't code-signed yet, so Windows may show "Windows protected your PC".
 Click **More info**, then **Run anyway**.
 
-> **Status: test build.** Expect rough edges. Orders are handled by hand for now (see the Download page).
+> **Windows only.** ORION does not run on macOS or Linux. Orders are handled by hand for now (see the Download page).
 
 ## What it can do
 
@@ -44,6 +44,14 @@ Click **More info**, then **Run anyway**.
 
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
+
+**New in 1.0.0:** a 3D look, Theme Maker for your own themes, ORION lock (a password lock with a one-time
+recovery code), more hand gestures including hero-style poses, a Gesture Lab to try and tune gestures, opt-in face
+gestures, and Video Studio for planning, trimming and joining your own clips on your PC. Camera and gesture features
+have passed automated tests; tell us how they work with your webcam and lighting.
+
+**In 1.0.0-alpha.6:** fixes for the camera and microphone, optional high-quality listening, a file finder, download
+watcher, command translator, setups, clipboard tools and a macro recorder.
 
 **In 1.0.0-alpha.5:** gestures that work outside ORION (swipes, scroll, an air pointer with pinch to click),
 better Rock-sign reading, Train my hand with a live camera view, guided first-start training (skippable), open any

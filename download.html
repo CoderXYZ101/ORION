@@ -24,8 +24,8 @@
     <div class="tag">// Download hub</div>
     <h1>Choose your ORION</h1>
     <p>Every edition is a Windows app that runs offline. Each card shows the download size, the PC it needs, and the model pack that fits it.</p>
-    <div class="strip"><span>EDITIONS <b>10</b></span><span>PLATFORM <b>WINDOWS 10/11</b></span><span>MIN RAM <b>8 GB</b></span><span>PAYMENT <b>ONE-TIME</b></span></div>
-    <div class="placeholder-note" style="margin-top:18px">TEST BUILD · the installer is ORION 1.0.0-alpha.6 for testing. Checkout is not live yet, so Buy buttons are placeholders.</div>
+    <div class="strip"><span>EDITIONS <b>10</b></span><span>PLATFORM <b>WINDOWS ONLY · 10/11</b></span><span>MIN RAM <b>8 GB</b></span><span>PAYMENT <b>ONE-TIME</b></span></div>
+    <div class="win-note" style="margin-top:18px"><svg class="i"><use href="#i-monitor"/></svg><span><b>Windows only.</b> ORION 1.0.0 runs on Windows 10 and 11 (64-bit). It does not run on Mac, Linux, phones or tablets.</span></div>
   </header>
 
   <section class="grid g3" id="plans" style="padding-top:10px"></section>
@@ -42,6 +42,12 @@
       <div class="panel-hud"><h3><svg class="i"><use href="#i-shield"/></svg>Safety layer</h3><p>An Allow prompt for every command and delete, a quarantine you can undo, and a full activity log.</p></div>
       <div class="panel-hud"><h3><svg class="i"><use href="#i-monitor"/></svg>Holo mode + your layout</h3><p>A floating, see-through HUD. <b>EDIT LAYOUT</b> lets you drag, resize, lock and reset panels, saved per tab, and panels slide away when you don't need them.</p></div>
       <div class="panel-hud"><h3><svg class="i"><use href="#i-hand"/></svg>Gestures + TRAIN</h3><p>14 webcam gestures you can map to actions, and pinch to grab and move panels. TRAIN teaches ORION your own hand poses and voice commands. Everything stays on your PC, and the camera is off until you turn it on.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-spark"/></svg>3D look <span class="pill">New</span></h3><p>A new 3D style for the HUD. Pick HIGH, MID or LOW graphics so it stays smooth on your PC.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-palette"/></svg>Theme Maker <span class="pill">New</span></h3><p>More themes, and Theme Maker to build your own colours and save them.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-lock"/></svg>ORION lock <span class="pill">New</span></h3><p>Lock ORION with a password. You get a one-time recovery code in case you forget it, so keep it somewhere safe.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-hand"/></svg>More gestures + Gesture Lab <span class="pill">New</span></h3><p>New hand gestures, including hero-style poses. Gesture Lab lets you try each one live and tune how easily it triggers.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-eye"/></svg>Face gestures <span class="pill">Opt-in</span></h3><p>Simple face gestures you can map to actions. Off by default, and the camera stays off until you turn it on. Video is processed on your PC.</p></div>
+      <div class="panel-hud"><h3><svg class="i"><use href="#i-camera"/></svg>Video Studio <span class="pill">New</span></h3><p>Plan a video, then trim and join your own clips on your PC. It edits your footage; it does not generate video.</p></div>
       <div class="panel-hud"><h3><svg class="i"><use href="#i-shield"/></svg>Safety Alert <span class="pill">Opt-in</span></h3><p>If you turn it on, ORION can alert people you choose (via ntfy or a webhook) after a 10–20 second countdown you can cancel. It also shows your local emergency number. It never calls anyone and doesn't replace emergency services.</p></div>
       <div class="panel-hud"><h3><svg class="i"><use href="#i-cpu"/></svg>Fits your PC</h3><p>Checks your hardware and suggests a model. No Ollama? <b>GET OLLAMA</b> in Settings › AI MODEL downloads and checks the official installer (about 1.9 GB) into a folder you pick. It never picks one over about 3B on its own.</p></div>
       <div class="panel-hud"><h3><svg class="i"><use href="#i-spark"/></svg>Any AI provider</h3><p>Offline with Ollama, or a cloud model with your own key: Gemini, Groq, OpenRouter, OpenAI, Claude, Mistral, Ollama Cloud or a custom one. With a cloud key, you don't need Ollama.</p></div>
@@ -152,6 +158,7 @@
       <h2 id="buyTitle" style="font-size:1.3rem;margin:0">Order ORION</h2>
       <button class="btn ghost" type="button" id="buyClose" style="padding:6px 12px" aria-label="Close">✕</button>
     </div>
+    <p class="win-note" style="margin:12px 0 0"><svg class="i"><use href="#i-monitor"/></svg><span><b>Windows only.</b> Please check you have a Windows 10 or 11 PC before you order.</span></p>
     <form id="buyForm" class="form-grid" style="margin-top:14px">
       <label class="full">Edition<select id="buyEdition" name="edition"></select></label>
       <div class="full muted" id="buyPicks" style="font-size:.88rem"></div>

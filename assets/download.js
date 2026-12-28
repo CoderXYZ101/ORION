@@ -14,7 +14,7 @@
   $('#plans').innerHTML = plans.map(p=>`<div class="card" style="${p.hot?'border-color:var(--accent2)':''}">
     ${p.hot&&C.core.saleOn?'<span class="pill">Launch sale</span>':''}
     <h3 style="margin-top:8px">${p.t}</h3><div class="price">${p.p}</div><p class="muted">${p.d}</p>
-    <button class="btn ${p.hot?'primary':'ghost'}" data-act="${p.act}">${p.b}</button></div>`).join('');
+    <button class="btn ${p.hot?'primary':'ghost'}" data-act="${p.act}">${p.b}</button>${p.act.startsWith('scroll:personalize')?'':`<div class="win-tag">${icon('monitor')} Windows only</div>`}</div>`).join('');
 
   // ---- app cards ----
   function fits(e){ if(!pc) return null; return pc.ram>=e.ram && pc.disk>=e.diskGB; }
@@ -39,7 +39,8 @@
       <div class="actions">
         <button class="btn primary" data-act="dl:${e.id}">Download</button>
         ${e.price?`<button class="btn ghost" data-act="buy:${e.id}">Buy</button>`:''}
-      </div></article>`;
+      </div>
+      <div class="win-tag">${icon('monitor')} Windows only</div></article>`;
   }
   let filter='all';
   function renderApps(){ $('#apps').innerHTML = C.editions.filter(e=>filter==='all'||e.tier===filter).map(card).join(''); }

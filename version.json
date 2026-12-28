@@ -1,10 +1,15 @@
 {
-  "version": "1.0.0-alpha.6",
-  "date": "2026-12-13",
-  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0-alpha.6/ORION-Setup.exe",
-  "sha256": "dc8694d744e5a9f21a11cb7cd4b8ba7e86c9a79b0328c62aeaafc10d82b4493f",
-  "size": 176189381,
+  "version": "1.0.0",
+  "date": "2026-12-28",
+  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0/ORION-Setup.exe",
+  "sha256": "bf4adafde1b9b3b70b8379a4ecab4bf4272c38d47c874b4548dfda37327e10bb",
+  "size": 176647488,
   "notes": [
-    "Improvements and fixes since alpha.5. See the release page for details."
+    "ORION 1.0.0, the first full release.",
+    "New 3D look, plus your own themes with Theme Maker.",
+    "ORION lock: a password lock with a one-time recovery code.",
+    "More hand gestures, including hero-style poses, and a Gesture Lab to try and tune them.",
+    "Face gestures (opt-in, camera stays off until you turn it on).",
+    "Video Studio: plan, trim and join your own clips on your PC."
   ]
 }
