@@ -14,6 +14,7 @@
     if(v) sel.value = v;
     const m = orionPayMethod(c); $('#buyPayHint').textContent = c ? 'You pay by ' + m.name + '. Payment details appear on your private order page after you order.' : 'Choose your country to see how you pay.'; }
   labels(); ctry.onchange = labels;
+  $('#buyPc').addEventListener('change', e=>{ const c = orionPcCode(e.target.value); if(c) e.target.value = c; });
   let picks = '';
   const close = ()=>{ modal.classList.remove('open'); document.body.style.overflow=''; };
   window.orionBuy = function(id, extra){
@@ -32,10 +33,11 @@
   f.onsubmit = async e=>{
     e.preventDefault();
     if(!open) return;
-    const d = { name:f.elements.name.value.trim().slice(0,80), email:f.elements.email.value.trim().slice(0,120), edition:sel.value, picks:picks.slice(0,80), country:ctry.value };
+    const d = { name:f.elements.name.value.trim().slice(0,80), email:f.elements.email.value.trim().slice(0,120), edition:sel.value, picks:picks.slice(0,80), country:ctry.value, pc:f.elements.pc.value };
     const note = f.elements.note.value.trim().slice(0,1000);
     if(!d.name){ msg.textContent='Please enter your name.'; msg.className='bad'; return; }
     if(!/^[A-Z]{2}$/.test(d.country)){ msg.textContent='Please choose your country.'; msg.className='bad'; return; }
+    if(!orionPcCode(d.pc)){ msg.textContent='Please paste your PC code from ORION (Settings › Licence › COPY PC CODE). It looks like PC-ABCD-EFGH-IJKL-MNOP.'; msg.className='bad'; return; }
     if(!$('#buyAgree').checked){ msg.textContent='Please tick the box to agree to the Terms and Refund Policy.'; msg.className='bad'; return; }
     if(d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ msg.textContent='That email doesn\'t look right. You can also leave it empty.'; msg.className='bad'; return; }
     if(f.elements.website.value){ close(); return; }           // honeypot: bots fill hidden fields

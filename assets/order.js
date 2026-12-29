@@ -58,7 +58,7 @@
       $('#oTitle').textContent = o.kind==='order' ? 'My order' : o.kind==='custom' ? 'My custom request' : 'My message';
       $('#oSub').textContent = 'Hi ' + (o.name||'there') + '. My replies appear on this page.';
       $('#oNo').textContent = orionOrderNo(id); $('#oStatus').textContent = STATUS[st]||st; $('#oWhen').textContent = fmt(o.createdAt);
-      $('#oWhat').textContent = o.kind==='order' ? nameOf(o.edition) + (o.picks ? ' ('+o.picks.split('-').map(nameOf).join(', ')+')' : '') + ' · ' + (o.amount || orionPriceLabel(o.edition, o.country)) + ' · Windows only' : '';
+      $('#oWhat').textContent = o.kind==='order' ? nameOf(o.edition) + (o.picks ? ' ('+o.picks.split('-').map(nameOf).join(', ')+')' : '') + ' · ' + (o.amount || orionPriceLabel(o.edition, o.country)) + ' · Windows only' + (o.pcCode ? ' · for PC ' + o.pcCode : '') : '';
       const steps = $('#oSteps'); steps.hidden = o.kind!=='order' || st==='closed'; steps.innerHTML = '';
       const order4 = ['new','awaiting','paid','sent'], at = order4.indexOf(st);
       order4.forEach((k,i)=>{ const li = el('li', i<at?'done':i===at?'now':'', STATUS[k]); steps.append(li); });
