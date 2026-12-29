@@ -83,10 +83,10 @@ window.ORION_CONFIG = {
   // Empty apiKey = ordering is closed (Buy says "not open yet"), and the contact/Personalize forms use the forms setting above.
   firebase: {
     sdk: "13.4.0",
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyD8tc1Fob1OeZxHevmR-RByKTzxfGb0UWw",
+    authDomain: "orion-ai-bot.firebaseapp.com",
+    projectId: "orion-ai-bot",
+    appId: "1:708227801572:web:e5758636a96ae984ae27f1"
   },
   sales: {
     // The owner is set in the Firebase console (collection "admins", see SALES.md). No email goes in this file.
