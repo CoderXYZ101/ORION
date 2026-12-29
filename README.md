@@ -12,12 +12,12 @@ It asks before anything risky and can undo file changes.
 
 ## Download
 
-**[⬇ ORION 1.0.0 for Windows](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.0)**
+**[⬇ ORION 1.0.1 for Windows](https://github.com/CoderXYZ101/ORION/releases/tag/v1.0.1)**
 
 | | |
 |---|---|
 | File | `ORION-Setup.exe`, 168 MB, **Windows only** (one installer for every edition: choose your **Job edition** in setup) |
-| SHA-256 | `bf4adafde1b9b3b70b8379a4ecab4bf4272c38d47c874b4548dfda37327e10bb` |
+| SHA-256 | `411bcc4f5d0a129defdd3d46d64356e4b9c06189bfb62f46c10b33ec6fdb00a8` |
 | Needs | Windows 10 or 11 (64-bit), 8 GB RAM. For offline use: [Ollama](https://ollama.com/download/windows) (free; **GET OLLAMA** in Settings › AI MODEL downloads it for you, about 1.9 GB). Not needed with a cloud key. |
 | Optional | NVIDIA graphics card with 2 GB+ (faster), microphone (voice) |
 
@@ -45,7 +45,11 @@ Click **More info**, then **Run anyway**.
 More screens are in [`assets/shots/`](assets/shots): tools, plugins and gesture control.
 They show sample content, not real user data.
 
-**New in 1.0.0:** a 3D look, Theme Maker for your own themes, ORION lock (a password lock with a one-time
+**New in 1.0.1:** one licence key works on one PC. **Settings › Licence › COPY PC CODE** gives the PC code you send
+with a paid order. A shared key can be cancelled: ORION reads a public list of cancelled keys about once a day when
+online, and sends nothing about you.
+
+**In 1.0.0:** a 3D look, Theme Maker for your own themes, ORION lock (a password lock with a one-time
 recovery code), more hand gestures including hero-style poses, a Gesture Lab to try and tune gestures, opt-in face
 gestures, and Video Studio for planning, trimming and joining your own clips on your PC. Camera and gesture features
 have passed automated tests; tell us how they work with your webcam and lighting.

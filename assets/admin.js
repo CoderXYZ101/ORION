@@ -106,6 +106,7 @@
     return [ el('div',{cls:'adm-top'},[ el('b',{text:orionOrderNo(o.id)}), el('span',{cls:'pill',text:KIND[o.kind]}), el('span',{cls:'pill',text:stName(o.kind,o.status||'new')}), el('span',{cls:'muted',text:fmt(o.createdAt)}) ]),
       el('div',{cls:'adm-grid'},[
         el('div',{},[ el('div',{cls:'adm-l',text:'From'}), el('div',{text:o.name||''}), o.email?el('a',{href:'mailto:'+encodeURIComponent(o.email),text:o.email}):el('span',{cls:'muted',text:'No email given'}) ]),
+        o.pcCode?el('div',{},[ el('div',{cls:'adm-l',text:'PC code'}), el('code',{text:o.pcCode}) ]):null,
         o.country?el('div',{},[ el('div',{cls:'adm-l',text:'Country'}), el('div',{text:orionCountryName(o.country)}), el('div',{cls:'muted',text:'Pays by '+orionPayMethod(o.country).name}) ]):null,
         o.kind==='order'?el('div',{},[ el('div',{cls:'adm-l',text:'Edition'}), el('div',{text:nameOf(o.edition)+' · '+orionPriceLabel(o.edition,o.country)}), o.picks?el('div',{cls:'muted',text:'Picked: '+o.picks.split('-').map(nameOf).join(', ')}):null ]):null
       ]) ];
@@ -149,12 +150,14 @@
     F.fs.getDoc(F.fs.doc(F.db,'orders',o.id,'private','admin')).then(s=>{ if(s.exists()) memo.value=s.data().note||''; }).catch(()=>{});
     const fields = () => { const f = { status:st.value, amount:amount.value.trim().slice(0,40), sellerName:seller.value.trim().slice(0,80), payNote:payNote.value.trim().slice(0,1000), payLink:payLink.value.trim().slice(0,500) };
       if(o.kind!=='contact'){ f.key=key.value.trim().slice(0,400); f.downloadUrl=dl.value.trim().slice(0,500); }
+      if(o.kind==='order'){ const c=orionPcCode(pc.value); if(pc.value.trim() && !c) throw new Error('The PC code should look like PC-ABCD-EFGH-IJKL-MNOP'); f.pcCode=c; }
       if(f.payLink && !/^https:\/\//.test(f.payLink)) throw new Error('The payment link must start with https://');
       return f; };
     const saveAll = async (extra, text, note) => { try{ const f={...fields(),...(extra||{})}; await send(cur(), text||'', f);
         await F.fs.setDoc(F.fs.doc(F.db,'orders',o.id,'private','admin'), {note:memo.value.trim().slice(0,2000)});
         if(extra&&extra.status) st.value=extra.status; orionToast(note||'Saved'); }catch(e){ orionToast('Could not save: '+(e.code||e.message)); } };
-    const cmd = 'python tools\\make_licence.py --edition '+(o.edition==='core'?'core':'pro')+' --serial '+orionSerial(o.id)+' --note "'+orionOrderNo(o.id)+'"';
+    const pc = el('input',{type:'text',placeholder:'PC-ABCD-EFGH-IJKL-MNOP',value:o.pcCode||'',spellcheck:'false',style:'font-family:var(--mono)'});
+    const serial = String(orionSerial(o.id)), keyType = o.edition==='core'?'Core':'Pro';
     const kids = [ el('label',{},[el('span',{cls:'adm-l',text:'Status'}),st]) ];
     if(o.kind!=='contact') kids.push(
       el('label',{},[el('span',{cls:'adm-l',text:'Price shown to buyer'}),amount]),
@@ -162,14 +165,15 @@
       el('label',{},[el('span',{cls:'adm-l',text:'Payment link (optional)'}),payLink]),
       el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'How to pay (UPI ID or PayPal), shown to buyer'}),payNote]),
       el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'Licence key (buyer sees it as soon as you save)'}),key]),
-      el('div',{cls:'adm-wide adm-cmd'},[ el('span',{cls:'adm-l',text:'Make the key on your PC (in the orion_v1 folder)'}), el('code',{text:cmd}), el('button',{type:'button',cls:'btn ghost',text:'Copy command',onclick:()=>copy(cmd,'Command copied')}) ]),
+      o.kind!=='order'?null:el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:"Buyer's PC code (the key only works on this PC)"}), el('div',{cls:'link-row'},[pc, el('button',{type:'button',cls:'btn ghost',text:'Copy PC code',onclick:()=>{ const c=orionPcCode(pc.value); c?copy(c,'PC code copied'):orionToast('No valid PC code yet. Ask the buyer for it in the chat.'); }})])]),
+      el('div',{cls:'adm-wide adm-cmd'},[ el('span',{cls:'adm-l',text:'Make the key in Key Maker on your PC'}), el('code',{text:'Edition: '+keyType+'   Serial: '+serial+'   Note: '+orionOrderNo(o.id)}), el('button',{type:'button',cls:'btn ghost',text:'Copy serial',onclick:()=>copy(serial,'Serial copied')}) ]),
       el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'Download link'}),dl]));
     kids.push(el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'Private note'}),memo]));
     const actions = [];
     if(o.kind!=='contact'){
       actions.push(el('button',{type:'button',cls:'btn ghost',text:'1 · Send payment details',onclick:()=>{ if(!payNote.value.trim()&&!payLink.value.trim()){ orionToast('Fill in "How to pay" first.'); return; } if(/\[type /i.test(payNote.value)){ orionToast('Replace the [type your …] part with your real UPI ID or PayPal address first.'); payNote.focus(); return; } saveAll({status:'awaiting'}, fill(S.payMessage,cur()), 'Payment details sent'); }}));
       actions.push(el('button',{type:'button',cls:'btn ghost',text:'Mark paid',onclick:()=>saveAll({status:'paid'},'', 'Marked paid')}));
-      if(o.kind==='order') actions.push(el('button',{type:'button',cls:'btn primary',text:'2 · Send key',onclick:()=>{ if(!/^ORION-/.test(key.value.trim())){ orionToast('Paste the licence key first.'); return; } saveAll({status:'sent'}, fill(S.keyMessage,cur()), 'Key sent'); }}));
+      if(o.kind==='order') actions.push(el('button',{type:'button',cls:'btn primary',text:'2 · Send key',onclick:()=>{ if(!/^ORION-/.test(key.value.trim())){ orionToast('Paste the licence key first.'); return; } if(!orionPcCode(pc.value)){ orionToast('Add the buyer\'s PC code first. The key must be made for that PC.'); return; } saveAll({status:'sent'}, fill(S.keyMessage,cur()), 'Key sent'); }}));
     }
     actions.push(el('button',{type:'button',cls:'btn ghost',text:'Save',onclick:()=>saveAll(null,'')}));
     const form = el('div',{cls:'card adm-card'},[ el('div',{cls:'adm-form'},kids), el('div',{cls:'adm-actions'},actions) ]);

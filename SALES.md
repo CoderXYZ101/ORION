@@ -60,18 +60,16 @@ use the Project ID from Project settings in place of `orion-ai-bot`. On Windows 
 - Free plan limits: about 20,000 writes and 50,000 reads a day. If someone spams you, writes stop at the limit and you
   are never charged.
 
-## Licence keys
-Keys are made on **your PC**, so the secret signing key never goes on the website.
-Every order on the admin page shows a ready-made command. Copy it, then run it in the `orion_v1` folder:
-```
-cd "G:\O.R.I.O.N CORE\orion_v1"
-python tools\make_licence.py --edition pro --serial 1234567890 --note "OR-A1B2C3"
-```
-Core orders get `--edition core`; every other edition and the 3-edition bundle get `--edition pro`.
-It prints the key (`ORION-...`). Paste it into **Licence key** and press **2 · Send key**. The serial comes from the
-order, so running the command again gives the same key.
-First time only, if you have no signing key yet: `python tools\make_licence.py --init`. Back up `tools\private\` to a
-USB stick and never upload it.
+## Licence keys (one key = one PC)
+Every paid order includes the buyer's **PC code** (`PC-XXXX-XXXX-XXXX-XXXX`), which they copy from ORION 1.0.1 or newer
+(Settings › Licence › COPY PC CODE). The key only works on that PC.
+1. On the order in `admin.html`, press **Copy PC code** and **Copy serial**. The edition type (Core or Pro) is shown next to them.
+2. Make the key in **Key Maker** on your PC with that edition, serial and PC code. The secret signing key never goes on the website.
+3. Paste the key (`ORION-...`) into **Licence key** and press **2 · Send key**. The page won't send a key without a valid PC code.
+If the buyer sent the wrong code, ask for the right one in the chat and fix it in the PC code box before making the key.
+
+**Cancelling a shared key:** Key Maker writes `revoked.json`. Put it in the root of the repo's `main` branch, next to
+`version.json`. ORION downloads it about once a day when online. No file means nothing is cancelled.
 
 ## Settings in `assets/config.js` › `sales`
 - `sellerName`: the name buyers see in the payment box before paying (you can change it per order). Empty = not shown.

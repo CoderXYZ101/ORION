@@ -35,6 +35,7 @@
       edition: kind==='order' ? d.edition : '', status:'new', createdAt:fs.serverTimestamp(), lastBuyerAt:fs.serverTimestamp() };
     if(kind==='order') data.picks = String(d.picks||'').slice(0,80);
     if(/^[A-Z]{2}$/.test(d.country||'')) data.country = d.country;
+    if(kind==='order' && orionPcCode(d.pc)) data.pcCode = orionPcCode(d.pc);
     b.set(ref, data);
     const t = String(text||'').trim().slice(0,3000);
     if(t) b.set(fs.doc(fs.collection(X.db,'orders',ref.id,'msgs')), { from:'buyer', text:t, at:fs.serverTimestamp() });
@@ -71,6 +72,8 @@ window.orionShowTicketLink = function(el, id, what){
     try{ if(/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return 'IN'; }catch(e){}
     const m = String(navigator.language||'').match(/-([A-Z]{2})$/i); return m && CODES.includes(m[1].toUpperCase()) ? m[1].toUpperCase() : '';
   };
+  // PC code from ORION's Settings › Licence (COPY PC CODE): PC-XXXX-XXXX-XXXX-XXXX. Returns '' if it doesn't fit.
+  window.orionPcCode = v => { const t = String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,''); return /^PC[A-Z0-9]{16}$/.test(t) ? 'PC-'+t.slice(2).match(/.{4}/g).join('-') : ''; };
   window.orionPayMethod = c => { const P = S.payMethods||{}; return (c && P[c]) || P.other || {name:'', note:''}; };
   window.orionPriceLabel = (id, c) => {
     if(id==='core' && c==='IN' && C.core && C.core.priceINR) return '₹' + Number(C.core.priceINR).toLocaleString('en-IN');

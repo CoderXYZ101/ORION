@@ -1,15 +1,11 @@
 {
-  "version": "1.0.0",
-  "date": "2026-12-28",
-  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.0/ORION-Setup.exe",
-  "sha256": "bf4adafde1b9b3b70b8379a4ecab4bf4272c38d47c874b4548dfda37327e10bb",
-  "size": 176647488,
+  "version": "1.0.1",
+  "date": "2026-12-29",
+  "installer_url": "https://github.com/CoderXYZ101/ORION/releases/download/v1.0.1/ORION-Setup.exe",
+  "sha256": "411bcc4f5d0a129defdd3d46d64356e4b9c06189bfb62f46c10b33ec6fdb00a8",
+  "size": 176648977,
   "notes": [
-    "ORION 1.0.0, the first full release.",
-    "New 3D look, plus your own themes with Theme Maker.",
-    "ORION lock: a password lock with a one-time recovery code.",
-    "More hand gestures, including hero-style poses, and a Gesture Lab to try and tune them.",
-    "Face gestures (opt-in, camera stays off until you turn it on).",
-    "Video Studio: plan, trim and join your own clips on your PC."
+    "One licence key now works on one PC. Settings › Licence shows your PC code (COPY PC CODE) to send with an order.",
+    "A cancelled (shared) key stops working. ORION checks a public list of cancelled keys about once a day when online; it sends nothing about you."
   ]
 }

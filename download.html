@@ -25,7 +25,7 @@
     <h1>Choose your ORION</h1>
     <p>Every edition is a Windows app that runs offline. Each card shows the download size, the PC it needs, and the model pack that fits it.</p>
     <div class="strip"><span>EDITIONS <b>10</b></span><span>PLATFORM <b>WINDOWS ONLY · 10/11</b></span><span>MIN RAM <b>8 GB</b></span><span>PAYMENT <b>ONE-TIME</b></span></div>
-    <div class="win-note" style="margin-top:18px"><svg class="i"><use href="#i-monitor"/></svg><span><b>Windows only.</b> ORION 1.0.0 runs on Windows 10 and 11 (64-bit). It does not run on Mac, Linux, phones or tablets.</span></div>
+    <div class="win-note" style="margin-top:18px"><svg class="i"><use href="#i-monitor"/></svg><span><b>Windows only.</b> ORION runs on Windows 10 and 11 (64-bit). It does not run on Mac, Linux, phones or tablets.</span></div>
   </header>
 
   <section class="grid g3" id="plans" style="padding-top:10px"></section>
@@ -167,6 +167,8 @@
       <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="Only as a backup"></label>
       <label class="full">Country<select name="country" id="buyCountry" required autocomplete="country"><option value="">Choose your country</option></select></label>
       <p class="full muted" id="buyPayHint" style="font-size:.88rem;margin:0" aria-live="polite"></p>
+      <label class="full">PC code<input name="pc" id="buyPc" required maxlength="40" autocomplete="off" spellcheck="false" placeholder="PC-ABCD-EFGH-IJKL-MNOP" style="font-family:var(--mono)"></label>
+      <p class="full muted" style="font-size:.85rem;margin:-4px 0 0">One key works on one PC. On the PC you'll use, install ORION Free (1.0.1 or newer, the Download Free button on this page), open <b>Settings › Licence</b> and press <b>COPY PC CODE</b>, then paste it here.</p>
       <label class="full">Message (optional)<textarea name="note" maxlength="1000" placeholder="Anything I should know?"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <label class="full agree"><input type="checkbox" name="agree" id="buyAgree" required> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a></span></label>
