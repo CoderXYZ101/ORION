@@ -34,6 +34,7 @@
     const data = { kind, name:String(d.name||'').trim().slice(0,80), email:String(d.email||'').trim().slice(0,120),
       edition: kind==='order' ? d.edition : '', status:'new', createdAt:fs.serverTimestamp(), lastBuyerAt:fs.serverTimestamp() };
     if(kind==='order') data.picks = String(d.picks||'').slice(0,80);
+    if(/^[A-Z]{2}$/.test(d.country||'')) data.country = d.country;
     b.set(ref, data);
     const t = String(text||'').trim().slice(0,3000);
     if(t) b.set(fs.doc(fs.collection(X.db,'orders',ref.id,'msgs')), { from:'buyer', text:t, at:fs.serverTimestamp() });
@@ -58,3 +59,22 @@ window.orionShowTicketLink = function(el, id, what){
     p('warn-t', '<b>This link is the only way back in.</b> If you lose it, you lose access to this conversation. Keep it private.'), row);
   el.innerHTML = ''; el.append(box);
 };
+
+/* Country, price and payment method helpers (shared by the Buy popup, order page and admin page). */
+(function(){
+  const C = window.ORION_CONFIG||{}, S = C.sales||{};
+  const CODES = 'AF AX AL DZ AS AD AO AI AQ AG AR AM AW AU AT AZ BS BH BD BB BY BE BZ BJ BM BT BO BQ BA BW BR IO BN BG BF BI CV KH CM CA KY CF TD CL CN CX CC CO KM CG CD CK CR CI HR CU CW CY CZ DK DJ DM DO EC EG SV GQ ER EE SZ ET FK FO FJ FI FR GF PF GA GM GE DE GH GI GR GL GD GP GU GT GG GN GW GY HT VA HN HK HU IS IN ID IR IQ IE IM IL IT JM JP JE JO KZ KE KI KP KR KW KG LA LV LB LS LR LY LI LT LU MO MG MW MY MV ML MT MH MQ MR MU YT MX FM MD MC MN ME MS MA MZ MM NA NR NP NL NC NZ NI NE NG NU NF MK MP NO OM PK PW PS PA PG PY PE PH PN PL PT PR QA RE RO RU RW BL SH KN LC MF PM VC WS SM ST SA SN RS SC SL SG SX SK SI SB SO ZA GS SS ES LK SD SR SJ SE CH SY TW TJ TZ TH TL TG TK TO TT TN TR TM TC TV UG UA AE GB US UM UY UZ VU VE VN VG VI WF EH YE ZM ZW XK'.split(' ');
+  let dn = null; try{ dn = new Intl.DisplayNames(['en'], {type:'region'}); }catch(e){}
+  window.orionCountryName = c => { try{ return (dn && dn.of(c)) || c; }catch(e){ return c; } };
+  window.orionCountries = () => CODES.map(c=>[c, orionCountryName(c)]).sort((a,b)=>a[1].localeCompare(b[1]));
+  window.orionGuessCountry = () => {
+    try{ if(/Asia\/(Kolkata|Calcutta)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)) return 'IN'; }catch(e){}
+    const m = String(navigator.language||'').match(/-([A-Z]{2})$/i); return m && CODES.includes(m[1].toUpperCase()) ? m[1].toUpperCase() : '';
+  };
+  window.orionPayMethod = c => { const P = S.payMethods||{}; return (c && P[c]) || P.other || {name:'', note:''}; };
+  window.orionPriceLabel = (id, c) => {
+    if(id==='core' && c==='IN' && C.core && C.core.priceINR) return '₹' + Number(C.core.priceINR).toLocaleString('en-IN');
+    const n = id==='bundle3' ? C.bundle3.price : id==='core' ? (C.core.saleOn?C.core.salePrice:C.core.price) : ((C.editions.find(e=>e.id===id)||{}).price||0);
+    return (C.symbol||'$') + n;
+  };
+})();

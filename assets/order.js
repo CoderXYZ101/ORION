@@ -58,13 +58,13 @@
       $('#oTitle').textContent = o.kind==='order' ? 'My order' : o.kind==='custom' ? 'My custom request' : 'My message';
       $('#oSub').textContent = 'Hi ' + (o.name||'there') + '. My replies appear on this page.';
       $('#oNo').textContent = orionOrderNo(id); $('#oStatus').textContent = STATUS[st]||st; $('#oWhen').textContent = fmt(o.createdAt);
-      $('#oWhat').textContent = o.kind==='order' ? nameOf(o.edition) + (o.picks ? ' ('+o.picks.split('-').map(nameOf).join(', ')+')' : '') + ' · ' + (o.amount || C.symbol+priceOf(o.edition)) + ' · Windows only' : '';
+      $('#oWhat').textContent = o.kind==='order' ? nameOf(o.edition) + (o.picks ? ' ('+o.picks.split('-').map(nameOf).join(', ')+')' : '') + ' · ' + (o.amount || orionPriceLabel(o.edition, o.country)) + ' · Windows only' : '';
       const steps = $('#oSteps'); steps.hidden = o.kind!=='order' || st==='closed'; steps.innerHTML = '';
       const order4 = ['new','awaiting','paid','sent'], at = order4.indexOf(st);
       order4.forEach((k,i)=>{ const li = el('li', i<at?'done':i===at?'now':'', STATUS[k]); steps.append(li); });
       // payment
       const pl = safeUrl(o.payLink), showPay = (o.payNote || pl) && (st==='awaiting' || (st==='new' && o.kind!=='contact'));
-      $('#oPay').hidden = !showPay; $('#oAmount').textContent = o.amount || ''; $('#oSeller').hidden = !o.sellerName; $('#oSellerName').textContent = o.sellerName || ''; $('#oPayNote').textContent = o.payNote || '';
+      $('#oPay').hidden = !showPay; $('#oAmount').textContent = o.amount || ''; $('#oMethod').textContent = o.country ? 'Pay by ' + orionPayMethod(o.country).name : ''; $('#oSeller').hidden = !o.sellerName; $('#oSellerName').textContent = o.sellerName || ''; $('#oPayNote').textContent = o.payNote || '';
       $('#oPayLink').hidden = !pl; if(pl) $('#oPayLink').href = pl;
       // key
       $('#oKey').hidden = !o.key; $('#oKeyText').value = o.key || '';

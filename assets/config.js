@@ -8,7 +8,7 @@ window.ORION_CONFIG = {
   symbol: "$",
 
   // Bundle + Core pricing (placeholders, edit freely)
-  core: { price: 399, salePrice: 299, saleOn: true },
+  core: { price: 399, salePrice: 299, saleOn: true, priceINR: 30000 },   // priceINR: Core price for buyers in India (shown in the order form)
   bundle3: { price: 149, label: "Any 3 editions" },
 
   // Every downloadable app. Sizes are estimates for v1.0 (installer = app + offline voice pack).
@@ -91,9 +91,13 @@ window.ORION_CONFIG = {
   sales: {
     // The owner is set in the Firebase console (collection "admins", see SALES.md). No email goes in this file.
     sellerName: "",               // default name buyers see before paying (you can change it per order). Empty = not shown.
-    // Default "How to pay" text for a new order. Your UPI ID is typed per order on the admin page, so it never sits in this public file.
-    // {name} {edition} {price} {order} {seller} are replaced.
-    payNote: "Pay {price} by UPI to: [type your UPI ID here]\nPut your order number {order} in the payment note.",
+    // How buyers pay, by country. "IN" = India, "other" = every other country.
+    // The note is the starting text for "How to pay" on the admin page. Type your real UPI ID / PayPal address per order
+    // there, so it never sits in this public file. {name} {edition} {price} {order} {seller} are replaced.
+    payMethods: {
+      IN:    { name: "UPI",    note: "Pay {price} by UPI to: [type your UPI ID here]\nPut your order number {order} in the payment note." },
+      other: { name: "PayPal", note: "Pay {price} by PayPal to: [type your PayPal email or link here]\nPut your order number {order} in the PayPal note." }
+    },
     // Chat messages the admin page sends for you with one button.
     payMessage:
 "Hi {name}, thanks for ordering {edition} ({price}).\n\n" +

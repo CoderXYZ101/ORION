@@ -6,12 +6,18 @@
   const f = $('#buyForm'), msg = $('#buyMsg'), open = orionFireOn();
   const price = id => id==='bundle3' ? C.bundle3.price : id==='core' ? (C.core.saleOn?C.core.salePrice:C.core.price) : ((C.editions.find(e=>e.id===id)||{}).price||0);
   const nameOf = id => id==='bundle3' ? (C.bundle3.label||'Any 3 editions') : ((C.editions.find(e=>e.id===id)||{}).name||id);
-  const sel = $('#buyEdition');
-  sel.innerHTML = C.editions.filter(e=>e.price).map(e=>`<option value="${e.id}">${e.name} · ${C.symbol}${price(e.id)}</option>`).join('') + `<option value="bundle3">${nameOf('bundle3')} · ${C.symbol}${C.bundle3.price}</option>`;
+  const sel = $('#buyEdition'), ctry = $('#buyCountry');
+  orionCountries().forEach(([c,n])=>{ const o=document.createElement('option'); o.value=c; o.textContent=n; ctry.append(o); });
+  ctry.value = orionGuessCountry();
+  function labels(){ const c = ctry.value, v = sel.value;
+    sel.innerHTML = [...C.editions.filter(e=>e.price).map(e=>[e.id,e.name]), ['bundle3',nameOf('bundle3')]].map(([id,n])=>`<option value="${id}">${n} · ${orionPriceLabel(id,c)}</option>`).join('');
+    if(v) sel.value = v;
+    const m = orionPayMethod(c); $('#buyPayHint').textContent = c ? 'You pay by ' + m.name + '. Payment details appear on your private order page after you order.' : 'Choose your country to see how you pay.'; }
+  labels(); ctry.onchange = labels;
   let picks = '';
   const close = ()=>{ modal.classList.remove('open'); document.body.style.overflow=''; };
   window.orionBuy = function(id, extra){
-    picks = extra||''; sel.value = id; f.elements.note.value=''; f.elements.website.value=''; $('#buyDone').hidden=true; msg.textContent=''; msg.className='muted';
+    picks = extra||''; labels(); sel.value = id; $('#buyAgree').checked = false; f.elements.note.value=''; f.elements.website.value=''; $('#buyDone').hidden=true; msg.textContent=''; msg.className='muted';
     // Until Firebase is set up, nobody would receive the order, so say ordering isn't open (and show no order number).
     $('#buyClosed').hidden = open; f.hidden = !open;
     $('#buyPicks').textContent = picks ? 'Your 3 editions: '+picks.split('-').map(nameOf).join(', ') : '';
@@ -26,9 +32,11 @@
   f.onsubmit = async e=>{
     e.preventDefault();
     if(!open) return;
-    const d = { name:f.elements.name.value.trim().slice(0,80), email:f.elements.email.value.trim().slice(0,120), edition:sel.value, picks:picks.slice(0,80) };
+    const d = { name:f.elements.name.value.trim().slice(0,80), email:f.elements.email.value.trim().slice(0,120), edition:sel.value, picks:picks.slice(0,80), country:ctry.value };
     const note = f.elements.note.value.trim().slice(0,1000);
     if(!d.name){ msg.textContent='Please enter your name.'; msg.className='bad'; return; }
+    if(!/^[A-Z]{2}$/.test(d.country)){ msg.textContent='Please choose your country.'; msg.className='bad'; return; }
+    if(!$('#buyAgree').checked){ msg.textContent='Please tick the box to agree to the Terms and Refund Policy.'; msg.className='bad'; return; }
     if(d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ msg.textContent='That email doesn\'t look right. You can also leave it empty.'; msg.className='bad'; return; }
     if(f.elements.website.value){ close(); return; }           // honeypot: bots fill hidden fields
     const last = +orionStore.get('orion-last-order','0');

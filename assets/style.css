@@ -676,3 +676,5 @@ header.top{backdrop-filter:none;background:color-mix(in srgb,var(--bg) 94%,trans
 .adm-msgs{max-height:55vh}
 .adm-uid{font-size:.8rem;word-break:break-all}
 @media (max-width:640px){.o-msg{max-width:95%}.adm-row{padding:12px}.o-row{grid-template-columns:1fr auto}.o-row .muted{display:none}}
+.agree{display:flex!important;flex-direction:row!important;gap:10px;align-items:flex-start;font-size:.92rem}
+.agree input{width:18px;height:18px;margin:2px 0 0;flex:none;accent-color:var(--accent)}

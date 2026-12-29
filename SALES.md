@@ -8,7 +8,8 @@ It works on the free Firebase plan (Spark).
    `OR-A1B2C3` and a **private link** (`order.html#…`). They're told to save it, because it's the only way back in.
 2. You open `https://orion-ai-bot.web.app/admin.html` (works on your phone too) and sign in with Google.
    New messages have a dot and are under **Needs reply**.
-3. On an order, type your UPI ID in **How to pay** and press **1 · Send payment details**. The buyer sees the
+3. On an order, the buyer's country decides the method (UPI for India, PayPal elsewhere). Type your UPI ID or PayPal
+   address in **How to pay** and press **1 · Send payment details**. The buyer sees the
    payment box and your message on their page.
 4. When the money arrives, press **Mark paid**, make the key on your PC (below), paste it, and press **2 · Send key**.
    The buyer's page shows the key and a Download button straight away.
@@ -74,8 +75,11 @@ USB stick and never upload it.
 
 ## Settings in `assets/config.js` › `sales`
 - `sellerName`: the name buyers see in the payment box before paying (you can change it per order). Empty = not shown.
-- `payNote`: the starting text for **How to pay**. Type your real UPI ID per order on the admin page; it is never in
-  this public file. The admin page won't send payment details while `[type your UPI ID here]` is still in the box.
+- `payMethods`: how buyers pay, by the country they pick in the order form. `IN` (India) = UPI, `other` = PayPal.
+  Each `note` is the starting text for **How to pay**. Type your real UPI ID or PayPal address per order on the admin
+  page; it is never in this public file. The admin page won't send payment details while `[type your …]` is still there.
+- `core.priceINR` (top of config.js): the Core price for buyers in India (₹30,000). Other prices are in dollars. You
+  can change the price for any single order in **Price shown to buyer** (for example, a launch deal for one buyer).
 - `payMessage` and `keyMessage`: the chat messages the two buttons send. Words in `{braces}` are filled in for you.
 
 ## If something goes wrong

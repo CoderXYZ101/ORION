@@ -10,7 +10,7 @@ const boss = env.authenticatedContext('bossUid',{email:'x@y.z',email_verified:tr
 const evil = env.authenticatedContext('evilUid',{email:'evil@y.z',email_verified:true}).firestore();
 let pass=0, fail=0;
 const t = async (n,p)=>{ try{ await p; console.log('PASS',n); pass++; }catch(e){ console.log('FAIL',n,String(e.message).slice(0,140)); fail++; } };
-const ord = (o={})=>({ kind:'order', name:'Ann', email:'', edition:'dev', picks:'', status:'new', createdAt:serverTimestamp(), lastBuyerAt:serverTimestamp(), ...o });
+const ord = (o={})=>({ kind:'order', name:'Ann', email:'', edition:'dev', picks:'', country:'IN', status:'new', createdAt:serverTimestamp(), lastBuyerAt:serverTimestamp(), ...o });
 const newId = db => doc(collection(db,'orders')).id;
 async function create(db, data, text){ const id=newId(db); const b=writeBatch(db); b.set(doc(db,'orders',id),data); if(text) b.set(doc(collection(db,'orders',id,'msgs')),{from:'buyer',text,at:serverTimestamp()}); await b.commit(); return id; }
 const wait = ms=>new Promise(r=>setTimeout(r,ms));
@@ -20,6 +20,9 @@ let id; await t('create order + first message', assertSucceeds(create(pub, ord()
 await t('create order no email, no message', assertSucceeds(create(pub, ord({email:''}))));
 await t('create contact', assertSucceeds(create(pub, ord({kind:'contact',edition:''}), 'question')));
 await t('create custom with email', assertSucceeds(create(pub, ord({kind:'custom',edition:'',email:'a@b.co'}), 'need')));
+await t('order without country rejected', assertFails(create(pub, (({country,...r})=>r)(ord()))));
+await t('bad country rejected', assertFails(create(pub, ord({country:'india'}))));
+await t('contact without country ok', assertSucceeds(create(pub, (({country,...r})=>r)(ord({kind:'contact',edition:''})))));
 await t('contact with edition rejected', assertFails(create(pub, ord({kind:'contact',edition:'core'}))));
 await t('short guessable id rejected', assertFails(setDoc(doc(pub,'orders','abc123'), ord())));
 await t('status paid on create rejected', assertFails(create(pub, ord({status:'paid'}))));

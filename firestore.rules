@@ -22,13 +22,15 @@ service cloud.firestore {
 
     function validNew(d, id) {
       return id.size() >= 20
-        && d.keys().hasOnly(['kind', 'name', 'email', 'edition', 'picks', 'status', 'createdAt', 'lastBuyerAt'])
+        && d.keys().hasOnly(['kind', 'name', 'email', 'edition', 'picks', 'country', 'status', 'createdAt', 'lastBuyerAt'])
         && d.keys().hasAll(['kind', 'name', 'email', 'edition', 'status', 'createdAt', 'lastBuyerAt'])
         && d.kind in ['order', 'custom', 'contact']
         && str(d.name, 1, 80)
         && okEmail(d.email)
         && (d.kind == 'order' ? d.edition in paidIds() : d.edition == '')
         && (!('picks' in d) || str(d.picks, 0, 80))
+        && (d.kind == 'order' ? ('country' in d) : true)
+        && (!('country' in d) || (d.country is string && d.country.matches('^[A-Z]{2}$')))
         && d.status == 'new'
         && d.createdAt == request.time
         && d.lastBuyerAt == request.time;

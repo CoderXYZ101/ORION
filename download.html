@@ -165,8 +165,11 @@
       <div class="full muted" id="buyPicks" style="font-size:.88rem"></div>
       <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
       <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="Only as a backup"></label>
-      <label class="full">Message (optional)<textarea name="note" maxlength="1000" placeholder="Anything I should know? For example, how you'd like to pay."></textarea></label>
+      <label class="full">Country<select name="country" id="buyCountry" required autocomplete="country"><option value="">Choose your country</option></select></label>
+      <p class="full muted" id="buyPayHint" style="font-size:.88rem;margin:0" aria-live="polite"></p>
+      <label class="full">Message (optional)<textarea name="note" maxlength="1000" placeholder="Anything I should know?"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <label class="full agree"><input type="checkbox" name="agree" id="buyAgree" required> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a></span></label>
       <p class="full muted" style="font-size:.88rem;margin:0">No account needed. After you order, you get a private order page. I reply there with how to pay, and your download and licence key appear there after payment.</p>
       <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         <button class="btn primary" type="submit" id="buySend">Place order</button>

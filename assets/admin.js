@@ -91,7 +91,7 @@
     ])));
   }
 
-  function fill(t, o){ const v={ name:o.name||'', edition:nameOf(o.edition)+(o.picks?' ('+o.picks.split('-').map(nameOf).join(', ')+')':''), price:o.amount||C.symbol+priceOf(o.edition), order:orionOrderNo(o.id), seller:o.sellerName||S.sellerName||'' };
+  function fill(t, o){ const v={ name:o.name||'', edition:nameOf(o.edition)+(o.picks?' ('+o.picks.split('-').map(nameOf).join(', ')+')':''), price:o.amount||orionPriceLabel(o.edition,o.country), order:orionOrderNo(o.id), seller:o.sellerName||S.sellerName||'' };
     return String(t||'').replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m); }
 
   async function send(o, text, patch){
@@ -106,7 +106,8 @@
     return [ el('div',{cls:'adm-top'},[ el('b',{text:orionOrderNo(o.id)}), el('span',{cls:'pill',text:KIND[o.kind]}), el('span',{cls:'pill',text:stName(o.kind,o.status||'new')}), el('span',{cls:'muted',text:fmt(o.createdAt)}) ]),
       el('div',{cls:'adm-grid'},[
         el('div',{},[ el('div',{cls:'adm-l',text:'From'}), el('div',{text:o.name||''}), o.email?el('a',{href:'mailto:'+encodeURIComponent(o.email),text:o.email}):el('span',{cls:'muted',text:'No email given'}) ]),
-        o.kind==='order'?el('div',{},[ el('div',{cls:'adm-l',text:'Edition'}), el('div',{text:nameOf(o.edition)+' · '+C.symbol+priceOf(o.edition)}), o.picks?el('div',{cls:'muted',text:'Picked: '+o.picks.split('-').map(nameOf).join(', ')}):null ]):null
+        o.country?el('div',{},[ el('div',{cls:'adm-l',text:'Country'}), el('div',{text:orionCountryName(o.country)}), el('div',{cls:'muted',text:'Pays by '+orionPayMethod(o.country).name}) ]):null,
+        o.kind==='order'?el('div',{},[ el('div',{cls:'adm-l',text:'Edition'}), el('div',{text:nameOf(o.edition)+' · '+orionPriceLabel(o.edition,o.country)}), o.picks?el('div',{cls:'muted',text:'Picked: '+o.picks.split('-').map(nameOf).join(', ')}):null ]):null
       ]) ];
   }
 
@@ -138,9 +139,9 @@
     // owner fields
     const cur = () => orders.find(x=>x.id===o.id)||o;
     const st = el('select',{'aria-label':'Status'}); (STATUS[o.kind]||STATUS.order).forEach(([k,l])=>{ const op=el('option',{value:k,text:l}); if((o.status||'new')===k) op.selected=true; st.append(op); });
-    const amount = el('input',{type:'text',placeholder:'e.g. ₹4,000 or $49',value:o.amount||(o.kind==='order'?C.symbol+priceOf(o.edition):'')});
+    const amount = el('input',{type:'text',placeholder:'e.g. ₹4,000 or $49',value:o.amount||(o.kind==='order'?orionPriceLabel(o.edition,o.country):'')});
     const seller = el('input',{type:'text',placeholder:'Name the buyer will see when paying',value:o.sellerName||S.sellerName||''});
-    const payNote = el('textarea',{placeholder:'e.g. Pay by UPI to: yourname@bank. Add your order number in the payment note.',maxlength:'1000'}); payNote.value = o.payNote || fill(S.payNote||'', o);
+    const payNote = el('textarea',{placeholder:'e.g. Pay by UPI to: yourname@bank (India) or by PayPal to: you@example.com',maxlength:'1000'}); payNote.value = o.payNote || fill(orionPayMethod(o.country).note||'', o);
     const payLink = el('input',{type:'url',placeholder:'Payment link (optional, https://…)',value:o.payLink||''});
     const key = el('input',{type:'text',placeholder:'Paste licence key (ORION-…)',value:o.key||'',spellcheck:'false'});
     const dl = el('input',{type:'url',value:o.downloadUrl||dlFor(o)});
@@ -159,14 +160,14 @@
       el('label',{},[el('span',{cls:'adm-l',text:'Price shown to buyer'}),amount]),
       el('label',{},[el('span',{cls:'adm-l',text:'Seller name (shown before paying)'}),seller]),
       el('label',{},[el('span',{cls:'adm-l',text:'Payment link (optional)'}),payLink]),
-      el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'How to pay (UPI ID etc.), shown to buyer'}),payNote]),
+      el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'How to pay (UPI ID or PayPal), shown to buyer'}),payNote]),
       el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'Licence key (buyer sees it as soon as you save)'}),key]),
       el('div',{cls:'adm-wide adm-cmd'},[ el('span',{cls:'adm-l',text:'Make the key on your PC (in the orion_v1 folder)'}), el('code',{text:cmd}), el('button',{type:'button',cls:'btn ghost',text:'Copy command',onclick:()=>copy(cmd,'Command copied')}) ]),
       el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'Download link'}),dl]));
     kids.push(el('label',{cls:'adm-wide'},[el('span',{cls:'adm-l',text:'Private note'}),memo]));
     const actions = [];
     if(o.kind!=='contact'){
-      actions.push(el('button',{type:'button',cls:'btn ghost',text:'1 · Send payment details',onclick:()=>{ if(!payNote.value.trim()&&!payLink.value.trim()){ orionToast('Fill in "How to pay" first.'); return; } if(/\[type /i.test(payNote.value)){ orionToast('Replace [type your UPI ID here] with your UPI ID first.'); payNote.focus(); return; } saveAll({status:'awaiting'}, fill(S.payMessage,cur()), 'Payment details sent'); }}));
+      actions.push(el('button',{type:'button',cls:'btn ghost',text:'1 · Send payment details',onclick:()=>{ if(!payNote.value.trim()&&!payLink.value.trim()){ orionToast('Fill in "How to pay" first.'); return; } if(/\[type /i.test(payNote.value)){ orionToast('Replace the [type your …] part with your real UPI ID or PayPal address first.'); payNote.focus(); return; } saveAll({status:'awaiting'}, fill(S.payMessage,cur()), 'Payment details sent'); }}));
       actions.push(el('button',{type:'button',cls:'btn ghost',text:'Mark paid',onclick:()=>saveAll({status:'paid'},'', 'Marked paid')}));
       if(o.kind==='order') actions.push(el('button',{type:'button',cls:'btn primary',text:'2 · Send key',onclick:()=>{ if(!/^ORION-/.test(key.value.trim())){ orionToast('Paste the licence key first.'); return; } saveAll({status:'sent'}, fill(S.keyMessage,cur()), 'Key sent'); }}));
     }

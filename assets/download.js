@@ -8,7 +8,7 @@
   const plans = [
     {t:'Free', p:'$0', d:'ORION with 4 starter plugins. Yours to keep.', b:'Download Free', act:'dl:free'},
     {t:'Pro editions', p:`${C.symbol}${Math.min(...prices)}–${Math.max(...prices)}`, d:`One-time price per edition. ${C.bundle3.label} for ${C.symbol}${C.bundle3.price}.`, b:"Build a bundle", act:"scroll:bundle"},
-    {t:'ORION Core', p: C.core.saleOn?`${C.symbol}${C.core.salePrice} <s style="font-size:1rem" class="muted">${C.symbol}${C.core.price}</s>`:`${C.symbol}${C.core.price}`, d:'Every edition and plugin, plus personalizing by code.', b:'Buy Core', act:'buy:core', hot:true},
+    {t:'ORION Core', p: C.core.saleOn?`${C.symbol}${C.core.salePrice} <s style="font-size:1rem" class="muted">${C.symbol}${C.core.price}</s>`:`${C.symbol}${C.core.price}`, d:'Every edition and plugin, plus personalizing by code.'+(C.core.priceINR?' In India: ₹'+Number(C.core.priceINR).toLocaleString('en-IN')+'.':''), b:'Buy Core', act:'buy:core', hot:true},
     {t:'Custom order', p:'Quoted', d:'Tell us your needs. We reply with price and days, or decline.', b:'Personalize', act:'scroll:personalize'}
   ];
   $('#plans').innerHTML = plans.map(p=>`<div class="card" style="${p.hot?'border-color:var(--accent2)':''}">
