@@ -8,7 +8,7 @@ window.ORION_CONFIG = {
   symbol: "$",
 
   // Bundle + Core pricing (placeholders, edit freely)
-  core: { price: 399, salePrice: 299, saleOn: true },
+  core: { price: 399, salePrice: 299, saleOn: true, priceINR: 30000 },   // priceINR: Core price for buyers in India (shown in the order form)
   bundle3: { price: 149, label: "Any 3 editions" },
 
   // Every downloadable app. Sizes are estimates for v1.0 (installer = app + offline voice pack).
@@ -56,7 +56,7 @@ window.ORION_CONFIG = {
   preparingSeconds: 25,
 
   // Website address once it is live (used for share links). Example: "https://orion-ai.netlify.app"
-  siteUrl: "",
+  siteUrl: "https://orion-ai-bot.web.app",
 
   // FORMS (contact + Personalize). Easiest: make a free form at formspree.io and paste its ID
   // (the part after /f/ in https://formspree.io/f/abcdwxyz). Both forms then email you.
@@ -77,51 +77,37 @@ window.ORION_CONFIG = {
   contact: { email: "", endpoint: "" },
 
   // ---------- MANUAL SALES (no payment company needed) ----------
-  // Buy button -> popup -> order saved in your Firebase database -> you email the buyer from admin.html.
+  // Buy button -> order saved in your Firebase database -> buyer gets a private order page -> you reply from admin.html.
   // FIREBASE: Firebase console > Project settings > General > Your apps > Web app > copy firebaseConfig here.
   // These values are public by design (they only name your project). Security comes from firestore.rules.
-  // Empty apiKey = orders go to the forms setting above (or demo mode).
+  // Empty apiKey = ordering is closed (Buy says "not open yet"), and the contact/Personalize forms use the forms setting above.
   firebase: {
     sdk: "13.4.0",
-    apiKey: "",
-    authDomain: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyD8tc1Fob1OeZxHevmR-RByKTzxfGb0UWw",
+    authDomain: "orion-ai-bot.firebaseapp.com",
+    projectId: "orion-ai-bot",
+    appId: "1:708227801572:web:e5758636a96ae984ae27f1"
   },
   sales: {
-    // Google accounts allowed into admin.html. ALSO put the same emails in firestore.rules (that is the real lock).
-    adminEmails: ["YOUR-ADMIN@gmail.com"],
-    supportEmail: "",             // shown to buyers and used as reply-to in emails
-    // Where buyers pay. One link per edition, or put one link in "any" and leave the rest empty.
-    paymentLinks: { any: "", dev: "", arts: "", write: "", office: "", business: "", edu: "", analysis: "", science: "", core: "", bundle3: "" },
-    paymentNote: "Pay with the link below. Add your order number in the payment note so I can match it.",
-    // Two emails the admin page fills in for you. You only press Send in Gmail.
-    // {name} {edition} {price} {order} {payLink} {payNote} {downloadUrl} {key} {support} are replaced.
-    // 1) Payment email: sent right after an order comes in.
-    payEmail: {
-      subject: "Your ORION order {order}: how to pay",
-      body:
-"Hi {name},\n\n" +
-"Thanks for ordering {edition} ({price}).\n\n" +
-"To pay, use this link:\n{payLink}\n\n" +
-"{payNote}\nYour order number is {order}.\n\n" +
-"As soon as the payment arrives, I will email your download link and licence key.\n\n" +
-"Questions? Just reply, or write to {support}.\n\nThanks,\nORION"
+    // The owner is set in the Firebase console (collection "admins", see SALES.md). No email goes in this file.
+    sellerName: "",               // default name buyers see before paying (you can change it per order). Empty = not shown.
+    // How buyers pay, by country. "IN" = India, "other" = every other country.
+    // The note is the starting text for "How to pay" on the admin page. Type your real UPI ID / PayPal address per order
+    // there, so it never sits in this public file. {name} {edition} {price} {order} {seller} are replaced.
+    payMethods: {
+      IN:    { name: "UPI",    note: "Pay {price} by UPI to: [type your UPI ID here]\nPut your order number {order} in the payment note." },
+      other: { name: "PayPal", note: "Pay {price} by PayPal to: [type your PayPal email or link here]\nPut your order number {order} in the PayPal note." }
     },
-    // 2) Delivery email: sent after you see the payment.
-    deliveryEmail: {
-      subject: "Your ORION licence key: order {order}",
-      body:
-"Hi {name},\n\n" +
-"Payment received, thank you! Here is everything for {edition}.\n\n" +
-"DOWNLOAD\n{downloadUrl}\n\n" +
-"YOUR LICENCE KEY\n{key}\nOpen ORION and paste it where it asks for your licence key.\n\n" +
-"INSTALL TIPS\n" +
-"- If Windows shows \"Windows protected your PC\", click More info, then Run anyway. ORION is new, so Windows does not know it yet.\n" +
-"- ORION needs about 8 GB of RAM. On first start it downloads a small AI model inside the app.\n" +
-"- Keep this email safe: it has your key.\n\n" +
-"Questions? Just reply, or write to {support}.\n\nEnjoy,\nORION"
-    }
+    // Chat messages the admin page sends for you with one button.
+    payMessage:
+"Hi {name}, thanks for ordering {edition} ({price}).\n\n" +
+"How to pay is in the box at the top of this page. Please put your order number {order} in the payment note.\n\n" +
+"When you've paid, reply here and I'll send your licence key.",
+    keyMessage:
+"Payment received, thank you! Your licence key and the download button are now at the top of this page.\n\n" +
+"Open ORION and paste the key where it asks for your licence key. One key works on one PC.\n" +
+"If Windows shows \"Windows protected your PC\", click More info, then Run anyway. ORION is new, so Windows doesn't know it yet.\n\n" +
+"Any problem? Just reply here."
   },
 
   // ORION Web chat

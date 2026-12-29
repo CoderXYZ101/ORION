@@ -1,33 +1,81 @@
 rules_version = '2';
-// ORION orders. Deploy with:  firebase deploy --only firestore:rules
-// The public can ONLY create a new order with checked fields. Nobody but the admin emails below can read or change orders.
+// ORION orders, custom requests and contact messages ("conversations").
+// Deploy with:  firebase deploy --only firestore:rules
+//
+// How it is locked:
+// - Each conversation has a long random id (20 characters). Its private link is order.html#<id>.
+//   Anyone with the link can read that one conversation and write back as the buyer. Nobody can list them.
+// - Buyers can never change status, price, payment details or the licence key, and can never write as the owner.
+// - The owner (admin) is whoever has a document at admins/<their user id>. You create it by hand in the
+//   Firebase console, so no email address or id ever has to be in this public repo.
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // >>> Put your admin Google email(s) here (same as sales.adminEmails in assets/config.js) <<<
     function isAdmin() {
       return request.auth != null
-        && request.auth.token.email_verified == true
-        && request.auth.token.email.lower() in ['your-admin@gmail.com'];
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
 
     function str(v, min, max) { return v is string && v.size() >= min && v.size() <= max; }
+    function okEmail(e) { return e == '' || (str(e, 5, 120) && e.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')); }
+    function paidIds() { return ['dev', 'arts', 'write', 'office', 'business', 'edu', 'analysis', 'science', 'core', 'bundle3']; }
 
-    function validNewOrder(d) {
-      return d.keys().hasOnly(['name', 'email', 'edition', 'picks', 'note', 'status', 'createdAt'])
-        && d.keys().hasAll(['name', 'email', 'edition', 'status', 'createdAt'])
+    function validNew(d, id) {
+      return id.size() >= 20
+        && d.keys().hasOnly(['kind', 'name', 'email', 'edition', 'picks', 'country', 'status', 'createdAt', 'lastBuyerAt'])
+        && d.keys().hasAll(['kind', 'name', 'email', 'edition', 'status', 'createdAt', 'lastBuyerAt'])
+        && d.kind in ['order', 'custom', 'contact']
         && str(d.name, 1, 80)
-        && str(d.email, 5, 120) && d.email.matches('^[^@ ]+@[^@ ]+[.][^@ ]+$')
-        && d.edition in ['dev', 'arts', 'write', 'office', 'business', 'edu', 'analysis', 'science', 'core', 'bundle3']
+        && okEmail(d.email)
+        && (d.kind == 'order' ? d.edition in paidIds() : d.edition == '')
         && (!('picks' in d) || str(d.picks, 0, 80))
-        && (!('note' in d) || str(d.note, 0, 1000))
+        && (d.kind == 'order' ? ('country' in d) : true)
+        && (!('country' in d) || (d.country is string && d.country.matches('^[A-Z]{2}$')))
         && d.status == 'new'
-        && d.createdAt == request.time;
+        && d.createdAt == request.time
+        && d.lastBuyerAt == request.time;
     }
 
-    match /orders/{orderId} {
-      allow create: if validNewOrder(request.resource.data);
-      allow read, update, delete: if isAdmin();
+    function msgOk(d, who) {
+      return d.keys().hasOnly(['from', 'text', 'at'])
+        && d.keys().hasAll(['from', 'text', 'at'])
+        && d.from == who
+        && str(d.text, 1, 3000)
+        && d.at == request.time;
+    }
+
+    // Admin list. Each owner can only check their own entry. Create entries in the Firebase console.
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+
+    match /orders/{id} {
+      allow get: if true;                    // needs the long random id from the private link
+      allow list: if isAdmin();              // only the owner can see the list
+      allow create: if validNew(request.resource.data, id);
+      // A buyer may only bump lastBuyerAt (marks "new message"), at most once every 5 seconds.
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['lastBuyerAt'])
+        && request.resource.data.lastBuyerAt == request.time
+        && request.time > resource.data.lastBuyerAt + duration.value(5, 's')
+        && resource.data.status != 'closed');
+      allow delete: if isAdmin();
+
+      match /msgs/{m} {
+        allow read: if true;                 // only reachable with the order's id
+        // Buyer messages must be sent together with the lastBuyerAt bump above (that is the rate limit).
+        allow create: if (isAdmin() && msgOk(request.resource.data, 'owner'))
+          || (msgOk(request.resource.data, 'buyer')
+              && existsAfter(/databases/$(database)/documents/orders/$(id))
+              && getAfter(/databases/$(database)/documents/orders/$(id)).data.lastBuyerAt == request.time);
+        allow update, delete: if isAdmin();
+      }
+
+      // Owner-only notes about an order. Buyers never see these.
+      match /private/{doc} {
+        allow read, write: if isAdmin();
+      }
     }
 
     // everything else is closed

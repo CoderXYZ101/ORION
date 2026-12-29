@@ -17,7 +17,8 @@
       "worker/**",
       "firestore.rules",
       "SALES.md",
-      "*.bat"
+      "*.bat",
+      "tests/**"
     ],
     "headers": [
       {
@@ -43,7 +44,7 @@
         ]
       },
       {
-        "source": "/admin.html",
+        "source": "/@(admin|order).html",
         "headers": [
           {
             "key": "X-Robots-Tag",

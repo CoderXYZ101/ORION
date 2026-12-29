@@ -9,10 +9,10 @@
 <meta property="og:site_name" content="ORION">
 <meta property="og:title" content="Download ORION · Editions, specs and model packs">
 <meta property="og:description" content="Download ORION for Windows. Compare editions, see download sizes and PC requirements, check if your PC fits, or order a custom build.">
-<meta property="og:image" content="https://YOUR-DOMAIN/assets/og.png">
+<meta property="og:image" content="https://orion-ai-bot.web.app/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://YOUR-DOMAIN/download.html">
+<link rel="canonical" href="https://orion-ai-bot.web.app/download.html">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "ORION", "operatingSystem": "Windows 10, Windows 11 (64-bit)", "applicationCategory": "UtilitiesApplication", "description": "Download ORION for Windows. Compare editions, see download sizes and PC requirements, check if your PC fits, or order a custom build.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
@@ -136,7 +136,7 @@
       </div>
       <form class="card form-grid" id="orderForm">
         <label>Your name<input name="name" required maxlength="80"></label>
-        <label>Email<input name="email" type="email" required maxlength="120"></label>
+        <label>Email (optional)<input name="email" type="email" maxlength="120" placeholder="Only as a backup"></label>
         <label>Start from<select name="base" id="orderBase"></select></label>
         <label>Budget (USD, optional)<input name="budget" type="number" min="0"></label>
         <label class="full">What do you need ORION to do?<textarea name="needs" required maxlength="3000" placeholder="Example: I run a small bakery. I want ORION to read my order sheet each morning and make a baking list."></textarea></label>
@@ -144,7 +144,7 @@
         <label>Your PC (optional)<input name="pc" placeholder="e.g. 8 GB RAM, GTX 1650"></label>
         <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
           <button class="btn primary" type="submit">Send request</button>
-          <span class="muted" id="orderStatus" style="font-size:.9rem"></span>
+          <div class="muted full" id="orderStatus" style="font-size:.9rem" aria-live="polite"></div>
         </div>
       </form>
     </div>
@@ -159,14 +159,18 @@
       <button class="btn ghost" type="button" id="buyClose" style="padding:6px 12px" aria-label="Close">✕</button>
     </div>
     <p class="win-note" style="margin:12px 0 0"><svg class="i"><use href="#i-monitor"/></svg><span><b>Windows only.</b> Please check you have a Windows 10 or 11 PC before you order.</span></p>
+    <div id="buyClosed" class="placeholder-note" hidden style="margin-top:14px"><b>Ordering isn't open yet.</b> Paid editions can be ordered here soon. You can download ORION Free right now.</div>
     <form id="buyForm" class="form-grid" style="margin-top:14px">
       <label class="full">Edition<select id="buyEdition" name="edition"></select></label>
       <div class="full muted" id="buyPicks" style="font-size:.88rem"></div>
       <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-      <label class="full">Note (optional)<textarea name="note" maxlength="1000" placeholder="Anything I should know? For example, how you'd like to pay."></textarea></label>
+      <label>Email (optional)<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="Only as a backup"></label>
+      <label class="full">Country<select name="country" id="buyCountry" required autocomplete="country"><option value="">Choose your country</option></select></label>
+      <p class="full muted" id="buyPayHint" style="font-size:.88rem;margin:0" aria-live="polite"></p>
+      <label class="full">Message (optional)<textarea name="note" maxlength="1000" placeholder="Anything I should know?"></textarea></label>
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
-      <p class="full muted" style="font-size:.88rem;margin:0">No account needed. I'll email you the payment link, then your download link and licence key once payment arrives. Your details are used only for this order.</p>
+      <label class="full agree"><input type="checkbox" name="agree" id="buyAgree" required> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms</a> and <a href="refunds.html" target="_blank" rel="noopener">Refund Policy</a></span></label>
+      <p class="full muted" style="font-size:.88rem;margin:0">No account needed. After you order, you get a private order page. I reply there with how to pay, and your download and licence key appear there after payment.</p>
       <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
         <button class="btn primary" type="submit" id="buySend">Place order</button>
         <span id="buyMsg" class="muted" aria-live="polite" style="font-size:.9rem"></span>
@@ -174,10 +178,15 @@
     </form>
     <div id="buyDone" hidden style="margin-top:14px">
       <div class="fit yes" style="font-size:1.1rem">✓ Order received</div>
-      <p>Your order number is <b id="buyRef"></b>. You'll get an email at <b id="buyEmailTo"></b> shortly with how to pay. After payment you'll get your download link and licence key.</p>
-      <p class="muted" style="font-size:.88rem">Can't see it? Check your spam folder. <span id="buySupport"></span></p>
-      <p class="muted" id="buyDemo" hidden style="font-size:.85rem">Demo mode: orders are not switched on yet, so this was only saved in your browser.</p>
-      <button class="btn primary" type="button" id="buyOk">Done</button>
+      <p>Your order number is <b id="buyRef"></b>.</p>
+      <div class="link-box">
+        <b>Save your private order link</b>
+        <p>My replies, how to pay, and your licence key all appear on this page.</p>
+        <p class="warn-t"><b>This link is the only way back in.</b> If you lose it, you lose access to your order. Anyone who has it can see your order and key, so keep it private.</p>
+        <div class="link-row"><input id="buyLink" readonly aria-label="Your private order link"><button class="btn ghost" type="button" id="buyCopy">Copy link</button></div>
+        <p class="muted" style="font-size:.85rem;margin:0">It's also saved in this browser under My orders.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><a class="btn primary" id="buyOpen" href="order.html">Open my order page</a><button class="btn ghost" type="button" id="buyOk">Close</button></div>
     </div>
   </div>
 </div>
@@ -210,8 +219,8 @@
 <script src="assets/icons.js"></script>
 <script src="assets/common.js"></script>
 <script src="assets/games.js"></script>
-<script src="assets/download.js"></script>
 <script src="assets/fire.js"></script>
+<script src="assets/download.js"></script>
 <script src="assets/buy.js"></script>
 </body>
 </html>

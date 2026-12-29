@@ -8,7 +8,7 @@
   const plans = [
     {t:'Free', p:'$0', d:'ORION with 4 starter plugins. Yours to keep.', b:'Download Free', act:'dl:free'},
     {t:'Pro editions', p:`${C.symbol}${Math.min(...prices)}–${Math.max(...prices)}`, d:`One-time price per edition. ${C.bundle3.label} for ${C.symbol}${C.bundle3.price}.`, b:"Build a bundle", act:"scroll:bundle"},
-    {t:'ORION Core', p: C.core.saleOn?`${C.symbol}${C.core.salePrice} <s style="font-size:1rem" class="muted">${C.symbol}${C.core.price}</s>`:`${C.symbol}${C.core.price}`, d:'Every edition and plugin, plus personalizing by code.', b:'Buy Core', act:'buy:core', hot:true},
+    {t:'ORION Core', p: C.core.saleOn?`${C.symbol}${C.core.salePrice} <s style="font-size:1rem" class="muted">${C.symbol}${C.core.price}</s>`:`${C.symbol}${C.core.price}`, d:'Every edition and plugin, plus personalizing by code.'+(C.core.priceINR?' In India: ₹'+Number(C.core.priceINR).toLocaleString('en-IN')+'.':''), b:'Buy Core', act:'buy:core', hot:true},
     {t:'Custom order', p:'Quoted', d:'Tell us your needs. We reply with price and days, or decline.', b:'Personalize', act:'scroll:personalize'}
   ];
   $('#plans').innerHTML = plans.map(p=>`<div class="card" style="${p.hot?'border-color:var(--accent2)':''}">
@@ -61,13 +61,24 @@
   // ---- personalize ----
   $('#depositNote').textContent = C.orders.depositNote;
   $('#orderBase').innerHTML = C.editions.map(e=>`<option>${e.name}</option>`).join('') + '<option>Not sure</option>';
+  if(!orionFireOn() && !((C.forms||{}).formspreeId)){ $('#orderStatus').textContent = 'Custom requests open soon.'; $('#orderForm').querySelector('[type=submit]').disabled = true; }
+  let lastReq = 0;
   $('#orderForm').onsubmit = async ev=>{
     ev.preventDefault();
-    const data = Object.fromEntries(new FormData(ev.target)); data.sentAt = new Date().toISOString(); data.status='pending';
-    const st = $('#orderStatus');
-    try{ const how=await orionSend('order',data,C.orders.endpoint);
-      st.textContent= how==='sent' ? 'Sent! You will get a reply by email.' : 'Saved (demo mode: no form service yet, so the request stays in this browser).'; ev.target.reset(); }
-    catch(e){ st.textContent='Could not send right now. Please try again later.'; }
+    const data = Object.fromEntries(new FormData(ev.target)), st = $('#orderStatus');
+    if(Date.now()-lastReq < 60000){ st.textContent = 'You just sent a request. Please wait a minute.'; return; }
+    if(data.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(data.email)){ st.textContent = 'That email doesn\'t look right. You can also leave it empty.'; return; }
+    st.textContent = 'Sending…';
+    try{
+      if(orionFireOn()){
+        const text = ['Custom request', 'Start from: '+(data.base||'-'), data.budget?'Budget: $'+data.budget:'', data.deadline?'Needed by: '+data.deadline:'', data.pc?'PC: '+data.pc:'', '', data.needs||''].filter((x,i)=>x!==''||i===5).join('\n');
+        const id = await orionStartTicket('custom', {name:data.name, email:data.email, label:'Custom request'}, text);
+        lastReq = Date.now(); ev.target.reset(); orionShowTicketLink(st, id, 'request');
+      } else {
+        data.sentAt = new Date().toISOString(); await orionSend('order',data,C.orders.endpoint);
+        lastReq = Date.now(); st.textContent = 'Sent! You will get a reply by email.'; ev.target.reset();
+      }
+    }catch(e){ st.textContent='Could not send right now. Please try again later.'; }
   };
 
   // ---- actions ----

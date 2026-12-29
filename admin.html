@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ORION · Orders (owner only)</title>
+<title>ORION · Inbox</title>
 <meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#05080f">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
@@ -13,11 +14,10 @@
 <body data-page="admin">
 <main class="wrap" style="max-width:1100px">
   <header class="page-head" style="display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap">
-    <div><div class="tag">// Owner only</div><h1 style="margin-bottom:4px">Orders</h1>
-      <p class="muted" id="who" style="margin:0">Sign in with your admin Google account.</p></div>
+    <div><div class="tag">// Owner only</div><h1 style="margin-bottom:4px">Inbox</h1>
+      <p class="muted" id="who" style="margin:0">Sign in with your Google account.</p></div>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn primary" id="signIn" type="button"><svg class="i"><use href="#i-lock"/></svg> Sign in with Google</button>
-      <button class="btn ghost" id="refresh" type="button" hidden>Refresh</button>
       <button class="btn ghost" id="signOut" type="button" hidden>Sign out</button>
     </div>
   </header>
@@ -26,6 +26,10 @@
     <div class="adm-tabs" id="tabs" role="tablist"></div>
     <input id="search" type="search" placeholder="Search name, email or order number" class="adm-search">
     <div id="list" class="adm-list" aria-live="polite"></div>
+  </div>
+  <div id="detail" hidden>
+    <button class="btn ghost" id="back" type="button" style="margin-bottom:12px">← Inbox</button>
+    <div id="dBody" class="adm-list"></div>
   </div>
 </main>
 <script src="assets/config.js"></script>

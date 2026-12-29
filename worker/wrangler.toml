@@ -5,7 +5,7 @@ compatibility_date = "2026-12-01"
 
 [vars]
 # Your live site address(es), comma-separated, no trailing slash. Only these sites may use the chat.
-ALLOWED_ORIGINS = "https://YOUR-PROJECT-ID.web.app,https://YOUR-PROJECT-ID.firebaseapp.com"
+ALLOWED_ORIGINS = "https://orion-ai-bot.web.app,https://orion-ai-bot.firebaseapp.com"
 DAILY_LIMIT = "20"
 MODEL = "llama-3.1-8b-instant"
 # The one installer file in your GitHub Release. /dl/<edition> serves it as ORION-Setup-<edition>.exe.

@@ -9,10 +9,10 @@
 <meta property="og:site_name" content="ORION">
 <meta property="og:title" content="ORION · FAQ and contact">
 <meta property="og:description" content="Answers about ORION: offline use, PC requirements, Ollama, safety, refunds and updates. Contact the ORION team.">
-<meta property="og:image" content="https://YOUR-DOMAIN/assets/og.png">
+<meta property="og:image" content="https://orion-ai-bot.web.app/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://YOUR-DOMAIN/faq.html">
+<link rel="canonical" href="https://orion-ai-bot.web.app/faq.html">
 <link rel="icon" href="assets/favicon.svg">
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/prefs.js"></script>
@@ -44,7 +44,7 @@
       <li>Pick how ORION thinks. <b>Offline:</b> Settings › AI MODEL › <b>GET OLLAMA</b>, run it, then download the suggested small model. <b>Or cloud:</b> paste your own free key (for example Gemini or Groq) in Settings. Then no Ollama is needed.</li>
       <li>Press <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>O</kbd> to show ORION (it waits in the tray near the clock) and type a message.</li>
       <li>Found something odd? Send it through the contact form below, with a screenshot if you can.</li></ol></details>
-    <details class="q"><summary>Can I get a refund?</summary><p>Yes, within the window on the Refunds page if ORION doesn't work on your PC.</p></details>
+    <details class="q"><summary>Can I get a refund?</summary><p>No, all sales are final. If ORION doesn't work on your PC, tell us within 14 days with proof and we'll fix it or exchange it. See the <a href="refunds.html">Refund policy</a>. This doesn't remove any refund right the law gives you. Please try ORION Free first.</p></details>
     <details class="q"><summary>Can ORION play games for me or get around anti-cheat?</summary><p>No. ORION won't control online games or bypass anti-cheat. Automating your own single-player tasks and normal apps is fine.</p></details>
     <details class="q"><summary>How does a custom order work?</summary><p>Send your needs on the Download page under Personalize. The owner accepts or declines, then replies with a price and the number of days. Work starts after a small deposit.</p></details>
   </section>
@@ -52,16 +52,19 @@
     <div class="sec-title"><h2>Contact</h2><span class="tag">// Message</span></div>
     <div class="grid g2" style="align-items:start">
       <div><p class="muted">Questions, bugs, or partnership ideas. We usually reply within a few days.</p>
-        <div class="kv" style="grid-template-columns:90px 1fr"><span>EMAIL</span><b id="cEmail" style="text-align:left">Coming soon</b></div>
+        <div class="kv" style="grid-template-columns:90px 1fr"><span>REPLIES</span><b style="text-align:left">On your private page. After you send, you get a link where my reply appears.</b></div>
+        <div class="kv" id="cEmailRow" hidden style="grid-template-columns:90px 1fr"><span>EMAIL</span><b id="cEmail" style="text-align:left"></b></div>
+        <div class="kv" style="grid-template-columns:90px 1fr"><span>ORDERED?</span><b style="text-align:left"><a href="order.html">Open My orders</a> and reply there</b></div>
         <div class="kv" style="grid-template-columns:90px 1fr"><span>CUSTOM</span><b style="text-align:left"><a href="download.html#personalize">Use the Personalize form</a></b></div>
       </div>
       <form class="card form-grid" id="contactForm">
         <label>Name<input name="name" required maxlength="80"></label>
-        <label>Email<input name="email" type="email" required maxlength="120"></label>
+        <label>Email (optional)<input name="email" type="email" maxlength="120" placeholder="Only as a backup"></label>
         <label class="full">Topic<select name="topic"><option>Question</option><option>Bug report</option><option>Billing</option><option>Other</option></select></label>
         <label class="full">Message<textarea name="msg" required maxlength="3000"></textarea></label>
         <input name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-        <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit"><svg class="i"><use href="#i-mail"/></svg> Send</button><span class="readout" id="cStatus"></span></div>
+        <div class="full" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><button class="btn primary" type="submit"><svg class="i"><use href="#i-mail"/></svg> Send</button></div>
+        <div class="full readout" id="cStatus" aria-live="polite"></div>
       </form>
     </div>
   </section>
@@ -69,15 +72,21 @@
 <script src="assets/config.js"></script>
 <script src="assets/icons.js"></script>
 <script src="assets/common.js"></script>
+<script src="assets/fire.js"></script>
 <script>
 (function(){ const C=ORION_CONFIG.contact, f=document.getElementById('contactForm'), st=document.getElementById('cStatus');
-  if(C.email){ const e=document.getElementById('cEmail'); e.innerHTML=''; const a=document.createElement('a'); a.href='mailto:'+C.email; a.textContent=C.email; e.append(a); }
+  if(C.email){ const e=document.getElementById('cEmail'); const a=document.createElement('a'); a.href='mailto:'+C.email; a.textContent=C.email; e.append(a); document.getElementById('cEmailRow').hidden=false; }
+  const on = orionFireOn(), fs = (ORION_CONFIG.forms||{}).formspreeId;
+  if(!on && !fs){ st.textContent='The contact form opens soon.'; f.querySelector('[type=submit]').disabled=true; }
   let last=0;
   f.onsubmit=async ev=>{ ev.preventDefault(); const d=Object.fromEntries(new FormData(f));
-    if(d.website) return; if(Date.now()-last<30000){ st.textContent='Please wait a moment before sending again.'; return; } last=Date.now();
-    delete d.website; d.sentAt=new Date().toISOString();
-    try{ const how=await orionSend('contact',d,C.endpoint); st.textContent= how==='sent'?'Sent. Thanks!':'Saved (demo mode, no form service yet).'; f.reset(); }
-    catch(e){ st.textContent='Could not send. Try again later.'; } };
+    if(d.website) return; if(Date.now()-last<30000){ st.textContent='Please wait a moment before sending again.'; return; }
+    if(d.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)){ st.textContent='That email doesn\'t look right. You can also leave it empty.'; return; }
+    delete d.website; st.textContent='Sending…';
+    try{
+      if(on){ const id=await orionStartTicket('contact',{name:d.name,email:d.email,label:'Contact: '+d.topic},'['+d.topic+'] '+d.msg); last=Date.now(); f.reset(); orionShowTicketLink(st,id,'message'); }
+      else { d.sentAt=new Date().toISOString(); await orionSend('contact',d,C.endpoint); last=Date.now(); st.textContent='Sent. Thanks!'; f.reset(); }
+    }catch(e){ st.textContent='Could not send. Try again later.'; } };
 })();
 </script>
 </body>
